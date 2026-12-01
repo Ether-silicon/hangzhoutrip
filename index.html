@@ -116,6 +116,49 @@
     .tag-walk { background: var(--blue-light); color: var(--blue); }
     .tag-run { background: var(--rose-light); color: var(--rose); }
 
+    .day-focus-banner {
+      background: linear-gradient(135deg, #eefaf6 0%, #f4f9ff 100%);
+      border: 1px solid #cce7df;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+    }
+    .day-focus-route {
+      font-weight: 700;
+      color: var(--primary-deep);
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+    .day-switcher {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .day-switcher::-webkit-scrollbar { display: none; }
+    .day-chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .day-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 10px -4px rgba(13, 110, 102, 0.45);
+    }
+    .day-block.hidden-day { display: none; }
     .day-block {
       border: 1px solid var(--border); border-radius: var(--radius);
       background: var(--surface); padding: 22px; margin-bottom: 18px;
@@ -301,13 +344,25 @@
     <button class="tab-btn" data-tab="elevation"><span>📈</span><span class="tab-full"> 海拔爬升</span><span class="tab-short">海拔</span></button>
     <button class="tab-btn" data-tab="running"><span>🏃‍♂️</span><span class="tab-full"> 晨跑路线</span><span class="tab-short">晨跑</span></button>
     <button class="tab-btn" data-tab="hotels"><span>🏨</span><span class="tab-full"> 调研酒店 &amp; 地铁选址</span><span class="tab-short">酒店</span></button>
-    <button class="tab-btn" data-tab="food"><span>🍜</span><span class="tab-full"> 调研美食大全 (15道)</span><span class="tab-short">美食</span></button>
+    <button class="tab-btn" data-tab="food"><span>🍜</span><span class="tab-full"> 调研美食大全 (18道)</span><span class="tab-short">美食</span></button>
   </nav>
 
   <!-- TAB 1: ITINERARY -->
   <section class="tab-panel active" id="tab-itinerary">
+    <div class="day-switcher" id="daySwitcher">
+      <button class="day-chip active" data-day="all">📋 全部 8 天</button>
+      <button class="day-chip" data-day="d1">D1 · 02/25 抵杭</button>
+      <button class="day-chip" data-day="d2">D2 · 02/26 苏州</button>
+      <button class="day-chip" data-day="d3">D3 · 02/27 苏州</button>
+      <button class="day-chip" data-day="d4">D4 · 02/28 上海</button>
+      <button class="day-chip" data-day="d5">D5 · 03/01 迪士尼</button>
+      <button class="day-chip" data-day="d6">D6 · 03/02 乌镇→杭</button>
+      <button class="day-chip" data-day="d7">D7 · 03/03 杭州</button>
+      <button class="day-chip" data-day="d8">D8 · 03/04 返程</button>
+    </div>
+
     <div class="warn-box">
-      <strong>📌 调研笔记预约提醒：</strong> ① <strong>苏州博物馆（本馆）</strong>需提前 7 天预约（若约不到可看沧浪亭/艺圃）；② <strong>南宋德寿宫遗址博物馆</strong>需提前在官方小程序预约；③ <strong>上海迪士尼</strong>已锁定 <strong>03/01（周一）</strong> 低峰日。
+      <strong>📌 调研笔记预约提醒：</strong> ① <strong>苏州博物馆（本馆）</strong>需提前 7 天预约；② <strong>南宋德寿宫遗址博物馆</strong>需提前在官方小程序预约；③ <strong>上海迪士尼</strong>已锁定 <strong>03/01（周一）</strong> 低峰日；④ <strong>乌镇西栅</strong>安排在 <strong>03/02（周二）</strong> 沪→杭顺路中途站，行李可寄存在西栅游客服务中心。
     </div>
 
     <!-- LocalStorage Booking & Prep Checklist -->
@@ -349,13 +404,17 @@
     </details>
 
     <!-- D1 -->
-    <div class="day-block">
+    <div class="day-block" data-day="d1">
       <div class="day-head">
         <div>
           <div class="day-title">D1 · 02/25 (周四) · 吉隆坡 → 杭州落地</div>
           <div style="font-size:0.82rem;color:var(--muted);">🌙 20:55 落地 (HJ8678) · 高容错夜间接驳</div>
         </div>
         <span class="tag tag-easy">全平地 · 仅接驳</span>
+      </div>
+      <div class="day-focus-banner">
+        <div class="day-focus-route">🧭 今日主线：萧山机场 T4 ➔ 地铁19号线(23分) ➔ 杭州东站酒店休息</div>
+        <div>🎯 <strong>重点：</strong>夜航落地直接住高铁站旁，养足精神。</div>
       </div>
       <div class="slot-list">
         <div class="slot-item">
@@ -376,13 +435,17 @@
     </div>
 
     <!-- D2 -->
-    <div class="day-block">
+    <div class="day-block" data-day="d2">
       <div class="day-head">
         <div>
           <div class="day-title">D2 · 02/26 (周五) · 杭州东 → 苏州 · 双塔市集 → 平江路 → 金鸡湖落日</div>
           <div style="font-size:0.82rem;color:var(--muted);">🌅 06:26 天亮 · 🌇 17:47 天黑 · 由中向东顺路</div>
         </div>
         <span class="tag tag-easy">海拔 5m · 调研精华线</span>
+      </div>
+      <div class="day-focus-banner">
+        <div class="day-focus-route">🧭 今日主线：高铁抵苏 ➔ 双塔市集午餐 ➔ 平江路手摇船 ➔ 金鸡湖看落日</div>
+        <div>🎯 <strong>重点：</strong>不爬山、坐摇橹船逛老街，傍晚1号线直达金鸡湖。</div>
       </div>
       <div class="slot-list">
         <div class="slot-item run-slot">
@@ -448,13 +511,17 @@
     </div>
 
     <!-- D3 -->
-    <div class="day-block">
+    <div class="day-block" data-day="d3">
       <div class="day-head">
         <div>
           <div class="day-title">D3 · 02/27 (周六) · 苏州：西园寺素面撸猫 → 留园/艺圃 → 七里山塘夜景</div>
           <div style="font-size:0.82rem;color:var(--muted);">🌅 06:25 天亮 · 🌇 17:48 天黑 · 寺庙+园林全在古城西北顺路</div>
         </div>
         <span class="tag tag-easy">海拔 5m · 妈妈最爱</span>
+      </div>
+      <div class="day-focus-banner">
+        <div class="day-focus-route">🧭 今日主线：西园寺(素面撸猫) ➔ 留园/艺圃 ➔ 午休 ➔ 七里山塘红灯笼夜景</div>
+        <div>🎯 <strong>重点：</strong>周六避开拙政园人海，去清幽的西园寺和留园。</div>
       </div>
       <div class="slot-list">
         <div class="slot-item run-slot">
@@ -516,13 +583,17 @@
     </div>
 
     <!-- D4 -->
-    <div class="day-block">
+    <div class="day-block" data-day="d4">
       <div class="day-head">
         <div>
           <div class="day-title">D4 · 02/28 (周日) · 苏州 → 上海 · 武康路Citywalk → 北外滩/轮渡</div>
           <div style="font-size:0.82rem;color:var(--muted);">🌅 06:22 天亮 · 🌇 17:50 天黑 · 调研机位全收</div>
         </div>
         <span class="tag tag-easy">海拔 4–5m · 全平地</span>
+      </div>
+      <div class="day-focus-banner">
+        <div class="day-focus-route">🧭 今日主线：高铁抵沪 ➔ 武康路/安福路 ➔ 北外滩+2元太公线轮渡 ➔ 头老爹本帮菜</div>
+        <div>🎯 <strong>重点：</strong>北外滩同框东方明珠，避开外滩主堤人潮。</div>
       </div>
       <div class="slot-list">
         <div class="slot-item run-slot">
@@ -571,13 +642,17 @@
     </div>
 
     <!-- D5 -->
-    <div class="day-block">
+    <div class="day-block" data-day="d5">
       <div class="day-head">
         <div>
           <div class="day-title">D5 · 03/01 (周一) · 上海迪士尼乐园（全周最低人潮日）</div>
           <div style="font-size:0.82rem;color:var(--muted);">🌅 06:21 天亮 · 🌇 17:51 天黑 · 地铁11号线直达</div>
         </div>
         <span class="tag tag-walk">创极速光轮 + 疯狂动物城 + 室内秀</span>
+      </div>
+      <div class="day-focus-banner">
+        <div class="day-focus-route">🧭 今日主线：09:30入园 ➔ 动物城/加勒比海盗 ➔ 室内剧场午休 ➔ 20:00城堡烟花</div>
+        <div>🎯 <strong>重点：</strong>周一低峰不赶早，下午多安排室内大秀让妈妈坐着休息。</div>
       </div>
       <div class="slot-list">
         <div class="slot-item run-slot">
@@ -615,64 +690,87 @@
       </div>
     </div>
 
-    <!-- D6 -->
-    <div class="day-block">
+    <!-- D6 (SHANGHAI -> WUZHEN -> HANGZHOU, ZERO BACKTRACKING) -->
+    <div class="day-block" data-day="d6">
       <div class="day-head">
         <div>
-          <div class="day-title">D6 · 03/02 (周二) · 上海豫园/天安千树 → 高铁返杭州 → 钱塘江灯光秀</div>
-          <div style="font-size:0.82rem;color:var(--muted);">🌅 06:20 天亮 · 🌇 17:52 天黑 · 午后转场不赶路</div>
+          <div class="day-title">D6 · 03/02 (周二) · 上海 ➔ 乌镇西栅（顺路水乡）➔ 杭州</div>
+          <div style="font-size:0.82rem;color:var(--muted);">🌅 06:20 天亮 · 🌇 17:52 天黑 · 周二低人流逛乌镇！</div>
         </div>
-        <span class="tag tag-easy">海拔 4–15m · 全平地</span>
+        <span class="tag tag-easy">海拔 5m · 沪杭顺路直达</span>
+      </div>
+      <div class="day-focus-banner">
+        <div class="day-focus-route">🧭 今日主线：沈大成买青团 ➔ 高铁至桐乡站(35分) ➔ 乌镇西栅(午餐+摇橹船+初灯) ➔ 高铁17分进杭州</div>
+        <div>🎯 <strong>重点：</strong>桐乡站正好在上海与杭州正中间，完全不绕路！周二西栅人少清幽，17:45 看亮灯后 17 分钟高铁直达杭州。</div>
       </div>
       <div class="slot-list">
         <div class="slot-item run-slot">
           <div class="slot-time">🏃 06:45 – 07:30</div>
-          <div><strong>晨跑：</strong>徐汇滨江或外滩滨江跑道 <strong>6 km</strong>。</div>
+          <div><strong>晨跑：</strong>徐汇滨江或外滩滨江跑道 <strong>6 km</strong>（迪士尼次日轻松排酸）。</div>
         </div>
         <div class="slot-item">
-          <div class="slot-time">09:30 – 14:30</div>
-          <div><strong>南京东路「沈大成」买青团双酿团 + 鲍师傅肉松小贝</strong> → 逛<strong>豫园老街（南翔馒头店）</strong>或顺路看苏州河<strong>天安·千树</strong>悬浮森林建筑。
+          <div class="slot-time">09:00 – 10:30</div>
+          <div>退房 → 南京东路<strong>沈大成买青团/双酿团 + 鲍师傅肉松小贝</strong>（或吃一碗排骨年糕）→ 赴上海虹桥站。
             <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 用时 3.5h</span>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=沈大成南京东路" target="_blank">🍜 必买：沈大成青团/双酿团、鲍师傅、南翔小笼</a>
+              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=沈大成南京东路" target="_blank">🍜 高德直达：沈大成青团 / 鲜得来排骨年糕</a>
             </div>
           </div>
         </div>
         <div class="slot-item">
-          <div class="slot-time">15:30 – 20:30</div>
-          <div>虹桥站高铁50分钟返<strong>杭州东站</strong> → 入住<strong>杭州一飞酒店 / 西湖边全季</strong> → 19:30 看<strong>钱塘江城市阳台灯光秀</strong> &amp; 吃<strong>阿饼师傅拌川</strong>（或武林夜市）。
+          <div class="slot-time">11:00 – 17:30</div>
+          <div>高铁35分钟达<strong>桐乡站</strong> → 滴滴30分钟直达<strong>乌镇西栅</strong>（游客中心免费/平价寄存行李）→ 逛水乡古镇、坐摇橹船、喝临河茶、17:20 看刚亮灯的蓝调水乡！
             <div class="hl-row">
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=杭州武林夜市" target="_blank">🍜 必吃：火焰猪肝拌川、爆炸拌汤、油爆虾拌川</a>
+              <span class="hl-pill hl-dur">⏱️ 游玩 5h</span>
+              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=乌镇西栅" target="_blank">🍜 必吃：书生羊肉面、萝卜丝饼、定胜糕、乌镇酱鸭</a>
+            </div>
+          </div>
+        </div>
+        <div class="slot-item">
+          <div class="slot-time">17:45 – 19:45</div>
+          <div>乘车回桐乡站 → <strong>高铁仅 17 分钟直达杭州东站</strong> → 入住杭州一飞酒店 / 西湖边全季 → 吃<strong>阿饼师傅拌川</strong>（或19:30看城市阳台灯光秀）。
+            <div class="hl-row">
+              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=阿饼师傅杭州" target="_blank">🍜 高德直达：火焰猪肝拌川、爆炸拌汤</a>
             </div>
           </div>
         </div>
       </div>
-      <div class="grid-2" style="margin-bottom:12px;">
+      <div class="grid-3" style="margin-bottom:12px;">
         <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/1000_Trees_04.jpg?width=640" alt="天安千树" data-fallback="上海 · 天安·千树" />
-          <div class="spot-body"><div class="spot-name">天安·千树（悬浮森林）</div><div class="spot-desc">苏州河畔奇幻建筑，人少好拍</div></div>
+          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Shantang_Street_Canal.jpg?width=640" alt="乌镇西栅" data-fallback="桐乡 · 乌镇西栅（沪杭正中间）" />
+          <div class="spot-body"><div class="spot-name">乌镇西栅（周二低人流）</div><div class="spot-desc">全平地石板路+摇橹船，傍晚亮灯绝美</div></div>
         </div>
         <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Yuyuan_Garden.jpg?width=640" alt="豫园" data-fallback="上海 · 豫园 & 沈大成" />
-          <div class="spot-body"><div class="spot-name">豫园老街 &amp; 沈大成买青团</div><div class="spot-desc">明代江南名园，南翔馒头店所在地</div></div>
+          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/1000_Trees_04.jpg?width=640" alt="天安千树" data-fallback="上海 · 天安·千树 (Plan B)" />
+          <div class="spot-body"><div class="spot-name">天安·千树 / 豫园 (若不去乌镇备选)</div><div class="spot-desc">苏州河悬浮森林建筑 &amp; 城隍庙</div></div>
         </div>
       </div>
       <div class="ext-grid">
         <details class="ext-box">
-          <summary>🚇 交通接驳（高铁 + 杭州地铁4/1号线） · 💰 当日预算约 ¥1,980</summary>
-          <div class="ext-content">高铁 ¥73×4=¥292；杭州城市阳台就在地铁4/7号线「市民中心站」旁。</div>
+          <summary>🚇 交通接驳（高铁分段买：虹桥→桐乡→杭州东） · 💰 当日预算约 ¥2,380</summary>
+          <div class="ext-content">
+            <strong>分段高铁：</strong>上海虹桥 → 桐乡站（35分，¥46/人）；桐乡站 → 杭州东站（17分，¥28/人）。<br>
+            <strong>桐乡站↔乌镇西栅：</strong>滴滴约30分钟（¥60/车）或 K282 公交直达。西栅门票 ¥150/人。
+          </div>
+        </details>
+        <details class="ext-box">
+          <summary>🔄 备用方案 Plan B（若不想中途下车或下雨）</summary>
+          <div class="ext-content">跳过乌镇，上午在上海逛<strong>天安·千树 + 豫园（南翔馒头店）</strong>，15:30 直接高铁50分钟回杭州。</div>
         </details>
       </div>
     </div>
 
-    <!-- D7 (MERGED SURVEY SPOTS, ZERO BACKTRACKING NORTH -> SOUTH -> AIRPORT) -->
-    <div class="day-block">
+    <!-- D7 -->
+    <div class="day-block" data-day="d7">
       <div class="day-head">
         <div>
           <div class="day-title">D7 · 03/03 (周三) · 杭州：小河直街 → 里西湖公交船 → 德寿宫 → 河坊街/大马弄 → 机场</div>
           <div style="font-size:0.82rem;color:var(--muted);">🌅 06:20 天亮 · 🌇 17:58 天黑 · 调研亮点全整合 + 由北向南零回头</div>
         </div>
         <span class="tag tag-easy">全平地 · 几乎零爬坡</span>
+      </div>
+      <div class="day-focus-banner">
+        <div class="day-focus-route">🧭 今日主线：小河直街(北) ➔ 里西湖公交船 ➔ 德寿宫红墙 ➔ 河坊街/大马弄 ➔ 机场酒店(东)</div>
+        <div>🎯 <strong>重点：</strong>由北向南再向东直奔机场，避开断桥人海、全程平地护膝。</div>
       </div>
       <div class="slot-list">
         <div class="slot-item run-slot">
@@ -742,13 +840,17 @@
     </div>
 
     <!-- D8 -->
-    <div class="day-block">
+    <div class="day-block" data-day="d8">
       <div class="day-head">
         <div>
           <div class="day-title">D8 · 03/04 (周四) · 杭州萧山机场 → 返程吉隆坡</div>
           <div style="font-size:0.82rem;color:var(--muted);">✈️ 09:00 起飞 (JH8677) · 步行 5 分钟进 T4</div>
         </div>
         <span class="tag tag-easy">零赶路焦虑</span>
+      </div>
+      <div class="day-focus-banner">
+        <div class="day-focus-route">🧭 今日主线：06:15起床 ➔ 连廊步行5分钟进T4 ➔ 09:00 起飞返马</div>
+        <div>🎯 <strong>重点：</strong>住机场凯悦嘉轩，早班机也能睡足觉。</div>
       </div>
       <div class="slot-list">
         <div class="slot-item"><div class="slot-time">06:15 – 09:00</div><div>退房经连廊步行 5 分钟直达 T4 航站楼值机 → 09:00 平安返马。</div></div>
@@ -764,10 +866,11 @@
     <div class="card">
       <div class="map-controls">
         <div class="pill-group" id="cityZoomBtns">
-          <button class="pill-btn active" data-lat="30.85" data-lng="120.85" data-z="8">🌏 全程总览（杭苏沪）</button>
-          <button class="pill-btn" data-lat="31.310" data-lng="120.625" data-z="13">🏯 放大看苏州（西园寺/双塔/山塘）</button>
-          <button class="pill-btn" data-lat="31.215" data-lng="121.485" data-z="12">🏙️ 放大看上海（武康/北外滩/迪士尼）</button>
-          <button class="pill-btn" data-lat="30.260" data-lng="120.155" data-z="12">🌿 放大看杭州（小河/里西湖/德寿宫）</button>
+          <button class="pill-btn active" data-lat="30.85" data-lng="120.85" data-z="8">🌏 全程总览（杭苏沪乌）</button>
+          <button class="pill-btn" data-lat="31.310" data-lng="120.625" data-z="13">🏯 苏州（西园寺/双塔/山塘）</button>
+          <button class="pill-btn" data-lat="31.215" data-lng="121.485" data-z="12">🏙️ 上海（武康/北外滩/迪士尼）</button>
+          <button class="pill-btn" data-lat="30.746" data-lng="120.490" data-z="13">🏮 D6 乌镇西栅（沪杭正中间）</button>
+          <button class="pill-btn" data-lat="30.260" data-lng="120.155" data-z="12">🌿 杭州（小河/里西湖/德寿宫）</button>
         </div>
         <div class="layer-toggles">
           <label><input type="checkbox" id="chkRoute" checked /> 🚄 高铁/顺路动线</label>
@@ -1007,12 +1110,54 @@
           <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/ShengJianBaoShanghaiChina.jpg?width=640" alt="小杨生煎与莱小笼" data-fallback="上海 · 小杨生煎 & 莱小笼" />
           <div class="spot-body"><div><div class="spot-name">12. 上海 · 小杨生煎 / 莱小笼 / 南翔馒头</div><div class="spot-desc">底部焦脆喷汁生煎配蟹黄小笼包，豫园城隍庙必打卡。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=南翔馒头店豫园" target="_blank">📍 高德找店</a></div>
         </div>
+        <div class="spot-card">
+          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Shanghai_oil_noodle.jpg?width=640" alt="鲜得来排骨年糕" data-fallback="上海 · 鲜得来排骨年糕" />
+          <div class="spot-body"><div><div class="spot-name">13. 上海 · 鲜得来排骨年糕 &amp; 葱油拌面</div><div class="spot-desc">外酥里嫩大排配软糯年糕淋甜面酱，老上海地道风味。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=鲜得来排骨年糕上海" target="_blank">📍 高德找店</a></div>
+        </div>
+        <div class="spot-card">
+          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/ChineseNoodles.jpg?width=640" alt="乌镇书生羊肉面" data-fallback="乌镇 · 书生羊肉面" />
+          <div class="spot-body"><div><div class="spot-name">14. 乌镇 · 书生羊肉面（西栅必吃）</div><div class="spot-desc">早春微凉来一碗红烧湖羊肉面，酥烂浓香暖身。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=书生羊肉面乌镇西栅" target="_blank">📍 高德找店</a></div>
+        </div>
+        <div class="spot-card">
+          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Shantang_Street_Canal.jpg?width=640" alt="乌镇萝卜丝饼与酱鸭" data-fallback="乌镇 · 萝卜丝饼 / 酱鸭 / 姑嫂饼" />
+          <div class="spot-body"><div><div class="spot-name">15. 乌镇 · 萝卜丝饼 &amp; 三珍斋酱鸭</div><div class="spot-desc">西栅老街边走边吃油炸萝卜丝饼（¥5），酱鸭鲜甜不腻。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=乌镇西栅滋啦啦油煎铺" target="_blank">📍 高德找店</a></div>
+        </div>
+        <div class="spot-card">
+          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/ChineseNoodles.jpg?width=640" alt="杭州片儿川与龙井虾仁" data-fallback="杭州 · 方老大面片儿川 & 龙井虾仁" />
+          <div class="spot-body"><div><div class="spot-name">16. 杭州 · 片儿川（方老大）&amp; 龙井虾仁</div><div class="spot-desc">冬笋雪菜肉丝片儿川鲜美爽口；手剥河虾配明前龙井。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=方老大面杭州" target="_blank">📍 高德找店</a></div>
+        </div>
+        <div class="spot-card">
+          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/DongPoRou.jpg?width=640" alt="杭州东坡肉与酒酿馒头" data-fallback="杭州 · 东坡肉 & 糯米酒酿馒头" />
+          <div class="spot-body"><div><div class="spot-name">17. 杭州 · 福缘居东坡肉 &amp; 酒酿馒头</div><div class="spot-desc">外酥里嫩脆皮大肠 + 入口即化东坡肉，夹酒酿馒头一绝。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=福缘居杭州" target="_blank">📍 高德找店</a></div>
+        </div>
+        <div class="spot-card">
+          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pingjiang_Road,_Suzhou.jpg?width=640" alt="苏州鸡头米糖水" data-fallback="苏州 · 桂花鸡头米 / 赤豆小圆子" />
+          <div class="spot-body"><div><div class="spot-name">18. 苏州 · 桂花鸡头米 &amp; 赤豆糊小圆子</div><div class="spot-desc">潘玉麟糖粥、温热鸡头米糖水，软糯清甜极其养胃。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=潘玉麟糖粥苏州" target="_blank">📍 高德找店</a></div>
+        </div>
       </div>
     </div>
   </section>
 </div>
 
 <script>
+  // Day Switcher Filter in Itinerary Tab
+  const dayChips = document.querySelectorAll("#daySwitcher .day-chip");
+  const dayBlocks = document.querySelectorAll("#tab-itinerary .day-block");
+  dayChips.forEach(chip => {
+    chip.addEventListener("click", () => {
+      dayChips.forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      const target = chip.dataset.day;
+      dayBlocks.forEach(block => {
+        if (target === "all" || block.dataset.day === target) {
+          block.classList.remove("hidden-day");
+        } else {
+          block.classList.add("hidden-day");
+        }
+      });
+    });
+  });
+
   const tabBtns = document.querySelectorAll("#mainTabs .tab-btn");
   const tabPanels = document.querySelectorAll(".tab-panel");
   let mapInitialized = false, mapObj = null;
@@ -1059,7 +1204,8 @@
     const foodGroup = L.layerGroup().addTo(mapObj);
     const metroGroup = L.layerGroup().addTo(mapObj);
 
-    L.polyline([[30.2910, 120.2130], [31.3302, 120.6105], [31.1940, 121.3205], [30.2910, 120.2130]], { color: "#e11d48", weight: 3, dashArray: "8,8", opacity: 0.8 }).addTo(routeGroup);
+    L.polyline([[30.2910, 120.2130], [31.3302, 120.6105], [31.1940, 121.3205], [30.6315, 120.5565], [30.2910, 120.2130]], { color: "#e11d48", weight: 3, dashArray: "8,8", opacity: 0.8 }).addTo(routeGroup);
+    L.polyline([[30.6315, 120.5565], [30.7460, 120.4900]], { color: "#0d6e66", weight: 3, dashArray: "5,5", opacity: 0.8 }).addTo(routeGroup);
     L.polyline([[30.3125, 120.1365], [30.2440, 120.1380], [30.2450, 120.1755], [30.2395, 120.1710], [30.2369, 120.4344]], { color: "#0d6e66", weight: 3.5, opacity: 0.85 }).addTo(routeGroup);
 
     function addM(grp, lat, lng, color, iconText, title, desc, kw) {
@@ -1092,7 +1238,9 @@
     addM(spotGroup, 31.2485, 121.4910, "#0d6e66", "📍", "D4 上海·北外滩&太公线轮渡", "2元轮渡+东方明珠机位", "上海北外滩公园");
     addM(spotGroup, 31.1413, 121.6580, "#0d6e66", "🏰", "D5 上海迪士尼", "03/01 周一低峰日", "上海迪士尼乐园");
     addM(spotGroup, 31.2435, 121.4415, "#0d6e66", "📍", "D6 上海·天安千树", "苏州河悬浮森林", "上海天安千树");
-    addM(spotGroup, 31.2275, 121.4925, "#0d6e66", "📍", "D6 上海·豫园城隍庙", "南翔小笼+古风园林", "上海豫园");
+    addM(spotGroup, 31.2275, 121.4925, "#0d6e66", "📍", "D6 上海·豫园城隍庙(Plan B)", "南翔小笼+古风园林", "上海豫园");
+    addM(spotGroup, 30.7460, 120.4900, "#0d6e66", "🏮", "D6 桐乡·乌镇西栅", "沪杭正中间顺路水乡，书生羊肉面+初灯", "乌镇西栅");
+    addM(metroGroup, 30.6315, 120.5565, "#7c3aed", "🚄", "桐乡站 (乌镇高铁站)", "虹桥35分直达；去杭州东仅17分", "桐乡站");
     addM(spotGroup, 30.3125, 120.1365, "#0d6e66", "📍", "D7 ① 杭州·小河直街&公园", "隈研吾设计油库公园", "杭州小河直街");
     addM(spotGroup, 30.2440, 120.1380, "#0d6e66", "📍", "D7 ② 杭州·里西湖&公交船", "避断桥人潮，水杉极美", "杭州里西湖");
     addM(spotGroup, 30.2448, 120.1305, "#0d6e66", "🌿", "杭州避人潮·郭庄", "西湖园林之冠，看苏堤远景无人挤", "杭州郭庄");
