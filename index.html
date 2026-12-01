@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="江南慢旅" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-  <title>江南慢旅 · 杭苏沪8天7夜全攻略（融合调研笔记版）</title>
+  <title>江南慢旅 · 杭苏沪乌8天7夜家庭全攻略</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
@@ -35,13 +35,14 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: radial-gradient(circle at top right, #e8f3ef 0%, var(--bg) 42%);
       color: var(--text);
       line-height: 1.65;
-      padding: 20px 16px 72px;
+      padding: 20px 16px 76px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -50,7 +51,7 @@
     header {
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, #0b534d 0%, #116f67 55%, #1d8a7e 100%);
-      color: #fff; padding: 30px 32px; border-radius: 20px; margin-bottom: 18px;
+      color: #fff; padding: 28px 30px; border-radius: 20px; margin-bottom: 16px;
       box-shadow: 0 18px 36px -16px rgba(11, 83, 77, 0.45);
     }
     header::after {
@@ -59,56 +60,81 @@
       background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%);
       pointer-events: none;
     }
-    header h1 { font-size: 1.62rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-    header .subtitle { font-size: 0.85rem; opacity: 0.96; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+    header h1 { font-size: 1.58rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    header .subtitle { font-size: 0.84rem; opacity: 0.96; display: flex; flex-wrap: wrap; gap: 7px 10px; }
 
     .badge {
       display: inline-flex; align-items: center; gap: 5px;
       background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(4px); padding: 5px 12px; border-radius: 999px; font-size: 0.8rem;
+      backdrop-filter: blur(4px); padding: 4px 11px; border-radius: 999px; font-size: 0.79rem;
     }
 
-    html, body { overflow-x: hidden; }
     .tabs-bar {
-      position: sticky; top: 10px; z-index: 1100;
-      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);
+      position: sticky; top: 8px; z-index: 1100;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
       border: 1px solid rgba(226, 232, 228, 0.9); border-radius: 16px;
-      padding: 7px; margin-bottom: 22px; display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 7px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px;
       box-shadow: 0 10px 25px -10px rgba(20, 34, 30, 0.14);
     }
     .tab-btn {
       border: none; background: transparent; color: var(--muted);
-      padding: 9px 15px; border-radius: 11px; font-size: 0.86rem; font-weight: 600;
-      cursor: pointer; transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 9px 14px; border-radius: 11px; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease;
     }
     .tab-btn:hover { background: #eef4f1; color: var(--text); }
     .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px -4px rgba(13, 110, 102, 0.45); }
+    .tab-short { display: none; }
+    .tab-full { display: inline; }
 
-    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
     .tab-panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .kpi-card, .card {
+    .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
     }
-    .card { margin-bottom: 20px; padding: 24px; }
-    .kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-    .kpi-value { font-size: 1.45rem; font-weight: 800; color: var(--text); }
-    .kpi-sub { font-size: 0.8rem; color: var(--primary); margin-top: 4px; font-weight: 500; }
+    .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-title { font-size: 1.12rem; font-weight: 700; }
 
-    .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .card-title { font-size: 1.15rem; font-weight: 700; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi-card {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+    .kpi-value { font-size: 1.32rem; font-weight: 800; color: var(--text); }
+    .kpi-sub { font-size: 0.78rem; color: var(--primary); margin-top: 2px; font-weight: 600; }
 
     .pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
     .pill-btn {
       border: 1px solid var(--border); background: #fff; color: var(--muted);
-      padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.81rem; font-weight: 600;
       cursor: pointer; transition: all 0.15s ease;
     }
     .pill-btn:hover { border-color: var(--primary); color: var(--primary); background: #f4fbf9; }
-    .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+    .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .pill-btn.mom-active { background: #be123c; border-color: #be123c; color: #fff; }
+
+    .sticky-controls {
+      position: sticky; top: 64px; z-index: 450;
+      background: rgba(244, 246, 244, 0.95); backdrop-filter: blur(8px);
+      padding: 8px 4px 10px; margin: 0 -4px 12px; border-radius: 12px;
+      border-bottom: 1px solid rgba(226, 232, 228, 0.8);
+    }
+    .day-switcher {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .day-switcher::-webkit-scrollbar { display: none; }
+    .day-chip {
+      flex: 0 0 auto; border: 1px solid var(--border); background: #fff; color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.81rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .day-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .action-toolbar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
     .tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
     .tag-easy { background: var(--primary-light); color: var(--primary-deep); }
@@ -116,75 +142,30 @@
     .tag-walk { background: var(--blue-light); color: var(--blue); }
     .tag-run { background: var(--rose-light); color: var(--rose); }
 
-    .day-focus-banner {
-      background: linear-gradient(135deg, #eefaf6 0%, #f4f9ff 100%);
-      border: 1px solid #cce7df;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 0.86rem;
-    }
-    .day-focus-route {
-      font-weight: 700;
-      color: var(--primary-deep);
-      font-size: 0.92rem;
-      margin-bottom: 4px;
-    }
-    .day-switcher {
-      position: sticky;
-      top: 66px;
-      z-index: 450;
-      background: rgba(244, 246, 244, 0.94);
-      backdrop-filter: blur(8px);
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 8px 4px;
-      margin: 0 -4px 12px;
-      border-radius: 12px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .day-switcher::-webkit-scrollbar { display: none; }
-    .day-chip {
-      flex: 0 0 auto;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .day-chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 10px -4px rgba(13, 110, 102, 0.45);
-    }
-    .day-block.hidden-day { display: none; }
     .day-block {
       border: 1px solid var(--border); border-radius: var(--radius);
-      background: var(--surface); padding: 22px; margin-bottom: 18px;
-      box-shadow: var(--shadow-sm); transition: box-shadow 0.2s ease;
+      background: var(--surface); padding: 20px; margin-bottom: 18px;
+      box-shadow: var(--shadow-sm); scroll-margin-top: 150px;
     }
-    .day-block:hover { box-shadow: var(--shadow-md); }
+    .day-block.hidden-day { display: none; }
     .day-head {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; padding-bottom: 13px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+      gap: 8px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-    .day-title { font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .day-title { font-size: 1.07rem; font-weight: 700; }
 
-    .slot-list {
-      position: relative; display: grid; gap: 10px; margin-bottom: 14px;
-      padding-left: 14px; border-left: 2px solid #dce8e4;
+    .day-focus-banner {
+      background: linear-gradient(135deg, #eefaf6 0%, #f4f9ff 100%);
+      border: 1px solid #cce7df; border-radius: 12px; padding: 11px 14px;
+      margin-bottom: 14px; font-size: 0.85rem;
     }
+    .day-focus-route { font-weight: 700; color: var(--primary-deep); font-size: 0.91rem; margin-bottom: 4px; }
+
+    .slot-list { position: relative; display: grid; gap: 10px; margin-bottom: 14px; padding-left: 14px; border-left: 2px solid #dce8e4; }
     .slot-item {
-      position: relative; display: grid; grid-template-columns: 126px 1fr; gap: 12px;
-      padding: 13px 15px; border-radius: 12px; background: var(--surface-soft);
-      font-size: 0.89rem; border: 1px solid #edf2ef;
+      position: relative; display: grid; grid-template-columns: 124px 1fr; gap: 12px;
+      padding: 12px 14px; border-radius: 12px; background: var(--surface-soft);
+      font-size: 0.88rem; border: 1px solid #edf2ef; transition: all 0.15s ease;
     }
     .slot-item::before {
       content: ""; position: absolute; left: -20px; top: 18px;
@@ -196,1137 +177,1053 @@
     .slot-time { font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
     .run-slot .slot-time { color: var(--rose); }
 
+    /* Mom-Friendly Filter Highlighting */
+    body.mom-mode .slot-item.run-slot { opacity: 0.35; }
+    body.mom-mode .slot-item.mom-highlight {
+      background: #fffbeb; border: 1.5px solid #f59e0b;
+      box-shadow: 0 4px 12px -4px rgba(245, 158, 11, 0.25);
+    }
+    body.mom-mode .mom-banner { display: block; }
+    .mom-banner {
+      display: none; background: #fff1f2; border-left: 3px solid #be123c;
+      padding: 8px 12px; border-radius: 8px; font-size: 0.83rem; color: #9f1239; margin-bottom: 12px;
+    }
+
     .hl-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
     .hl-pill {
       display: inline-flex; align-items: center; gap: 4px;
-      font-size: 0.77rem; padding: 3px 9px; border-radius: 7px; font-weight: 600; text-decoration: none;
+      font-size: 0.76rem; padding: 3px 9px; border-radius: 7px; font-weight: 600; text-decoration: none;
     }
     .hl-dur { background: #e6ece9; color: #334155; }
     .hl-food { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .hl-food:hover { background: #fde68a; }
     .hl-spot { background: #d5f3ed; color: #094d47; }
+    .hl-mom { background: #ffe4e6; color: #be123c; }
 
     .ext-grid { display: grid; gap: 8px; margin-top: 12px; }
     details.ext-box { border: 1px solid var(--border); border-radius: 11px; background: #fcfdfc; overflow: hidden; }
     details.ext-box summary {
-      padding: 11px 15px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      padding: 10px 14px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
       list-style: none; display: flex; justify-content: space-between; align-items: center;
       color: #334155; background: #f8faf9;
     }
     details.ext-box summary::-webkit-details-marker { display: none; }
-    details.ext-box summary::after { content: "＋ 展开细节"; font-size: 0.78rem; color: var(--primary); }
+    details.ext-box summary::after { content: "＋ 展开"; font-size: 0.76rem; color: var(--primary); }
     details.ext-box[open] summary::after { content: "－ 收起"; }
-    .ext-content { padding: 13px 15px; font-size: 0.85rem; color: #475569; border-top: 1px solid var(--border); background: #fff; }
+    .ext-content { padding: 12px 14px; font-size: 0.84rem; color: #475569; border-top: 1px solid var(--border); background: #fff; }
 
-    .tab-short { display: none; }
-    .tab-full { display: inline; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
 
     .spot-card {
       border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
       background: #fff; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .spot-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .spot-img { width: 100%; height: 175px; object-fit: cover; background: linear-gradient(135deg, #ccfbf1, #e0f2fe); }
-    .spot-body { padding: 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .spot-name { font-weight: 700; font-size: 0.96rem; margin-bottom: 5px; }
-    .spot-desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 12px; }
+    .spot-img { width: 100%; height: 165px; object-fit: cover; background: linear-gradient(135deg, #ccfbf1, #e0f2fe); }
+    .spot-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .spot-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+    .spot-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
 
     .btn-link {
-      display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: 9px;
-      font-size: 0.81rem; font-weight: 600; text-decoration: none;
-      color: var(--primary); background: #f0fdfa; border: 1px solid #99f6e4; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 600; text-decoration: none; border: 1px solid #bfdbfe;
+      color: #1d4ed8; background: #eff6ff; cursor: pointer; transition: all 0.15s ease;
     }
-    .btn-link:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-map { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
-    .btn-map:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .btn-link:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .btn-teal { color: var(--primary-deep); background: #f0fdfa; border-color: #99f6e4; }
+    .btn-teal:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    #chinaMap { width: 100%; height: 550px; border-radius: 14px; border: 1px solid var(--border); z-index: 1; }
-    .map-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .hotel-card {
+      border: 1px solid var(--border); border-radius: 14px; padding: 18px; background: #fff; box-shadow: var(--shadow-sm);
+    }
+    .rating-pill {
+      display: inline-flex; align-items: center; gap: 4px; background: #fef3c7; color: #92400e;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.77rem; font-weight: 700; white-space: nowrap;
+    }
+
+    #chinaMap { width: 100%; height: 540px; border-radius: 14px; border: 1px solid var(--border); z-index: 1; }
+    .map-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .layer-toggles {
-      display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.82rem;
-      padding: 8px 14px; background: var(--surface-soft); border-radius: 10px; border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.81rem;
+      padding: 8px 12px; background: var(--surface-soft); border-radius: 10px; border: 1px solid var(--border);
     }
     .layer-toggles label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-weight: 600; }
 
-    .hotel-card {
-      border: 1px solid var(--border); border-radius: 14px; padding: 20px; background: #fff;
-      box-shadow: var(--shadow-sm); transition: transform 0.18s ease, box-shadow 0.18s ease;
+    .fx-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; align-items: end; }
+    .fx-input {
+      width: 100%; padding: 9px 11px; font-size: 0.98rem; font-weight: 700;
+      border: 1.5px solid var(--border); border-radius: 10px; outline: none; color: var(--text); background: #fff;
     }
-    .hotel-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .rating-pill {
-      display: inline-flex; align-items: center; gap: 4px; background: #fef3c7; color: #92400e;
-      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+    .fx-input:focus { border-color: var(--primary); }
+
+    .taxi-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      background: var(--surface-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .taxi-zh { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+    .taxi-en { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
+    .taxi-meta { font-size: 0.8rem; color: var(--muted); }
+    .taxi-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(5px);
+      align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 22px; padding: 28px 22px; max-width: 480px; width: 100%;
+      text-align: center; box-shadow: 0 24px 48px rgba(0,0,0,0.4);
     }
 
-    .chart-wrap { position: relative; width: 100%; overflow-x: auto; }
-    svg.elev-chart { width: 100%; min-width: 680px; height: 295px; display: block; }
-    .tooltip {
-      position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.94); color: #fff;
-      padding: 10px 14px; border-radius: 10px; font-size: 0.82rem; line-height: 1.45;
-      max-width: 260px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); opacity: 0; transition: opacity 0.12s ease; z-index: 20;
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.79rem; background: var(--surface-soft); }
+
+    .chk-list { display: grid; gap: 8px; margin-top: 8px; }
+    .chk-item {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.84rem;
     }
+    .chk-left { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; flex: 1; }
+    .chk-left input { margin-top: 4px; accent-color: var(--primary); width: 16px; height: 16px; flex-shrink: 0; }
+    .chk-item.done .chk-text { text-decoration: line-through; color: var(--muted); }
+    .due-tag { font-size: 0.73rem; padding: 2px 7px; border-radius: 6px; background: #fef3c7; color: #92400e; font-weight: 700; white-space: nowrap; }
+    .del-btn { border: none; background: transparent; color: #94a3b8; cursor: pointer; font-size: 0.9rem; padding: 0 4px; }
+    .del-btn:hover { color: var(--rose); }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
-    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; background: var(--surface-soft); }
+    .add-chk-row { display: flex; gap: 8px; margin-top: 10px; }
+    .add-chk-row input { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.85rem; }
 
-    .tip-box { margin-top: 12px; padding: 12px 15px; background: #eefaf6; border-left: 3px solid var(--primary); border-radius: 8px; font-size: 0.85rem; color: #094d47; }
-    .warn-box { padding: 13px 16px; background: #fffbeb; border-left: 3px solid var(--accent); border-radius: 10px; font-size: 0.85rem; color: #92400e; margin-bottom: 16px; }
+    .tip-box { margin-top: 10px; padding: 11px 14px; background: #eefaf6; border-left: 3px solid var(--primary); border-radius: 8px; font-size: 0.84rem; color: #094d47; }
+    .warn-box { padding: 12px 15px; background: #fffbeb; border-left: 3px solid var(--accent); border-radius: 10px; font-size: 0.84rem; color: #92400e; margin-bottom: 14px; }
 
     @media (max-width: 640px) {
-      body { padding: 12px 10px calc(88px + env(safe-area-inset-bottom)); }
+      body { padding: 12px 10px calc(86px + env(safe-area-inset-bottom)); }
       header { padding: 18px 16px; }
-      header h1 { font-size: 1.2rem; }
+      header h1 { font-size: 1.18rem; }
       .card, .day-block { padding: 14px; }
       .slot-list { padding-left: 10px; }
       .slot-item { grid-template-columns: 1fr; gap: 4px; padding: 11px 12px; }
       .slot-item::before { left: -16px; }
-      #chinaMap { height: 58vh; min-height: 340px; }
-      .map-controls { flex-direction: column; align-items: stretch; }
-      .day-switcher { top: 0; border-radius: 0 0 12px 12px; padding: 8px 6px; margin: -6px -10px 12px; border-bottom: 1px solid var(--border); }
+      #chinaMap { height: 56vh; min-height: 340px; }
+      .sticky-controls { top: 0; border-radius: 0 0 12px 12px; margin: -6px -10px 12px; padding: 8px 10px; }
       .day-block .grid-2, .day-block .grid-3 {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        gap: 10px;
-        padding-bottom: 6px;
-        -webkit-overflow-scrolling: touch;
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 6px; -webkit-overflow-scrolling: touch;
       }
-      .day-block .grid-2 .spot-card, .day-block .grid-3 .spot-card {
-        flex: 0 0 78%;
-        scroll-snap-align: start;
-      }
-      .day-block .spot-img { height: 135px; }
+      .day-block .grid-2 .spot-card, .day-block .grid-3 .spot-card { flex: 0 0 78%; scroll-snap-align: start; }
+      .day-block .spot-img { height: 132px; }
       .tab-full { display: none; }
-      .tab-short { display: block; font-size: 0.72rem; margin-top: 2px; }
-
-      /* Mobile Bottom App Tab Bar */
+      .tab-short { display: block; font-size: 0.71rem; margin-top: 2px; }
       .tabs-bar {
-        position: fixed;
-        top: auto;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        margin: 0;
-        border-radius: 16px 16px 0 0;
-        border-left: none;
-        border-right: none;
-        border-bottom: none;
+        position: fixed; top: auto; bottom: 0; left: 0; right: 0; margin: 0;
+        border-radius: 16px 16px 0 0; border: none; border-top: 1px solid var(--border);
         padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 3px;
-        background: rgba(255, 255, 255, 0.97);
-        box-shadow: 0 -8px 24px -8px rgba(20, 34, 30, 0.18);
+        display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px;
+        background: rgba(255, 255, 255, 0.97); box-shadow: 0 -8px 24px -8px rgba(20, 34, 30, 0.18);
       }
-      .tab-btn {
-        padding: 6px 2px;
-        font-size: 1.05rem;
-        line-height: 1.1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
-      }
+      .tab-btn { padding: 6px 2px; font-size: 1.04rem; line-height: 1.1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; }
     }
 
-    .fx-box {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 12px; align-items: end;
+    /* Clean Offline PDF / Print Stylesheet */
+    @media print {
+      body { background: #fff !important; padding: 0 !important; color: #000 !important; font-size: 11pt; }
+      .tabs-bar, .sticky-controls, .add-chk-row, .del-btn, #chkResetBtn, .modal-backdrop, .btn-link, #printBtn, #chinaMap, .map-controls { display: none !important; }
+      .tab-panel { display: block !important; }
+      #tab-chinamap { display: none !important; }
+      .day-block.hidden-day { display: block !important; }
+      .day-block, .card, .hotel-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; margin-bottom: 12px !important; }
+      header { background: #0d6e66 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      details.ext-box { border: 1px solid #cbd5e1 !important; }
+      details.ext-box > .ext-content { display: block !important; }
     }
-    .fx-input {
-      width: 100%; padding: 10px 12px; font-size: 1.05rem; font-weight: 700;
-      border: 1.5px solid var(--border); border-radius: 10px; outline: none;
-      color: var(--text); background: #fff;
-    }
-    .fx-input:focus { border-color: var(--primary); }
-    .addr-card {
-      padding: 12px 14px; border-radius: 11px; border: 1px solid var(--border);
-      background: var(--surface-soft); cursor: pointer; transition: all 0.15s ease;
-    }
-    .addr-card:hover { border-color: var(--primary); background: #eefaf6; }
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; z-index: 2000;
-      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px);
-      align-items: center; justify-content: center; padding: 20px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: #fff; border-radius: 20px; padding: 26px 22px; max-width: 440px; width: 100%;
-      text-align: center; box-shadow: 0 24px 48px rgba(0,0,0,0.3);
-    }
-    .chk-list { display: grid; gap: 8px; margin-top: 8px; }
-    .chk-item {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 9px 12px; border-radius: 10px;
-      background: var(--surface-soft); border: 1px solid var(--border);
-      cursor: pointer; font-size: 0.85rem; transition: background 0.15s ease;
-    }
-    .chk-item:hover { background: #eef6f3; }
-    .chk-item input { margin-top: 4px; accent-color: var(--primary); width: 16px; height: 16px; flex-shrink: 0; }
-    .chk-item.done span { text-decoration: line-through; color: var(--muted); }
   </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>江南慢旅 · 杭苏沪 8天7夜全攻略（融合 NotebookLM 调研版）</h1>
+    <h1>江南慢旅 · 杭苏沪乌 8天7夜家庭全攻略</h1>
     <div class="subtitle">
       <span class="badge">📅 2027/02/25 (四) - 03/04 (四)</span>
-      <span class="badge">👥 4人家庭行（含妈妈 · 平地低人潮）</span>
-      <span class="badge">🧭 零折返顺路：杭 → 苏 → 沪(周一迪士尼) → 杭</span>
-      <span class="badge">📝 已融合：西园寺/双塔市集/里西湖/小河直街/德寿宫/北外滩/千树</span>
+      <span class="badge">👥 4人家庭行（含妈妈 · 平地护膝）</span>
+      <span class="badge">🧭 零折返：杭 → 苏 → 沪(周一迪士尼) → 乌镇 → 杭</span>
+      <span class="badge">✈️ HJ8678 / JH8677</span>
     </div>
   </header>
 
   <nav class="tabs-bar" id="mainTabs">
-    <button class="tab-btn active" data-tab="itinerary"><span>🗓️</span><span class="tab-full"> 逐日顺路行程（含交通/预算/Plan B）</span><span class="tab-short">行程</span></button>
-    <button class="tab-btn" data-tab="chinamap"><span>🗺️</span><span class="tab-full"> 中国全路线可视化地图（高德+地铁）</span><span class="tab-short">地图</span></button>
-    <button class="tab-btn" data-tab="toolkit"><span>🧰</span><span class="tab-full"> 实用工具（汇率/打车对比/地址卡）</span><span class="tab-short">工具</span></button>
+    <button class="tab-btn active" data-tab="itinerary"><span>🗓️</span><span class="tab-full"> 逐日顺路行程</span><span class="tab-short">行程</span></button>
+    <button class="tab-btn" data-tab="chinamap"><span>🗺️</span><span class="tab-full"> 路线地图（高德/Apple/Google）</span><span class="tab-short">地图</span></button>
+    <button class="tab-btn" data-tab="toolkit"><span>🧰</span><span class="tab-full"> 实用工具（汇率/打车/双语卡）</span><span class="tab-short">工具</span></button>
     <button class="tab-btn" data-tab="running"><span>🏃‍♂️</span><span class="tab-full"> 晨跑路线</span><span class="tab-short">晨跑</span></button>
-    <button class="tab-btn" data-tab="hotels"><span>🏨</span><span class="tab-full"> 调研酒店 &amp; 地铁选址</span><span class="tab-short">酒店</span></button>
-    <button class="tab-btn" data-tab="food"><span>🍜</span><span class="tab-full"> 调研美食大全 (18道)</span><span class="tab-short">美食</span></button>
+    <button class="tab-btn" data-tab="hotels"><span>🏨</span><span class="tab-full"> 酒店 &amp; 地铁</span><span class="tab-short">酒店</span></button>
+    <button class="tab-btn" data-tab="food"><span>🍜</span><span class="tab-full"> 地道美食 (18道)</span><span class="tab-short">美食</span></button>
   </nav>
 
-  <!-- TAB 1: ITINERARY -->
+  <!-- TAB 1: DYNAMICALLY RENDERED ITINERARY -->
   <section class="tab-panel active" id="tab-itinerary">
-    <div class="day-switcher" id="daySwitcher">
-      <button class="day-chip active" data-day="all">📋 全部 8 天</button>
-      <button class="day-chip" data-day="d1">D1 · 02/25 抵杭</button>
-      <button class="day-chip" data-day="d2">D2 · 02/26 苏州</button>
-      <button class="day-chip" data-day="d3">D3 · 02/27 苏州</button>
-      <button class="day-chip" data-day="d4">D4 · 02/28 上海</button>
-      <button class="day-chip" data-day="d5">D5 · 03/01 迪士尼</button>
-      <button class="day-chip" data-day="d6">D6 · 03/02 乌镇→杭</button>
-      <button class="day-chip" data-day="d7">D7 · 03/03 杭州</button>
-      <button class="day-chip" data-day="d8">D8 · 03/04 返程</button>
+    <div class="sticky-controls">
+      <div class="day-switcher" id="daySwitcher"></div>
+      <div class="action-toolbar">
+        <button type="button" class="pill-btn" id="toggleAllDetailsBtn">📂 全部展开细节</button>
+        <button type="button" class="pill-btn" id="momModeBtn">👵 妈妈护膝模式</button>
+        <button type="button" class="pill-btn" id="printBtn">🖨️ 打印 / 存PDF</button>
+      </div>
     </div>
 
-    <div class="warn-box">
-      <strong>📌 调研笔记预约提醒：</strong> ① <strong>苏州博物馆（本馆）</strong>需提前 7 天预约；② <strong>南宋德寿宫遗址博物馆</strong>需提前在官方小程序预约；③ <strong>上海迪士尼</strong>已锁定 <strong>03/01（周一）</strong> 低峰日；④ <strong>乌镇西栅</strong>安排在 <strong>03/02（周二）</strong> 沪→杭顺路中途站，行李可寄存在西栅游客服务中心。
-    </div>
-
-    <!-- LocalStorage Booking & Prep Checklist -->
+    <!-- Actionable Pre-Trip Checklist -->
     <details class="ext-box" style="margin-bottom:14px;" id="checklistBox">
-      <summary style="background:#fff7ed;color:#9a3412;font-size:0.94rem;">
-        <span>✅ 出行前预订与准备清单（自动保存在本机 · <strong id="chkProgress">0/8 已完成</strong>）</span>
+      <summary style="background:#fff7ed;color:#9a3412;font-size:0.92rem;">
+        <span>✅ 行前预订与截止日期清单（本机保存 · <strong id="chkProgress">0/8 已完成</strong>）</span>
       </summary>
       <div class="ext-content">
         <div class="chk-list" id="chkList"></div>
-        <div style="margin-top:10px;display:flex;justify-content:flex-end;">
-          <button type="button" class="pill-btn" id="chkResetBtn">重置勾选</button>
+        <div class="add-chk-row">
+          <input type="text" id="customChkInput" placeholder="添加自定义待办/行李（如：带转换插头、买迪士尼发箍）..." />
+          <button type="button" class="pill-btn active" id="addChkBtn">＋ 添加</button>
+        </div>
+        <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+          <button type="button" class="pill-btn" id="chkResetBtn">恢复默认清单</button>
         </div>
       </div>
     </details>
 
-    <details class="ext-box" style="margin-bottom:18px;">
-      <summary style="background:#f0fdfa;color:#0f766e;font-size:0.94rem;">
-        <span>💰 全程 8天7夜 4人总预算估算（不含已购国际机票 · 点击展开与切换档次）</span>
+    <!-- Dynamic Budget & Currency Calculator -->
+    <details class="ext-box" style="margin-bottom:18px;" id="budgetBox">
+      <summary style="background:#eefaf6;color:#094d47;font-size:0.92rem;">
+        <span>💰 动态预算与汇率计算器（不含已购机票 · <strong id="budgetSummaryText">¥17,818 / RM 10,799</strong>）</span>
       </summary>
       <div class="ext-content">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <div class="fx-box" style="margin-bottom:14px;">
           <div>
-            <strong style="font-size:1.15rem;" id="bTotalRmb">¥16,950</strong>
-            <span style="color:var(--primary);font-weight:700;margin-left:8px;" id="bTotalMyr">约 RM 10,273</span>
-            <span style="color:var(--muted);font-size:0.82rem;margin-left:8px;" id="bPerPerson">（人均 ¥4,238 / RM 2,568）</span>
+            <label style="font-size:0.78rem;color:var(--muted);font-weight:600;">住宿标准</label>
+            <div class="pill-group" id="budgetTierBtns" style="margin-top:4px;">
+              <button type="button" class="pill-btn active" data-tier="comfort">调研高性价比</button>
+              <button type="button" class="pill-btn" data-tier="luxury">轻奢享受</button>
+            </div>
           </div>
-          <div class="pill-group" id="budgetTierBtns">
-            <button class="pill-btn active" data-tier="comfort">调研高性价比（一飞/全季/亚朵）</button>
-            <button class="pill-btn" data-tier="luxury">轻奢享受（南园/西月龙庄/君悦）</button>
+          <div>
+            <label style="font-size:0.78rem;color:var(--muted);font-weight:600;">人数 (Headcount)</label>
+            <input type="number" id="budgetPax" class="fx-input" value="4" min="1" max="12" step="1" />
           </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--muted);font-weight:600;">汇率 (1 MYR = ? RMB)</label>
+            <input type="number" id="budgetFx" class="fx-input" value="1.65" min="0.5" step="0.01" />
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">总计花费</div><div class="kpi-value" id="bTotalRmb">¥17,818</div><div class="kpi-sub" id="bTotalMyr">RM 10,799</div></div>
+          <div class="kpi-card"><div class="kpi-label">人均花费</div><div class="kpi-value" id="bPerPerson">¥4,455</div><div class="kpi-sub" id="bPerPersonMyr">RM 2,700 / 人</div></div>
+          <div class="kpi-card"><div class="kpi-label">日均花费 (8天)</div><div class="kpi-value" id="bPerDay">¥2,227</div><div class="kpi-sub" id="bPerDayMyr">RM 1,350 / 天</div></div>
         </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>项目</th><th>4人计算方式</th><th>RMB</th><th>MYR (1:1.65)</th></tr></thead>
+            <thead><tr><th>项目</th><th>动态计算说明</th><th>RMB</th><th>MYR</th></tr></thead>
             <tbody id="budgetBody"></tbody>
           </table>
         </div>
       </div>
     </details>
 
-    <!-- D1 -->
-    <div class="day-block" data-day="d1">
-      <div class="day-head">
-        <div>
-          <div class="day-title">D1 · 02/25 (周四) · 吉隆坡 → 杭州落地</div>
-          <div style="font-size:0.82rem;color:var(--muted);">🌙 20:55 落地 (HJ8678) · 高容错夜间接驳</div>
-        </div>
-        <span class="tag tag-easy">全平地 · 仅接驳</span>
-      </div>
-      <div class="day-focus-banner">
-        <div class="day-focus-route">🧭 今日主线：萧山机场 T4 ➔ 地铁19号线(23分) ➔ 杭州东站酒店休息</div>
-        <div>🎯 <strong>重点：</strong>夜航落地直接住高铁站旁，养足精神。</div>
-      </div>
-      <div class="slot-list">
-        <div class="slot-item">
-          <div class="slot-time">20:55 – 22:45</div>
-          <div>落地萧山机场 → 入境取行李 → 乘地铁19号线或滴滴入住<strong>杭州东站东广场亚朵 / 地铁沿线全季</strong>，早点休息。</div>
-        </div>
-      </div>
-      <div class="ext-grid">
-        <details class="ext-box">
-          <summary>🚇 交通接驳（19号线末班 23:14 + 夜间大巴 23:40–01:50） · 💰 当日预算约 ¥620</summary>
-          <div class="ext-content">
-            <strong>① 地铁19号线（机场快线 · 首选）：</strong>萧山机场站 → 火车东站（东广场）仅 <strong>22–25 分钟</strong>（¥7/人）。<strong>末班车时间：23:14</strong>（20:55落地正常清关完全赶得上，注意提前5分钟进站）。<br>
-            <strong>② 夜间机场大巴（若航班延误错过地铁）：</strong>GTC 交通中心一楼大巴站，<strong>杭州东站夜班线 23:40/23:50 起发车至凌晨 01:50</strong>（约每30分钟一班，票价约 ¥40/人）。<br>
-            <strong>③ 滴滴六座专车：</strong>4人行李多可直接叫车（约 ¥120/车，35分钟直达酒店门口）。
-          </div>
-        </details>
-      </div>
-    </div>
-
-    <!-- D2 -->
-    <div class="day-block" data-day="d2">
-      <div class="day-head">
-        <div>
-          <div class="day-title">D2 · 02/26 (周五) · 杭州东 → 苏州 · 双塔市集 → 平江路 → 金鸡湖落日</div>
-          <div style="font-size:0.82rem;color:var(--muted);">🌅 06:26 天亮 · 🌇 17:47 天黑 · 由中向东顺路</div>
-        </div>
-        <span class="tag tag-easy">海拔 5m · 调研精华线</span>
-      </div>
-      <div class="day-focus-banner">
-        <div class="day-focus-route">🧭 今日主线：高铁抵苏 ➔ 双塔市集午餐 ➔ 平江路手摇船 ➔ 金鸡湖看落日</div>
-        <div>🎯 <strong>重点：</strong>不爬山、坐摇橹船逛老街，傍晚1号线直达金鸡湖。</div>
-      </div>
-      <div class="slot-list">
-        <div class="slot-item run-slot">
-          <div class="slot-time">🏃 06:30 – 07:20</div>
-          <div><strong>晨跑：</strong>钱塘江城市阳台江堤往返 <strong>6 km</strong>（平直看日出）。</div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">08:30 – 11:35</div>
-          <div>早餐 → 杭州东站乘高铁赴<strong>苏州站</strong> → 入住<strong>平江路/观前街地铁口酒店</strong>放行李。</div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">12:00 – 13:30</div>
-          <div><strong>双塔市集（步行可达）：</strong>一站式打卡苏州烟火气市集。
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 用时 1.5h</span>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=苏州双塔市集" target="_blank">🍜 必吃：老客满鸡蛋饼、拉丝麻糬、桃花三拼生煎</a>
-            </div>
-          </div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">14:15 – 16:45</div>
-          <div><strong>平江路历史街区 + 手摇船：</strong>水陆并行老街，坐手摇船省脚力，吃现做热梅花糕。
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 用时 2.5h</span>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=平江路苏州" target="_blank">🍜 必吃：梅月梅花糕、鑫震源大虾生煎</a>
-            </div>
-          </div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">17:15 – 19:45</div>
-          <div>乘地铁1号线向东至<strong>金鸡湖 &amp; 东方之门</strong>看黄昏落日与湖畔晚餐，随后地铁直回酒店。
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 用时 2.5h</span>
-              <span class="hl-pill hl-spot">✨ 亮点：现代苏州“大裤衩”落日倒影</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="grid-3" style="margin-bottom:12px;">
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pingjiang_Road,_Suzhou.jpg?width=640" alt="平江路" data-fallback="苏州 · 平江路 & 双塔市集" />
-          <div class="spot-body"><div class="spot-name">平江路历史街区 &amp; 双塔市集</div><div class="spot-desc">水陆并行古街 + 蛋饼/拉丝麻糬/梅花糕</div></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/YiPu.jpg?width=640" alt="苏州艺圃" data-fallback="苏州 · 艺圃（可选避人潮小园）" />
-          <div class="spot-body"><div class="spot-name">艺圃 / 耦园（人少小众水园）</div><div class="spot-desc">明清临水茶室，几乎无旅行团</div></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Shantang_Street_Canal.jpg?width=640" alt="金鸡湖水乡" data-fallback="苏州 · 金鸡湖东方之门落日" />
-          <div class="spot-body"><div class="spot-name">金鸡湖东方之门落日</div><div class="spot-desc">1号线直达，开阔环湖步道</div></div>
-        </div>
-      </div>
-      <div class="ext-grid">
-        <details class="ext-box">
-          <summary>🚇 交通接驳（高铁 + 地铁1号线） · 💰 当日预算约 ¥1,980</summary>
-          <div class="ext-content">高铁杭州东→苏州站（¥118×4=¥472）；双塔市集/平江路近1号线「临顿路/相门站」，直达金鸡湖「东方之门站」。</div>
-        </details>
-        <details class="ext-box">
-          <summary>🔄 备用方案 Plan B（若下雨）</summary>
-          <div class="ext-content">金鸡湖东岸就是全室内的<strong>诚品生活苏州</strong>，可逛书店吃晚餐躲雨。</div>
-        </details>
-      </div>
-    </div>
-
-    <!-- D3 -->
-    <div class="day-block" data-day="d3">
-      <div class="day-head">
-        <div>
-          <div class="day-title">D3 · 02/27 (周六) · 苏州：西园寺素面撸猫 → 留园/艺圃 → 七里山塘夜景</div>
-          <div style="font-size:0.82rem;color:var(--muted);">🌅 06:25 天亮 · 🌇 17:48 天黑 · 寺庙+园林全在古城西北顺路</div>
-        </div>
-        <span class="tag tag-easy">海拔 5m · 妈妈最爱</span>
-      </div>
-      <div class="day-focus-banner">
-        <div class="day-focus-route">🧭 今日主线：西园寺(素面撸猫) ➔ 留园/艺圃 ➔ 午休 ➔ 七里山塘红灯笼夜景</div>
-        <div>🎯 <strong>重点：</strong>周六避开拙政园人海，去清幽的西园寺和留园。</div>
-      </div>
-      <div class="slot-list">
-        <div class="slot-item run-slot">
-          <div class="slot-time">🏃 06:30 – 07:20</div>
-          <div><strong>晨跑：</strong>环古城河相门–耦园步道 <strong>5–6 km</strong>（平地清晨无人）。</div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">08:45 – 11:00</div>
-          <div><strong>西园寺（调研力荐）：</strong>门票仅 ¥5（附赠三支清香），绿树成荫、满园猫咪悠闲散步，极其清幽疗愈。
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 用时 2h</span>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=苏州西园寺" target="_blank">🍜 必吃：西园寺素面（香菇油面筋笋丝）+ 素包子</a>
-            </div>
-          </div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">11:15 – 13:15</div>
-          <div>步行10分钟即达<strong>留园</strong>（淡季 ¥45，四大名园之一，移步换景且人比拙政园少）→ 回酒店午休1.5小时。
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 用时 2h</span>
-              <span class="hl-pill hl-spot">✨ 亮点：冠云峰、精致室内厅堂多</span>
-            </div>
-          </div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">17:00 – 19:30</div>
-          <div>傍晚乘地铁2号线至<strong>七里山塘（山塘街）</strong>，看红灯笼亮起时的水巷倒影与晚餐。
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 用时 2.5h</span>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=山塘街苏州" target="_blank">🍜 必吃：山塘街苏帮菜（松鼠桂鱼/响油鳝糊）</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="grid-3" style="margin-bottom:12px;">
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Xiyuan_Temple,_Suzhou_(17).jpg?width=640" alt="西园寺" data-fallback="苏州 · 西园寺（素面+撸猫）" />
-          <div class="spot-body"><div class="spot-name">西园寺（¥5 门票+赠香）</div><div class="spot-desc">绿荫、猫咪、吃一碗清鲜素面</div></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lingering_Garden_1.jpg?width=640" alt="留园" data-fallback="苏州 · 留园 / 沧浪亭" />
-          <div class="spot-body"><div class="spot-name">留园 / 沧浪亭（避开拙政园人海）</div><div class="spot-desc">四大名园之一，移步换景</div></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Shantang_Street.jpg?width=640" alt="七里山塘" data-fallback="苏州 · 七里山塘夜景" />
-          <div class="spot-body"><div class="spot-name">七里山塘夜景</div><div class="spot-desc">2号线山塘街站出口即达，红灯笼水巷</div></div>
-        </div>
-      </div>
-      <div class="ext-grid">
-        <details class="ext-box">
-          <summary>🚇 交通接驳（地铁2号线 + 步行） · 💰 当日预算约 ¥1,750</summary>
-          <div class="ext-content">西园寺与留园相距仅800米；七里山塘就在地铁2号线「山塘街站」出口，坐2号线可接1号线回酒店。</div>
-        </details>
-        <details class="ext-box">
-          <summary>🔄 备用方案 Plan B（若约到苏州博物馆）</summary>
-          <div class="ext-content">若提前7天抢到贝聿铭<strong>苏州博物馆</strong>上午场，可把留园替换为苏博（全室内+庭院，免费）。</div>
-        </details>
-      </div>
-    </div>
-
-    <!-- D4 -->
-    <div class="day-block" data-day="d4">
-      <div class="day-head">
-        <div>
-          <div class="day-title">D4 · 02/28 (周日) · 苏州 → 上海 · 武康路Citywalk → 北外滩/轮渡</div>
-          <div style="font-size:0.82rem;color:var(--muted);">🌅 06:22 天亮 · 🌇 17:50 天黑 · 调研机位全收</div>
-        </div>
-        <span class="tag tag-easy">海拔 4–5m · 全平地</span>
-      </div>
-      <div class="day-focus-banner">
-        <div class="day-focus-route">🧭 今日主线：高铁抵沪 ➔ 武康路/安福路 ➔ 北外滩+2元太公线轮渡 ➔ 头老爹本帮菜</div>
-        <div>🎯 <strong>重点：</strong>北外滩同框东方明珠，避开外滩主堤人潮。</div>
-      </div>
-      <div class="slot-list">
-        <div class="slot-item run-slot">
-          <div class="slot-time">🏃 06:30 – 07:15</div>
-          <div><strong>晨跑：</strong>环古城河东段 <strong>5 km</strong>。</div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">09:30 – 11:30</div>
-          <div>高铁30分钟至上海虹桥 → 地铁2/10号线入住<strong>南京路/人民广场（或交大）地铁口酒店</strong>。</div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">12:00 – 16:30</div>
-          <div><strong>武康大楼 → 武康路 / 安福路 / 乌鲁木齐中路 Citywalk：</strong>打卡潮牌咖啡店，下午茶吃网红点心。
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 用时 3.5h</span>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=武康大楼上海" target="_blank">🍜 必吃：武康路桔辣汁、独立咖啡、莱小笼/小杨生煎</a>
-            </div>
-          </div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">17:15 – 20:00</div>
-          <div><strong>北外滩小巨蛋 + 乍浦路桥复古机位 + 2元太公线水上轮渡：</strong>避开外滩主堤人挤人，同框东方明珠！顺路在南京东路买<strong>沈大成青团/双酿团</strong>，晚餐吃地道本帮菜。
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 用时 2.5h</span>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=头老爹饭店上海" target="_blank">🍜 必吃：头老爹饭店（外婆红烧肉、黑松露炒饭）</a>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=沈大成南京东路" target="_blank">🍡 顺路买：沈大成青团</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="grid-3" style="margin-bottom:12px;">
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Wukang_Mansion_20250504-2.jpg?width=640" alt="武康大楼" data-fallback="上海 · 武康路-安福路" />
-          <div class="spot-body"><div class="spot-name">武康路 &amp; 安福路</div><div class="spot-desc">梧桐树下慢走，拐入湖南路更清静</div></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Raffles_City,_the_North_Bund.jpg?width=640" alt="北外滩" data-fallback="上海 · 北外滩 & 2元轮渡" />
-          <div class="spot-body"><div class="spot-name">北外滩小巨蛋 &amp; 2元太公线轮渡</div><div class="spot-desc">同框东方明珠，避开外滩主堤人潮</div></div>
-        </div>
-      </div>
-      <div class="ext-grid">
-        <details class="ext-box">
-          <summary>🚇 交通接驳（高铁 + 地铁10/12号线 + 2元轮渡） · 💰 当日预算约 ¥1,980</summary>
-          <div class="ext-content">武康路近10号线「交通大学站」，直达「南京东路/天潼路」即到乍浦路桥与北外滩；太公线轮渡（公平路–泰同栈）仅 ¥2/人。</div>
-        </details>
-      </div>
-    </div>
-
-    <!-- D5 -->
-    <div class="day-block" data-day="d5">
-      <div class="day-head">
-        <div>
-          <div class="day-title">D5 · 03/01 (周一) · 上海迪士尼乐园（全周最低人潮日）</div>
-          <div style="font-size:0.82rem;color:var(--muted);">🌅 06:21 天亮 · 🌇 17:51 天黑 · 地铁11号线直达</div>
-        </div>
-        <span class="tag tag-walk">创极速光轮 + 疯狂动物城 + 室内秀</span>
-      </div>
-      <div class="day-focus-banner">
-        <div class="day-focus-route">🧭 今日主线：09:30入园 ➔ 动物城/加勒比海盗 ➔ 室内剧场午休 ➔ 20:00城堡烟花</div>
-        <div>🎯 <strong>重点：</strong>周一低峰不赶早，下午多安排室内大秀让妈妈坐着休息。</div>
-      </div>
-      <div class="slot-list">
-        <div class="slot-item run-slot">
-          <div class="slot-time">🏃 06:30 – 07:05</div>
-          <div><strong>可选轻跑：</strong>苏州河/滨江轻跑 <strong>3 km</strong>（或跳过保存体力）。</div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">09:30 – 20:30</div>
-          <div>周一从容入园：年轻人冲<strong>TRON创极速光轮</strong>，全家一起玩<strong>疯狂动物城、加勒比海盗、飞跃地平线</strong>，中午看室内剧场让妈妈坐着休息 → 20:00 城堡烟花秀。
-            <div class="hl-row">
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=上海迪士尼巴波萨烧烤" target="_blank">🍜 园内推荐：巴波萨烧烤 / 皇家宴会厅</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-bottom:12px;">
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/DiSneyland_Shanghai.jpg?width=640" alt="上海迪士尼" data-fallback="上海迪士尼 · 03/01 周一" />
-          <div class="spot-body"><div class="spot-name">上海迪士尼乐园（03/01 周一）</div><div class="spot-desc">全球最大城堡 + 疯狂动物城 + 创极速光轮</div></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC%E4%B9%90%E5%9B%AD%E5%A5%87%E5%B9%BB%E7%AB%A5%E8%AF%9D%E5%9F%8E%E5%A0%A1%E6%AD%A3%E9%9D%A2.jpg?width=640" alt="迪士尼城堡" data-fallback="奇幻童话城堡烟花" />
-          <div class="spot-body"><div class="spot-name">奇幻童话城堡 &amp; 室内剧场秀</div><div class="spot-desc">午后看米奇妙游/冰雪奇缘吹暖气歇脚</div></div>
-        </div>
-      </div>
-      <div class="ext-grid">
-        <details class="ext-box">
-          <summary>🚇 交通接驳（11号线 + 免费穿梭巴士酒店） · 💰 当日预算约 ¥3,850</summary>
-          <div class="ext-content">去程地铁11号线直达「迪士尼站」；回程看完烟花叫滴滴六座（约 ¥130/车）直接回酒店。</div>
-        </details>
-        <details class="ext-box">
-          <summary>🔄 备用方案 Plan B（妈妈走累）</summary>
-          <div class="ext-content">入园左手边租轮椅（¥90/天），全园无障碍通道极佳。</div>
-        </details>
-      </div>
-    </div>
-
-    <!-- D6 (AUDITED & RELAXED: SHANGHAI -> WUZHEN -> DIRECT DIDI TO HANGZHOU) -->
-    <div class="day-block" data-day="d6">
-      <div class="day-head">
-        <div>
-          <div class="day-title">D6 · 03/02 (周二) · 睡到自然醒 ➔ 乌镇西栅慢游 ➔ 直达杭州</div>
-          <div style="font-size:0.82rem;color:var(--muted);">🌅 06:20 天亮 · 🌇 17:52 天黑 · 迪士尼次日防累优化版</div>
-        </div>
-        <span class="tag tag-easy">海拔 5m · 少折腾行李</span>
-      </div>
-      <div class="day-focus-banner">
-        <div class="day-focus-route">🧭 今日主线：09:00自然醒 ➔ 高铁至桐乡站(35分) ➔ 乌镇西栅(午饭+坐船+喝茶) ➔ 专车直达杭州酒店</div>
-        <div>🎯 <strong>审核优化：</strong>沈大成已挪到 D4 顺路买，今早睡饱！游完乌镇<strong>直接叫六座滴滴开回杭州酒店（约1h15m / ¥220）</strong>，免去回桐乡站安检+倒高铁+再打车的2次折腾。</div>
-      </div>
-      <div class="slot-list">
-        <div class="slot-item run-slot">
-          <div class="slot-time">🏃 可选 07:15</div>
-          <div><strong>迪士尼次日建议休跑</strong>（或仅在酒店附近慢走拉伸 20 分钟，保护双腿）。</div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">09:30 – 11:55</div>
-          <div>睡到自然醒退房 → 10:45 上海虹桥高铁 35 分钟至<strong>桐乡站</strong> → 滴滴 30 分钟达<strong>乌镇西栅</strong>（游客服务中心寄存4件行李，¥10–20/件）。</div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">12:00 – 16:30</div>
-          <div><strong>乌镇西栅慢节奏半日游：</strong>先吃热腾腾的书生羊肉面，午后乘<strong>摇橹船</strong>游水巷（给刚走完迪士尼的妈妈彻底歇脚），临河茶室喝茶吃萝卜丝饼。
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 游玩 4.5h</span>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=乌镇西栅" target="_blank">🍜 必吃：书生羊肉面、萝卜丝饼、定胜糕、三珍斋酱鸭</a>
-            </div>
-          </div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">16:45 – 20:00</div>
-          <div><strong>16:45 乌镇直接叫六座滴滴赴杭州酒店</strong>（约1h15m，18:00入住）→ 19:00 从容吃<strong>阿饼师傅拌川</strong>（或福缘居）。<br><small style="color:var(--muted);">*提示：钱塘江灯光秀非节假日通常仅周五/六 19:30 开放，周二晚上建议轻松吃面早休息。</small>
-            <div class="hl-row">
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=阿饼师傅杭州" target="_blank">🍜 高德直达：火焰猪肝拌川、爆炸拌汤</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-bottom:12px;">
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Shantang_Street_Canal.jpg?width=640" alt="乌镇西栅" data-fallback="桐乡 · 乌镇西栅（沪杭正中间）" />
-          <div class="spot-body"><div class="spot-name">乌镇西栅（周二低人流）</div><div class="spot-desc">全平地石板路+摇橹船，省脚力</div></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/1000_Trees_04.jpg?width=640" alt="天安千树" data-fallback="上海 · 天安·千树 (Plan B)" />
-          <div class="spot-body"><div class="spot-name">天安·千树 / 豫园 (若不去乌镇备选)</div><div class="spot-desc">苏州河悬浮森林建筑 &amp; 城隍庙</div></div>
-        </div>
-      </div>
-      <div class="ext-grid">
-        <details class="ext-box">
-          <summary>🚇 交通接驳（高铁至桐乡 + 乌镇直达杭州滴滴） · 💰 当日预算约 ¥2,580</summary>
-          <div class="ext-content">
-            <strong>去程：</strong>上海虹桥 → 桐乡站（35分，¥46×4=¥184）+ 滴滴至乌镇（¥60）。<br>
-            <strong>进杭州：</strong>乌镇西栅直接叫滴滴六座直达杭州酒店（约 ¥220/车，4人平摊每人仅 ¥55，比倒高铁省时省力得多！）。<br>
-            <strong>门票：</strong>乌镇西栅 ¥150×4 = ¥600（已准确计入总预算）。
-          </div>
-        </details>
-        <details class="ext-box">
-          <summary>🔄 备用方案 Plan B（若迪士尼次日妈妈不想再逛古镇）</summary>
-          <div class="ext-content">跳过乌镇（因苏州已逛过水乡），睡到 10:30 逛<strong>上海天安·千树 + 豫园</strong>，15:30 虹桥直达杭州东（省 ¥600 门票与转车）。</div>
-        </details>
-      </div>
-    </div>
-
-    <!-- D7 -->
-    <div class="day-block" data-day="d7">
-      <div class="day-head">
-        <div>
-          <div class="day-title">D7 · 03/03 (周三) · 杭州：小河直街 → 里西湖公交船 → 德寿宫 → 河坊街/大马弄 → 机场</div>
-          <div style="font-size:0.82rem;color:var(--muted);">🌅 06:20 天亮 · 🌇 17:58 天黑 · 调研亮点全整合 + 由北向南零回头</div>
-        </div>
-        <span class="tag tag-easy">全平地 · 几乎零爬坡</span>
-      </div>
-      <div class="day-focus-banner">
-        <div class="day-focus-route">🧭 今日主线：小河直街(北) ➔ 里西湖公交船 ➔ 德寿宫红墙 ➔ 河坊街/大马弄 ➔ 机场酒店(东)</div>
-        <div>🎯 <strong>重点：</strong>由北向南再向东直奔机场，避开断桥人海、全程平地护膝。</div>
-      </div>
-      <div class="slot-list">
-        <div class="slot-item run-slot">
-          <div class="slot-time">🏃 06:25 – 07:20</div>
-          <div><strong>晨跑：</strong>里西湖–杨公堤–茅家埠晨雾环线 <strong>6 km</strong>（清晨零游客）。</div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">09:00 – 10:45</div>
-          <div><strong>① 小河直街 &amp; 小河公园（城北运河秘境）：</strong>明清运河老街 + 隈研吾设计老油库改造公园，清晨人少清幽、喝运河咖啡拍照。
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 用时 1h45m</span>
-              <span class="hl-pill hl-spot">✨ 亮点：运河“前店后坊”、工业艺术油库</span>
-            </div>
-          </div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">11:15 – 13:30</div>
-          <div><strong>② 里西湖 &amp; 极贤亭 + 西湖公交船：</strong>避开断桥人海，穿过苏堤游清幽的里西湖，乘西湖公交船省脚力！顺路吃<strong>知味观</strong>与<strong>西湖 Gelato</strong>。
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 用时 2h</span>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=知味观湖滨店杭州" target="_blank">🍜 必吃：知味观条头糕/桃花酥、西湖Gelato(小黄姜/柿子)</a>
-            </div>
-          </div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">14:00 – 16:00</div>
-          <div><strong>③ 南宋德寿宫遗址博物馆（需提前预约）：</strong>红墙黛瓦与宋韵极简庭院，全平地极好逛。
-            <div class="hl-row">
-              <span class="hl-dur hl-pill">⏱️ 用时 2h</span>
-              <span class="hl-pill hl-spot">✨ 亮点：南宋皇家红墙必拍机位</span>
-            </div>
-          </div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">16:15 – 18:30</div>
-          <div>步行至相邻的<strong>④ 河坊街 / 高银街 / 大马弄：</strong>逛百年<strong>胡庆余堂 &amp; 方回春堂</strong>（喝中药养生茶），吃老杭州小吃与晚饭！随后向东直奔萧山机场酒店。
-            <div class="hl-row">
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=大马弄杭州" target="_blank">🍜 必吃：大马弄葱包桧(¥6)、富阳包子、新式脆皮大肠/衢州菜</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="grid-3" style="margin-bottom:12px;">
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/West_Lake,_Hangzhou.jpg?width=640" alt="里西湖与小河直街" data-fallback="杭州 · 小河直街 & 里西湖" />
-          <div class="spot-body"><div class="spot-name">小河直街 &amp; 里西湖公交船</div><div class="spot-desc">避开断桥人海，水杉极美且不累</div></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Faxi_Temple_in_Hangzhou_(Mahavira_Hall).jpg?width=640" alt="德寿宫与红墙" data-fallback="杭州 · 德寿宫遗址博物馆" />
-          <div class="spot-body"><div class="spot-name">南宋德寿宫 &amp; 河坊街胡庆余堂</div><div class="spot-desc">红墙黛瓦宋韵庭院 + 方回春堂养生茶</div></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Longjing_Tea_field,_Dragon_Well_area,_Meijiawu_China.jpg?width=640" alt="杭州茶园秘境" data-fallback="杭州 · 茅家埠 / 茶叶博物馆" />
-          <div class="spot-body"><div class="spot-name">茅家埠 / 中国茶叶博物馆（避人潮）</div><div class="spot-desc">免费湿地栈道与茶园，几乎无旅行团</div></div>
-        </div>
-      </div>
-      <div class="ext-grid">
-        <details class="ext-box">
-          <summary>🚇 交通接驳 + 🧳 行李不拖累秘诀 · 💰 当日预算约 ¥1,850</summary>
-          <div class="ext-content">
-            <strong>🧳 行李解放（关键）：</strong>早上退房后可将4个行李箱通过杭州官方<strong>「轻松游」行李寄送小程序</strong>（约 ¥30–40/件）直接从市区酒店寄送到萧山机场酒店，全天彻底空手逛西湖！或寄存在市区酒店前台，18:00 顺路取上再叫六座滴滴赴机场酒店。<br>
-            <strong>🚇 交通：</strong>小河直街近10号线「北大桥站」；德寿宫与河坊街近5/7号线「江城路站」，乘7号线或滴滴40分钟直达萧山机场凯悦嘉轩。
-          </div>
-        </details>
-        <details class="ext-box">
-          <summary>🔄 备用方案 Plan B（若想去调研中的「灵隐寺 &amp; 北高峰财神庙」）</summary>
-          <div class="ext-content">若年轻人想早起祈福，可趁<strong>06:00前</strong>打车去灵隐寺+乘索道上北高峰（免爬山），09:30下山再与妈妈汇合游里西湖与德寿宫，避开周末大堵车。</div>
-        </details>
-      </div>
-    </div>
-
-    <!-- D8 -->
-    <div class="day-block" data-day="d8">
-      <div class="day-head">
-        <div>
-          <div class="day-title">D8 · 03/04 (周四) · 杭州萧山机场 → 返程吉隆坡</div>
-          <div style="font-size:0.82rem;color:var(--muted);">✈️ 09:00 起飞 (JH8677) · 步行 5 分钟进 T4</div>
-        </div>
-        <span class="tag tag-easy">零赶路焦虑</span>
-      </div>
-      <div class="day-focus-banner">
-        <div class="day-focus-route">🧭 今日主线：06:15起床 ➔ 连廊步行5分钟进T4 ➔ 09:00 起飞返马</div>
-        <div>🎯 <strong>重点：</strong>住机场凯悦嘉轩，早班机也能睡足觉。</div>
-      </div>
-      <div class="slot-list">
-        <div class="slot-item"><div class="slot-time">06:15 – 09:00</div><div>退房经连廊步行 5 分钟直达 T4 航站楼值机 → 09:00 平安返马。</div></div>
-      </div>
-    </div>
+    <div id="itineraryRoot"></div>
   </section>
 
-  <!-- TAB 2: UNIFIED CHINA MAP -->
+  <!-- TAB 2: COLOR-CODED INTERACTIVE MAP -->
   <section class="tab-panel" id="tab-chinamap">
     <div class="warn-box">
-      <strong>🗺️ 中国全路线可视化地图（高德矢量街道底图）：</strong> 已把你调研里的<strong>小河直街、德寿宫、里西湖、西园寺、双塔市集、七里山塘、天安千树、北外滩、杭州一飞酒店</strong>等全部标入同一张可缩放地图！点击图标即可一键调起高德地图导航。
+      <strong>🗺️ 按天分色全路线图（高德街道底图）：</strong> 杭 → 苏 → 沪 → 乌镇 → 杭完整环线，点击任意标记可直接一键打开 <strong>高德 App (`amapuri://`)</strong>、<strong>Apple Maps</strong> 或 <strong>Google Maps</strong>！
     </div>
     <div class="card">
       <div class="map-controls">
         <div class="pill-group" id="cityZoomBtns">
-          <button class="pill-btn active" data-lat="30.85" data-lng="120.85" data-z="8">🌏 全程总览（杭苏沪乌）</button>
-          <button class="pill-btn" data-lat="31.310" data-lng="120.625" data-z="13">🏯 苏州（西园寺/双塔/山塘）</button>
-          <button class="pill-btn" data-lat="31.215" data-lng="121.485" data-z="12">🏙️ 上海（武康/北外滩/迪士尼）</button>
-          <button class="pill-btn" data-lat="30.746" data-lng="120.490" data-z="13">🏮 D6 乌镇西栅（沪杭正中间）</button>
-          <button class="pill-btn" data-lat="30.260" data-lng="120.155" data-z="12">🌿 杭州（小河/里西湖/德寿宫）</button>
+          <button class="pill-btn active" data-lat="30.82" data-lng="120.85" data-z="8">🌏 全程环线</button>
+          <button class="pill-btn" data-lat="31.310" data-lng="120.625" data-z="13">🏯 D2-3 苏州</button>
+          <button class="pill-btn" data-lat="31.210" data-lng="121.485" data-z="12">🏙️ D4-5 上海</button>
+          <button class="pill-btn" data-lat="30.746" data-lng="120.490" data-z="13">🏮 D6 乌镇</button>
+          <button class="pill-btn" data-lat="30.260" data-lng="120.155" data-z="12">🌿 D7 杭州</button>
         </div>
         <div class="layer-toggles">
-          <label><input type="checkbox" id="chkRoute" checked /> 🚄 高铁/顺路动线</label>
+          <label><input type="checkbox" id="chkRoute" checked /> 🚄 高铁/动线</label>
           <label><input type="checkbox" id="chkHotel" checked /> 🏨 酒店</label>
-          <label><input type="checkbox" id="chkSpot" checked /> 📍 景点</label>
+          <label><input type="checkbox" id="chkSpot" checked /> 📍 景点(按天分色)</label>
           <label><input type="checkbox" id="chkFood" checked /> 🍜 美食</label>
-          <label><input type="checkbox" id="chkMetro" checked /> 🚇 交通枢纽</label>
+          <label><input type="checkbox" id="chkMetro" checked /> 🚇 枢纽</label>
         </div>
       </div>
       <div id="chinaMap"></div>
+      <div style="margin-top:10px;font-size:0.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;">
+        <span>🟢 D2-3 苏州</span><span>🔵 D4-5 上海</span><span>🟠 D6 乌镇</span><span>🟣 D7 杭州</span><span>⬛ 酒店/枢纽</span>
+      </div>
     </div>
   </section>
 
-  <!-- TAB 3: ESSENTIAL TRAVEL TOOLKIT (REPLACES ELEVATION) -->
+  <!-- TAB 3: ESSENTIAL TRAVEL TOOLKIT -->
   <section class="tab-panel" id="tab-toolkit">
-    <!-- 1. Live RMB <-> MYR + 4-Person AA Converter -->
+    <!-- Quick Currency Converter -->
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">💱 实时汇率速算器（人民币 ¥ ↔ 马币 RM + 4人AA人均）</div>
-          <div style="font-size:0.83rem;color:var(--muted);">点菜、打车、买门票直接输入金额，立刻看马币与每人分摊价</div>
+          <div class="card-title">💱 现场实时汇率 &amp; AA 速算器</div>
+          <div style="font-size:0.82rem;color:var(--muted);">点菜、打车输入 RMB 即时看马币与人均（与总预算汇率联动）</div>
         </div>
       </div>
       <div class="fx-box">
         <div>
-          <label style="font-size:0.8rem;color:var(--muted);font-weight:600;">人民币金额 (RMB ¥)</label>
+          <label style="font-size:0.78rem;color:var(--muted);font-weight:600;">人民币金额 (RMB ¥)</label>
           <input type="number" id="fxRmb" class="fx-input" value="220" min="0" step="1" />
         </div>
         <div>
-          <label style="font-size:0.8rem;color:var(--muted);font-weight:600;">汇率 (1 MYR = ? RMB)</label>
+          <label style="font-size:0.78rem;color:var(--muted);font-weight:600;">汇率 (1 MYR = ? RMB)</label>
           <input type="number" id="fxRate" class="fx-input" value="1.65" min="0.5" step="0.01" />
         </div>
-        <div class="kpi-card" style="padding:12px 14px;background:#eefaf6;border-color:#99f6e4;">
+        <div class="kpi-card" style="background:#eefaf6;border-color:#99f6e4;">
           <div class="kpi-label">折合马币总价</div>
-          <div class="kpi-value" id="fxMyrOut" style="font-size:1.3rem;color:var(--primary-deep);">RM 133.33</div>
+          <div class="kpi-value" id="fxMyrOut" style="color:var(--primary-deep);">RM 133.33</div>
           <div class="kpi-sub" id="fxAaOut">4人AA：¥55.0 / RM 33.3 每人</div>
         </div>
       </div>
     </div>
 
-    <!-- 2. 4 People + 4 Suitcases: Didi 6-Seater vs Metro vs Hitchhike (顺风车) -->
+    <!-- Offline-Ready Bilingual Taxi Show-Cards -->
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">🚕 4人 + 4个行李箱：滴滴六座 vs 地铁 vs 顺风车 实测对比</div>
-          <div style="font-size:0.83rem;color:var(--muted);">帮你们把每一程的 4人总价算清楚，选最省力、最高性价比的方案</div>
+          <div class="card-title">🚕 离线双语打车卡（含最近地铁口 + 一键复制 + 全屏给司机看）</div>
+          <div style="font-size:0.82rem;color:var(--muted);">覆盖全程酒店、高铁站与核心景点，无网络也能点开超大字给司机看</div>
         </div>
       </div>
-      <div class="warn-box" style="margin-bottom:14px;">
-        <strong>🚫 避坑结论：千万不要用「顺风车」！</strong><br>
-        你们有 <strong>4人 + 4个24–28寸大行李箱</strong>。顺风车多为普通5座家用轿车，后备箱最多塞2个大箱子，极易被司机现场拒载、加价或拼单延误，带妈妈赶高铁/飞机风险太高！<br>
-        <strong>✅ 黄金法则：</strong> ① <strong>带4个行李箱转场</strong> → 滴滴直接选<strong>「六座商务 / 专车六座（如别克GL8）」</strong>；② <strong>空手逛市区短途（&lt; 6 km）</strong> → 4人打<strong>滴滴快车（5座）</strong>仅 ¥12–22/车，人均 ¥3–5 和地铁同价还免爬楼梯；③ <strong>长距离怕堵车（如上海去迪士尼/去外滩）</strong> → 坐<strong>地铁</strong>最稳。
+      <div class="grid-3" id="taxiCardsRoot"></div>
+    </div>
+
+    <!-- 4 People + 4 Suitcases Transport Comparison -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🚐 4人 + 4个行李箱：滴滴六座 vs 地铁 vs 顺风车 实测对比</div>
+        </div>
+      </div>
+      <div class="warn-box">
+        <strong>🚫 避坑结论：千万别用「顺风车」！</strong> 普通5座车装不下4个大箱子，极易现场拒载。<br>
+        <strong>✅ 黄金法则：</strong> ① <strong>带4箱转场</strong>选滴滴<strong>「六座商务 / GL8」</strong>；② <strong>空手市区短途(&lt;6km)</strong>打滴滴快车 ¥12–18/车（人均¥3–4，比地铁省脚力）；③ <strong>长距防堵车</strong>（上海去迪士尼/外滩）坐<strong>地铁</strong>。
       </div>
       <div style="overflow-x:auto;">
         <table>
-          <thead>
-            <tr><th>行程路段</th><th>4人地铁/高铁总价</th><th>滴滴车费（4人总价）</th><th>最终推荐方案</th></tr>
-          </thead>
+          <thead><tr><th>行程路段</th><th>4人地铁/高铁总价</th><th>滴滴总价 (4人)</th><th>推荐方案</th></tr></thead>
           <tbody>
-            <tr>
-              <td><strong>D1 萧山机场 → 杭州东站酒店</strong><br><small style="color:var(--muted);">带4箱 · 21:45夜间</small></td>
-              <td>19号线 ¥7×4 = <strong>¥28</strong> (23分)</td>
-              <td>六座商务约 <strong>¥120–140</strong> (35分)</td>
-              <td><span class="tag tag-easy">推荐六座滴滴</span> 夜间拖4箱直达门口（省力）</td>
-            </tr>
-            <tr>
-              <td><strong>D2 杭州东 → 苏州站 → 酒店</strong><br><small style="color:var(--muted);">带4箱</small></td>
-              <td>高铁 ¥118×4 = <strong>¥472</strong> + 地铁 ¥12</td>
-              <td>跨城六座约 ¥550+（慢）</td>
-              <td><span class="tag tag-walk">高铁 + 出站六座滴滴</span> 出站打车约 ¥25–35</td>
-            </tr>
-            <tr>
-              <td><strong>D2–D3 苏州市内景点间</strong><br><small style="color:var(--muted);">空手游玩</small></td>
-              <td>地铁 ¥2–4×4 = <strong>¥8–16</strong></td>
-              <td>快车5座 <strong>¥12–18/车</strong></td>
-              <td><span class="tag tag-easy">滴滴快车更香</span> 人均 ¥3–4，点对点免换乘</td>
-            </tr>
-            <tr>
-              <td><strong>D4 苏州站 → 上海虹桥</strong><br><small style="color:var(--muted);">带4箱</small></td>
-              <td>高铁 ¥38×4 = <strong>¥152</strong> (30分)</td>
-              <td>跨城车约 ¥350+（堵车）</td>
-              <td><span class="tag tag-walk">高铁 + 六座滴滴进酒店</span> 虹桥打六座约 ¥85</td>
-            </tr>
-            <tr>
-              <td><strong>D5 市区 ↔ 上海迪士尼</strong><br><small style="color:var(--muted);">空手游玩</small></td>
-              <td>11号线 ¥6×4 = <strong>¥24</strong>/程</td>
-              <td>舒适/六座约 <strong>¥110–140</strong>/程</td>
-              <td><span class="tag tag-mod">去程地铁 · 回程滴滴</span> 烟花散场打车不挤</td>
-            </tr>
-            <tr>
-              <td><strong>D6 虹桥 → 乌镇 → 杭州酒店</strong><br><small style="color:var(--muted);">带4箱</small></td>
-              <td>两段高铁+公交约 ¥380（换乘4次）</td>
-              <td>乌镇直达杭州六座约 <strong>¥220</strong></td>
-              <td><span class="tag tag-easy">虹桥高铁至桐乡 + 乌镇六座直达杭州</span></td>
-            </tr>
-            <tr>
-              <td><strong>D7 杭州西湖游玩 + 赴机场酒店</strong><br><small style="color:var(--muted);">行李「轻松游」寄送 ¥140</small></td>
-              <td>7号线至机场 ¥8×4 = <strong>¥32</strong></td>
-              <td>市区短途 ¥15/次；去机场六座 ¥120</td>
-              <td><span class="tag tag-easy">市区快车 + 傍晚地铁/六座赴机场</span></td>
-            </tr>
+            <tr><td><strong>D1 萧山机场 → 东站酒店</strong></td><td>19号线 ¥28</td><td>六座约 ¥120–140</td><td><span class="tag tag-easy">六座滴滴</span> 夜间拖4箱直达门口</td></tr>
+            <tr><td><strong>D2 杭州东 → 苏州站 → 酒店</strong></td><td>高铁 ¥472 + 地铁 ¥12</td><td>出站六座约 ¥30</td><td><span class="tag tag-walk">高铁 + 出站六座</span></td></tr>
+            <tr><td><strong>D2–D3 苏州市内景点</strong></td><td>地铁 ¥8–16</td><td>快车 ¥12–18/车</td><td><span class="tag tag-easy">滴滴快车更香</span></td></tr>
+            <tr><td><strong>D4 苏州站 → 上海虹桥</strong></td><td>高铁 ¥152</td><td>出站六座约 ¥85</td><td><span class="tag tag-walk">高铁 + 六座进酒店</span></td></tr>
+            <tr><td><strong>D5 市区 ↔ 上海迪士尼</strong></td><td>11号线 ¥24/程</td><td>六座 ¥110–140/程</td><td><span class="tag tag-mod">去程地铁 · 回程滴滴</span></td></tr>
+            <tr><td><strong>D6 虹桥 → 乌镇 → 杭州</strong></td><td>分段高铁+公交 ¥380</td><td>乌镇→杭州六座 ¥220</td><td><span class="tag tag-easy">高铁至桐乡 + 乌镇六座直达杭州</span></td></tr>
+            <tr><td><strong>D7 杭州游玩 + 赴机场</strong></td><td>7号线至机场 ¥32</td><td>市区快车 ¥15 + 寄行李 ¥140</td><td><span class="tag tag-easy">「轻松游」寄行李 + 轻松游湖</span></td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- 3. Big-Font Chinese Address Cards for Taxi Drivers -->
+    <!-- Emergency Card -->
     <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">🪪 司机大字中文地址卡（点击全屏放大给司机看）</div>
-          <div style="font-size:0.83rem;color:var(--muted);">打车或问路时点一下，手机直接弹出超大号中文字，零沟通障碍</div>
-        </div>
-      </div>
-      <div class="grid-3" id="addrCards">
-        <div class="addr-card" data-zh="杭州东站东广场亚朵酒店" data-sub="杭州市上城区天城路/东站东广场"><strong>D1 杭州东站酒店</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
-        <div class="addr-card" data-zh="苏州平江路 / 观前街地铁口酒店" data-sub="苏州市姑苏区（临顿路/相门站旁）"><strong>D2–D3 苏州酒店</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
-        <div class="addr-card" data-zh="上海南京东路步行街 / 徐汇交大酒店" data-sub="上海市黄浦区 / 徐汇区"><strong>D4–D5 上海酒店</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
-        <div class="addr-card" data-zh="乌镇西栅景区游客服务中心" data-sub="浙江省嘉兴市桐乡市石佛南路18号（寄存行李）"><strong>D6 乌镇西栅</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
-        <div class="addr-card" data-zh="杭州一飞酒店 / 西湖边全季酒店" data-sub="杭州市上城区/拱墅区"><strong>D6 杭州酒店</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
-        <div class="addr-card" data-zh="杭州萧山国际机场凯悦嘉轩酒店（T4航站楼）" data-sub="杭州市萧山区萧山国际机场交通中心"><strong>D7 机场凯悦嘉轩</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
-      </div>
-    </div>
-
-    <!-- 4. Emergency & Essential Apps Card -->
-    <div class="card">
-      <div class="card-header"><div class="card-title">🆘 马来西亚旅客中国应急与必备 App 卡</div></div>
-      <div class="grid-2" style="font-size:0.86rem;color:#334155;">
-        <div>
-          <strong>紧急联络电话：</strong><br>
-          • 报警：<strong>110</strong> ｜ 急救：<strong>120</strong> ｜ 火警：<strong>119</strong><br>
-          • 铁路12306客服：<strong>12306</strong><br>
-          • 马来西亚驻上海总领事馆：<strong>+86-21-6090-0360</strong>
-        </div>
-        <div>
-          <strong>出发前必装 5 个 App：</strong><br>
-          • <strong>Alipay / WeChat</strong>（支付 + 内置「滴滴出行」小程序）<br>
-          • <strong>高德地图 (Amap)</strong>（导航 + 地铁换乘 + 叫车比价）<br>
-          • <strong>铁路12306 / Trip.com</strong>（买高铁票）<br>
-          • <strong>上海迪士尼度假区 App</strong>（看实时排队时间）
-        </div>
+      <div class="card-header"><div class="card-title">🆘 马来西亚旅客中国应急联络</div></div>
+      <div class="grid-2" style="font-size:0.85rem;color:#334155;">
+        <div>• 报警：<strong>110</strong> ｜ 急救：<strong>120</strong> ｜ 铁路：<strong>12306</strong><br>• 马来西亚驻上海总领事馆：<strong>+86-21-6090-0360</strong></div>
+        <div>• 必备 App：<strong>Alipay / WeChat（含滴滴）</strong>、<strong>高德地图</strong>、<strong>12306 / Trip.com</strong>、<strong>上海迪士尼 App</strong></div>
       </div>
     </div>
   </section>
-
-  <!-- Big-Font Address Modal -->
-  <div class="modal-backdrop" id="addrModal">
-    <div class="modal-box">
-      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">请带我去这里（给司机看）：</div>
-      <div id="modalZh" style="font-size:1.75rem;font-weight:800;color:var(--text);line-height:1.35;margin-bottom:10px;"></div>
-      <div id="modalSub" style="font-size:0.9rem;color:var(--muted);margin-bottom:18px;"></div>
-      <button type="button" class="pill-btn active" id="closeModalBtn" style="padding:9px 26px;font-size:0.9rem;">关闭</button>
-    </div>
-  </div>
 
   <!-- TAB 4: RUNNING -->
   <section class="tab-panel" id="tab-running">
-    <div class="tip-box" style="margin-top:0;margin-bottom:16px;">
-      <strong>🏃‍♂️ 晨跑黄金时段（06:25 – 07:25）：</strong> 日出约 06:20，全平直无车步道，跑完回酒店洗漱刚好赶上全家早餐。
+    <div class="tip-box" style="margin-top:0;margin-bottom:14px;">
+      <strong>🏃‍♂️ 晨跑黄金时段（06:25 – 07:25）：</strong> 2月底3月初日出约 06:20，气温 5–8°C，全平直步道跑完回酒店洗漱刚好赶上全家早餐。
     </div>
     <div class="grid-2">
-      <div class="hotel-card"><span class="tag tag-run">D2 杭州</span><h3 style="margin:8px 0 4px;">钱塘江城市阳台江堤跑道 (6–8 km)</h3><p style="font-size:0.85rem;color:#475569;margin-bottom:10px;">正对杭州大剧院与钱塘江日出，宽阔平坦。</p><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=杭州城市阳台" target="_blank">📍 高德起点</a></div>
-      <div class="hotel-card"><span class="tag tag-run">D3/D4 苏州</span><h3 style="margin:8px 0 4px;">环古城河健身步道 (5–6 km)</h3><p style="font-size:0.85rem;color:#475569;margin-bottom:10px;">沿护城河内侧跑，古城墙与水巷倒影极美。</p><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=苏州相门城墙" target="_blank">📍 高德起点</a></div>
-      <div class="hotel-card"><span class="tag tag-run">D5/D6 上海</span><h3 style="margin:8px 0 4px;">外滩/徐汇滨江跑道 (3–8 km)</h3><p style="font-size:0.85rem;color:#475569;margin-bottom:10px;">黄浦江畔清晨无人跑道，D6 跑 6km 排酸绝佳。</p><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=上海西岸美术馆" target="_blank">📍 高德起点</a></div>
-      <div class="hotel-card"><span class="tag tag-run">D7 杭州</span><h3 style="margin:8px 0 4px;">里西湖–杨公堤–茅家埠环线 (6 km)</h3><p style="font-size:0.85rem;color:#475569;margin-bottom:10px;">穿过苏堤跑进水杉晨雾，西湖最美清晨段。</p><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=杭州茅家埠" target="_blank">📍 高德起点</a></div>
+      <div class="hotel-card"><span class="tag tag-run">D2 杭州</span><h3 style="margin:8px 0 4px;">钱塘江城市阳台江堤跑道 (6–8 km)</h3><p style="font-size:0.84rem;color:#475569;margin-bottom:10px;">正对杭州大剧院与钱塘江日出，宽阔平坦。</p><a class="btn-link" href="https://uri.amap.com/search?keyword=杭州城市阳台" target="_blank" rel="noopener">📍 高德起点</a></div>
+      <div class="hotel-card"><span class="tag tag-run">D3/D4 苏州</span><h3 style="margin:8px 0 4px;">环古城河健身步道 (5–6 km)</h3><p style="font-size:0.84rem;color:#475569;margin-bottom:10px;">沿护城河内侧跑，古城墙与水巷倒影极美。</p><a class="btn-link" href="https://uri.amap.com/search?keyword=苏州相门城墙" target="_blank" rel="noopener">📍 高德起点</a></div>
+      <div class="hotel-card"><span class="tag tag-run">D5/D6 上海</span><h3 style="margin:8px 0 4px;">外滩 / 徐汇滨江跑道 (3–6 km)</h3><p style="font-size:0.84rem;color:#475569;margin-bottom:10px;">黄浦江畔清晨无人塑胶跑道，D6 建议轻松拉伸休跑。</p><a class="btn-link" href="https://uri.amap.com/search?keyword=上海西岸美术馆" target="_blank" rel="noopener">📍 高德起点</a></div>
+      <div class="hotel-card"><span class="tag tag-run">D7 杭州</span><h3 style="margin:8px 0 4px;">里西湖–杨公堤–茅家埠环线 (6 km)</h3><p style="font-size:0.84rem;color:#475569;margin-bottom:10px;">穿过苏堤跑进水杉晨雾，西湖最美清晨段。</p><a class="btn-link" href="https://uri.amap.com/search?keyword=杭州茅家埠" target="_blank" rel="noopener">📍 高德起点</a></div>
     </div>
   </section>
 
-  <!-- TAB 5: HOTELS (MERGED SURVEY + METRO) -->
+  <!-- TAB 5: HOTELS -->
   <section class="tab-panel" id="tab-hotels">
     <div class="card">
       <div class="card-header">
-        <div>
-          <div class="card-title">调研推荐酒店 &amp; 地铁口选址（4人建议订 2 间房）</div>
-          <div style="font-size:0.83rem;color:var(--muted);">结合你的 NotebookLM 调研与地铁接驳便利度</div>
-        </div>
+        <div><div class="card-title">🏨 调研优选酒店 &amp; 地铁口选址（4人建议订 2 间房）</div></div>
       </div>
-      <div class="grid-2">
-        <div class="hotel-card">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <div><span class="tag tag-easy">D1/D6 杭州 · 调研推荐</span><h3 style="margin-top:6px;">杭州一飞酒店 / 地铁沿线全季·亚朵</h3></div>
-            <span class="rating-pill">~RM 280/晚 (¥430)</span>
-          </div>
-          <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            ✅ <strong>调研亮点：</strong>一飞酒店带 LED 化妆镜、智能马桶、胶囊咖啡机与机器人送外卖，对面即高端商场，步行20分钟达西湖；全季/亚朵直通地铁1/19号线，性价比极高。
-          </p>
-          <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=杭州一飞酒店" target="_blank">📍 高德地图定位</a>
-        </div>
-
-        <div class="hotel-card">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <div><span class="tag tag-mod">杭州古风度假备选</span><h3 style="margin-top:6px;">西月龙庄 / 杭州君悦酒店</h3></div>
-            <span class="rating-pill">¥800–1,400 (~RM 485–850)</span>
-          </div>
-          <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            ✅ <strong>亮点：</strong>西月龙庄带独立观景茶台小庭院，私密古风慢节奏；若预算充足想看一线西湖景可选地铁1号线龙翔桥旁的杭州君悦（4.6–4.8分）。
-          </p>
-          <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=杭州西月龙庄" target="_blank">📍 高德地图定位</a>
-        </div>
-
-        <div class="hotel-card">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <div><span class="tag tag-easy">D2–D3 苏州 · 地铁1号线</span><h3 style="margin-top:6px;">观前街/平江路地铁口酒店（或南园宾馆）</h3></div>
-            <span class="rating-pill">¥380–650 (~RM 230–395)</span>
-          </div>
-          <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            🚇 <strong>地铁：</strong>近1号线「临顿路/相门站」，步行即达平江路、双塔市集；若想住进古典园林可选南门站「苏州南园宾馆」（约 ¥650–850/晚，4.8分）。
-          </p>
-          <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=苏州平江路亚朵酒店" target="_blank">📍 高德地图定位</a>
-        </div>
-
-        <div class="hotel-card">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <div><span class="tag tag-walk">D4–D5 上海 · 地铁2/10号线</span><h3 style="margin-top:6px;">南京路步行街周边酒店（或徐汇交大）</h3></div>
-            <span class="rating-pill">¥480–750 (~RM 290–455)</span>
-          </div>
-          <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            🚇 <strong>地铁：</strong>南京路周边步行3分钟到2/10号线地铁口、15分钟走到外滩，早晚吃沈大成青团极方便；去迪士尼可2号线转11号线（约50分）。
-          </p>
-          <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=上海南京东路全季酒店" target="_blank">📍 高德地图定位</a>
-        </div>
-
-        <div class="hotel-card">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <div><span class="tag tag-easy">D7 杭州机场 · 直连T4</span><h3 style="margin-top:6px;">萧山国际机场凯悦嘉轩酒店</h3></div>
-            <span class="rating-pill">¥500–680 (~RM 305–410)</span>
-          </div>
-          <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            🚇 <strong>便利度：</strong>直连 T4 航站楼与地铁19号线（4.5–4.8分），次日 09:00 早班机步行5分钟值机，零焦虑。
-          </p>
-          <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=杭州萧山国际机场凯悦嘉轩酒店" target="_blank">📍 高德地图定位</a>
-        </div>
-      </div>
+      <div class="grid-2" id="hotelsRoot"></div>
     </div>
-
-    <!-- Dedicated Shanghai Disneyland Shuttle Hotels Comparison -->
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">🏰 上海迪士尼周边「免费接送巴士 + 高评分 + 性价比」酒店对比</div>
-          <div style="font-size:0.83rem;color:var(--muted);">若不想看完20:00烟花再坐50分钟地铁回市区，可在 03/01 当晚（或02/28–03/01两晚）住迪士尼1站地铁圈内！</div>
+          <div class="card-title">🏰 上海迪士尼周边「免费接送巴士 + 高性价比」酒店对比</div>
+          <div style="font-size:0.82rem;color:var(--muted);">若不想换酒店，可全程住市区 + 迪士尼烟花后叫六座滴滴（¥130）；若想10分钟回房睡，选下面 4 家：</div>
         </div>
       </div>
-      <div class="grid-2">
-        <div class="hotel-card" style="border-left:4px solid var(--primary);">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <div><span class="tag tag-easy">性价比 &amp; 接驳首选</span><h3 style="margin-top:6px;">上海康桥诺富特酒店<br><small style="color:var(--muted);font-weight:400;">Novotel Shanghai Clover</small></h3></div>
-            <span class="rating-pill">⭐ 4.5 / 5 (9.0+) · ¥350–550</span>
-          </div>
-          <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            🚌 <strong>免费班车：</strong>有定时免费往返迪士尼班车（约10–15分钟车程，入住时在前台/微信群预约）。<br>
-            🚇 <strong>距离评估：</strong>步行可达<strong>地铁11号线「康新公路站」</strong>（仅1站直达迪士尼！去徐家汇约40分钟），房间宽敞且带自助洗衣房，极受家庭客好评。
-          </p>
-          <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=上海康桥诺富特酒店" target="_blank">📍 高德地图定位</a>
-        </div>
-
-        <div class="hotel-card">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <div><span class="tag tag-walk">最省钱含早之选</span><h3 style="margin-top:6px;">浦东川沙/康桥智选假日酒店<br><small style="color:var(--muted);font-weight:400;">Holiday Inn Express Pudong Chuansha</small></h3></div>
-            <span class="rating-pill">⭐ 4.0–4.3 / 5 · ¥250–350</span>
-          </div>
-          <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            🚌 <strong>免费班车：</strong>川沙/康桥部分分店提供免费迪士尼接驳班车（订房前务必确认分店班车时间表）。<br>
-            🚇 <strong>距离评估：</strong>距迪士尼约15–20分钟车程，洲际集团标准干净安全且<strong>免费送中西式自助早餐</strong>，价格仅市区一半（约 RM 150–210/晚）。
-          </p>
-          <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=上海浦东川沙智选假日酒店" target="_blank">📍 高德地图定位</a>
-        </div>
-
-        <div class="hotel-card">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <div><span class="tag tag-easy">睡眠舒适度最高</span><h3 style="margin-top:6px;">上海国际旅游度假区/川沙亚朵酒店<br><small style="color:var(--muted);font-weight:400;">Atour Hotel Shanghai Resort / Chuansha</small></h3></div>
-            <span class="rating-pill">⭐ 4.6+ / 5 · ¥380–550</span>
-          </div>
-          <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            🚌 <strong>免费班车：</strong>度假区周边部分亚朵分店提供早晚免费班车（或打滴滴仅¥18–25，10分钟到）。<br>
-            🚇 <strong>距离评估：</strong>床品极舒适、隔音好、带免费洗衣房与深夜暖胃粥，非常适合走完迪士尼1万多步后让妈妈好好睡一觉。
-          </p>
-          <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=亚朵酒店上海国际旅游度假区" target="_blank">📍 高德地图定位</a>
-        </div>
-
-        <div class="hotel-card">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <div><span class="tag tag-mod">最近园区门口</span><h3 style="margin-top:6px;">上海国际旅游度假区万怡酒店<br><small style="color:var(--muted);font-weight:400;">Courtyard Shanghai Resort Zone</small></h3></div>
-            <span class="rating-pill">⭐ 4.5+ / 5 · ¥650–950</span>
-          </div>
-          <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            🚌 <strong>免费班车：</strong>紧邻迪士尼园区外围，班车 <strong>5–8 分钟</strong>直达门口，万豪系服务稳定。<br>
-            🚇 <strong>距离评估：</strong>离迪士尼最近，但去上海市区景点（外滩/武康路）需打车或转地铁约50分钟，建议仅 03/01 当晚入住或作为高预算备选。
-          </p>
-          <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=上海国际旅游度假区万怡酒店" target="_blank">📍 高德地图定位</a>
-        </div>
-      </div>
+      <div class="grid-2" id="disneyHotelsRoot"></div>
     </div>
   </section>
 
-  <!-- TAB 6: FOOD (MERGED 15 SURVEY + LOCAL DISHES) -->
+  <!-- TAB 6: FOOD -->
   <section class="tab-panel" id="tab-food">
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">苏杭沪 15 大调研美食全收录（实拍图 + 高德直达）</div>
-          <div style="font-size:0.83rem;color:var(--muted);">完整融入你调研中的阿饼师傅拌川、大马弄葱包桧、西园寺素面、双塔蛋饼麻糬、沈大成青团、头老爹红烧肉</div>
+          <div class="card-title">🍜 苏杭沪乌 18 大地道美食全收录（实拍图 + 高德导航）</div>
+          <div style="font-size:0.82rem;color:var(--muted);">完整收录调研中的阿饼师傅、大马弄、西园寺素面、双塔市集、沈大成、头老爹与乌镇羊肉面</div>
         </div>
       </div>
-      <div class="grid-3">
-        <!-- Hangzhou Survey Foods -->
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/ChineseNoodles.jpg?width=640" alt="阿饼师傅拌川" data-fallback="杭州 · 阿饼师傅拌川/爆炸拌汤" />
-          <div class="spot-body"><div><div class="spot-name">1. 杭州 · 阿饼师傅拌川 &amp; 爆炸拌汤</div><div class="spot-desc">猛火锅气！火焰猪肝拌川爽脆、炸鳝鱼浸原汤爆炸拌汤、油爆虾拌川。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=阿饼师傅杭州" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/West_Lake,_Hangzhou.jpg?width=640" alt="大马弄葱包桧" data-fallback="杭州 · 大马弄葱包桧 (¥6/对)" />
-          <div class="spot-body"><div><div class="spot-name">2. 杭州 · 大马弄葱包桧 &amp; 富阳包子</div><div class="spot-desc">铁板压酥刷甜面酱（¥6/对），顺路吃微辣豆腐包、笋干包、现冲咸豆浆。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=大马弄杭州" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Dongpo_pork_(a_Hangzhou_dish).jpg?width=640" alt="知味观与定胜糕" data-fallback="杭州 · 知味观条头糕 / 定胜糕" />
-          <div class="spot-body"><div><div class="spot-name">3. 杭州 · 知味观 &amp; 御街定胜糕</div><div class="spot-desc">必买糯叽叽红豆条头糕、桃花酥，以及黑芝麻馅定胜糕。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=知味观湖滨店杭州" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Longjing_tea.jpg?width=640" alt="新式杭帮菜与西湖Gelato" data-fallback="杭州 · 脆皮大肠 / 西湖Gelato" />
-          <div class="spot-body"><div><div class="spot-name">4. 杭州 · 脆皮大肠 &amp; 西湖 Gelato</div><div class="spot-desc">新式杭帮菜蘸甜鸭酱脆皮大肠；西湖 Gelato 小黄姜/柿子/日本柚口味（¥42/3球）。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=杭州高银街" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/West_Lake,_Hangzhou.jpg?width=640" alt="衢州菜与海鲜排档" data-fallback="杭州 · 衢州菜 / 温州海鲜排档" />
-          <div class="spot-body"><div><div class="spot-name">5. 杭州 · 衢州菜 &amp; 温州海鲜排档</div><div class="spot-desc">爱吃辣可冲衢州烤饼/生炒排骨；不吃辣选现挑大闸蟹/爆炒大螺片。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=杭州武林夜市" target="_blank">📍 高德找店</a></div>
-        </div>
-
-        <!-- Suzhou Survey Foods -->
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pingjiang_Road,_Suzhou.jpg?width=640" alt="双塔市集" data-fallback="苏州 · 双塔市集蛋饼/拉丝麻糬" />
-          <div class="spot-body"><div><div class="spot-name">6. 苏州 · 双塔市集（蛋饼/拉丝麻糬）</div><div class="spot-desc">老客满鸡蛋饼、芋泥控必吃拉丝麻糬、桃花三拼生煎。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=苏州双塔市集" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/ShengJianBaoShanghaiChina.jpg?width=640" alt="平江路梅花糕" data-fallback="苏州 · 梅月梅花糕 & 鑫震源" />
-          <div class="spot-body"><div><div class="spot-name">7. 苏州 · 梅月梅花糕 &amp; 鑫震源生煎</div><div class="spot-desc">平江路边走边吃：外壳酥脆热乎梅花糕 + 大虾生煎。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=鑫震源平江路" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/ChineseNoodles.jpg?width=640" alt="西园寺素面" data-fallback="苏州 · 西园寺素面 & 素包" />
-          <div class="spot-body"><div><div class="spot-name">8. 苏州 · 西园寺素斋（素面/素包）</div><div class="spot-desc">香菇油面筋笋丝素面清鲜无比，配现蒸素菜包，长辈超爱。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=苏州西园寺" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Suzhou_Squirrel_fish_%E6%9D%BE%E9%BC%A0%E9%B1%B7%E9%AD%9A_-_img_02.jpg?width=640" alt="松鼠桂鱼" data-fallback="苏州 · 松鹤楼松鼠桂鱼" />
-          <div class="spot-body"><div><div class="spot-name">9. 苏州 · 松鼠桂鱼（松鹤楼）</div><div class="spot-desc">外脆里嫩、酸甜开胃，去骨方便妈妈夹食。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=松鹤楼观前街" target="_blank">📍 高德找店</a></div>
-        </div>
-
-        <!-- Shanghai Survey Foods -->
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/DongPoRou.jpg?width=640" alt="头老爹饭店" data-fallback="上海 · 头老爹饭店红烧肉" />
-          <div class="spot-body"><div><div class="spot-name">10. 上海 · 头老爹饭店（本帮菜）</div><div class="spot-desc">必点外婆红烧肉、黑松露炒饭、咸蛋黄白条。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=头老爹饭店上海" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Xiao_Long_Bao_at_Nanxiang_Mantou_Dian_1.jpg?width=640" alt="沈大成青团" data-fallback="上海 · 沈大成青团 / 鲍师傅" />
-          <div class="spot-body"><div><div class="spot-name">11. 上海 · 沈大成青团 &amp; 鲍师傅</div><div class="spot-desc">南京东路现做糯叽叽青团/双酿团，伴手礼首选海苔肉松小贝。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=沈大成南京东路" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/ShengJianBaoShanghaiChina.jpg?width=640" alt="小杨生煎与莱小笼" data-fallback="上海 · 小杨生煎 & 莱小笼" />
-          <div class="spot-body"><div><div class="spot-name">12. 上海 · 小杨生煎 / 莱小笼 / 南翔馒头</div><div class="spot-desc">底部焦脆喷汁生煎配蟹黄小笼包，豫园城隍庙必打卡。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=南翔馒头店豫园" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Shanghai_oil_noodle.jpg?width=640" alt="鲜得来排骨年糕" data-fallback="上海 · 鲜得来排骨年糕" />
-          <div class="spot-body"><div><div class="spot-name">13. 上海 · 鲜得来排骨年糕 &amp; 葱油拌面</div><div class="spot-desc">外酥里嫩大排配软糯年糕淋甜面酱，老上海地道风味。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=鲜得来排骨年糕上海" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/ChineseNoodles.jpg?width=640" alt="乌镇书生羊肉面" data-fallback="乌镇 · 书生羊肉面" />
-          <div class="spot-body"><div><div class="spot-name">14. 乌镇 · 书生羊肉面（西栅必吃）</div><div class="spot-desc">早春微凉来一碗红烧湖羊肉面，酥烂浓香暖身。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=书生羊肉面乌镇西栅" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Shantang_Street_Canal.jpg?width=640" alt="乌镇萝卜丝饼与酱鸭" data-fallback="乌镇 · 萝卜丝饼 / 酱鸭 / 姑嫂饼" />
-          <div class="spot-body"><div><div class="spot-name">15. 乌镇 · 萝卜丝饼 &amp; 三珍斋酱鸭</div><div class="spot-desc">西栅老街边走边吃油炸萝卜丝饼（¥5），酱鸭鲜甜不腻。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=乌镇西栅滋啦啦油煎铺" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/ChineseNoodles.jpg?width=640" alt="杭州片儿川与龙井虾仁" data-fallback="杭州 · 方老大面片儿川 & 龙井虾仁" />
-          <div class="spot-body"><div><div class="spot-name">16. 杭州 · 片儿川（方老大）&amp; 龙井虾仁</div><div class="spot-desc">冬笋雪菜肉丝片儿川鲜美爽口；手剥河虾配明前龙井。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=方老大面杭州" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/DongPoRou.jpg?width=640" alt="杭州东坡肉与酒酿馒头" data-fallback="杭州 · 东坡肉 & 糯米酒酿馒头" />
-          <div class="spot-body"><div><div class="spot-name">17. 杭州 · 福缘居东坡肉 &amp; 酒酿馒头</div><div class="spot-desc">外酥里嫩脆皮大肠 + 入口即化东坡肉，夹酒酿馒头一绝。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=福缘居杭州" target="_blank">📍 高德找店</a></div>
-        </div>
-        <div class="spot-card">
-          <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pingjiang_Road,_Suzhou.jpg?width=640" alt="苏州鸡头米糖水" data-fallback="苏州 · 桂花鸡头米 / 赤豆小圆子" />
-          <div class="spot-body"><div><div class="spot-name">18. 苏州 · 桂花鸡头米 &amp; 赤豆糊小圆子</div><div class="spot-desc">潘玉麟糖粥、温热鸡头米糖水，软糯清甜极其养胃。</div></div><a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=潘玉麟糖粥苏州" target="_blank">📍 高德找店</a></div>
-        </div>
-      </div>
+      <div class="grid-3" id="foodRoot"></div>
     </div>
   </section>
 </div>
 
+<!-- Full-Screen Driver Show-Card Modal -->
+<div class="modal-backdrop" id="addrModal">
+  <div class="modal-box">
+    <div style="font-size:0.82rem;color:var(--muted);margin-bottom:6px;">师傅您好，请带我去这里 (Please take me to):</div>
+    <div id="modalZh" style="font-size:1.85rem;font-weight:800;color:#0f172a;line-height:1.3;margin-bottom:8px;"></div>
+    <div id="modalEn" style="font-size:0.9rem;color:var(--primary);font-weight:700;margin-bottom:8px;"></div>
+    <div id="modalSub" style="font-size:0.88rem;color:#475569;margin-bottom:6px;"></div>
+    <div id="modalMetro" style="font-size:0.82rem;color:#1d4ed8;font-weight:600;margin-bottom:18px;"></div>
+    <div style="display:flex;justify-content:center;gap:10px;">
+      <button type="button" class="pill-btn" id="modalCopyBtn">📋 复制中文名</button>
+      <button type="button" class="pill-btn active" id="closeModalBtn" style="padding:8px 24px;">关闭</button>
+    </div>
+  </div>
+</div>
+
 <script>
-  // Day Switcher Filter in Itinerary Tab
-  const dayChips = document.querySelectorAll("#daySwitcher .day-chip");
-  const dayBlocks = document.querySelectorAll("#tab-itinerary .day-block");
-  dayChips.forEach(chip => {
-    chip.addEventListener("click", () => {
-      dayChips.forEach(c => c.classList.remove("active"));
-      chip.classList.add("active");
-      const target = chip.dataset.day;
-      dayBlocks.forEach(block => {
-        if (target === "all" || block.dataset.day === target) {
-          block.classList.remove("hidden-day");
-        } else {
-          block.classList.add("hidden-day");
+  // ==================== 1. CLEAN STRUCTURED DATA ====================
+  const itineraryData = [
+    {
+      id: "d1", chip: "D1 · 02/25 抵杭", title: "D1 · 02/25 (周四) · 吉隆坡 → 杭州落地",
+      meta: "🌙 20:55 落地 (HJ8678) · 高容错夜间接驳", badge: "全平地 · 仅接驳", badgeClass: "tag-easy",
+      route: "🧭 今日主线：萧山机场 T4 ➔ 地铁19号线/六座滴滴 ➔ 杭州东站酒店休息",
+      focus: "夜航落地直接住次日高铁站旁，零折腾养足精神。",
+      momNote: "👵 护膝提示：夜间带4个大箱子，直接叫滴滴六座直达酒店大堂最省力。",
+      slots: [
+        { time: "20:55 – 22:45", text: "落地萧山机场 → 入境取行李 → 乘19号线或滴滴入住<strong>杭州东站东广场亚朵 / 地铁全季</strong>。", mom: true, pills: [{ type: "food", text: "🍜 宵夜：亚朵免费深夜暖胃粥", kw: "杭州东站东广场亚朵酒店" }] }
+      ],
+      photos: [],
+      transport: "<strong>① 地铁19号线（机场快线）：</strong>22–25分钟直达火车东站（¥7/人，<strong>末班车 23:14</strong>）。<br><strong>② 夜间机场大巴：</strong>GTC一楼 23:40–01:50 发车（约30分/班，¥40/人）。<br><strong>③ 滴滴六座商务：</strong>约 ¥120–140/车（35分直达门口，推荐）。",
+      budgetDay: "住宿2间房 ¥500 + 接驳 ¥130 ≈ <strong>¥630</strong>",
+      planB: "若航班延误超 23:14 错过地铁，直接在 GTC 一楼乘夜间机场大巴或滴滴六座，提前在订单备注延迟入住。"
+    },
+    {
+      id: "d2", chip: "D2 · 02/26 苏州", title: "D2 · 02/26 (周五) · 杭州东 → 苏州 · 双塔市集 → 平江路 → 金鸡湖",
+      meta: "🌅 06:26 天亮 · 🌇 17:47 天黑 · 由中向东顺路", badge: "海拔 5m · 摇橹船省力", badgeClass: "tag-easy",
+      route: "🧭 今日主线：高铁抵苏 ➔ 双塔市集午餐 ➔ 平江路手摇船 ➔ 金鸡湖东方之门落日",
+      focus: "坐摇橹船逛平江水巷，傍晚地铁1号线直达金鸡湖看落日。",
+      momNote: "👵 护膝提示：平江路直接包一条手摇船（¥150-200/船）坐着看小桥流水，少走2公里。",
+      slots: [
+        { time: "🏃 06:30 – 07:20", text: "<strong>个人晨跑：</strong>钱塘江城市阳台江堤往返 <strong>6 km</strong>（平直看日出）。", run: true },
+        { time: "08:30 – 11:35", text: "酒店早餐 → 杭州东站乘高铁赴<strong>苏州站</strong> → 入住<strong>观前/平江路地铁口酒店</strong>放行李。" },
+        { time: "12:00 – 13:30", text: "<strong>双塔市集（步行可达）：</strong>一站式打卡苏州烟火气市集。", pills: [{ type: "dur", text: "⏱️ 1.5h" }, { type: "food", text: "🍜 老客满鸡蛋饼/拉丝麻糬", kw: "苏州双塔市集" }] },
+        { time: "14:15 – 16:45", text: "<strong>平江路历史街区 + 手摇船：</strong>水陆并行老街，坐手摇船省脚力，吃现做热梅花糕。", mom: true, pills: [{ type: "dur", text: "⏱️ 2.5h" }, { type: "mom", text: "🛶 手摇船省脚力" }, { type: "food", text: "🍜 梅月梅花糕/鑫震源", kw: "平江路苏州" }] },
+        { time: "17:15 – 19:45", text: "地铁1号线向东至<strong>金鸡湖 &amp; 东方之门</strong>看黄昏落日与湖畔晚餐，地铁直回酒店。", pills: [{ type: "dur", text: "⏱️ 2.5h" }, { type: "spot", text: "✨ 东方之门落日" }] }
+      ],
+      photos: [
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/Pingjiang_Road,_Suzhou.jpg?width=640", fb: "苏州 · 平江路 & 双塔市集", name: "平江路 & 双塔市集", desc: "水陆并行古街 + 蛋饼/麻糬/梅花糕" },
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/YiPu.jpg?width=640", fb: "苏州 · 艺圃（可选）", name: "艺圃 / 耦园（人少水园）", desc: "明清临水茶室，几乎无旅行团" },
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/Shantang_Street_Canal.jpg?width=640", fb: "苏州 · 金鸡湖落日", name: "金鸡湖东方之门落日", desc: "1号线直达，开阔环湖步道" }
+      ],
+      transport: "高铁杭州东→苏州站（¥118×4=¥472）；双塔/平江路近1号线「临顿路/相门站」，直达「东方之门站」。",
+      budgetDay: "高铁 ¥472 + 住宿 ¥1,000 + 包船 ¥180 + 餐饮 ¥550 ≈ <strong>¥2,200</strong>",
+      planB: "若傍晚下雨，金鸡湖东岸就是全室内暖气的<strong>诚品生活苏州</strong>，可逛书店吃晚餐躲雨。"
+    },
+    {
+      id: "d3", chip: "D3 · 02/27 苏州", title: "D3 · 02/27 (周六) · 苏州：西园寺素面撸猫 → 留园 → 七里山塘夜景",
+      meta: "🌅 06:25 天亮 · 🌇 17:48 天黑 · 避开拙政园旅行团", badge: "海拔 5m · 妈妈最爱", badgeClass: "tag-easy",
+      route: "🧭 今日主线：西园寺(素面撸猫) ➔ 留园/艺圃 ➔ 酒店午休 ➔ 七里山塘红灯笼夜景",
+      focus: "周六避开拙政园人海，去清幽疗愈的西园寺与留园，中午回酒店午休。",
+      momNote: "👵 护膝提示：西园寺与留园相距仅800米全平地，13:30安排回酒店午休1.5小时，妈妈完全不累。",
+      slots: [
+        { time: "🏃 06:30 – 07:20", text: "<strong>个人晨跑：</strong>环古城河相门–耦园步道 <strong>5–6 km</strong>。", run: true },
+        { time: "08:45 – 11:00", text: "<strong>西园寺（调研力荐）：</strong>门票仅 ¥5（附赠三支清香），绿荫、猫咪悠闲散步，极其清幽。", mom: true, pills: [{ type: "dur", text: "⏱️ 2h" }, { type: "food", text: "🍜 西园寺素面/素包", kw: "苏州西园寺" }] },
+        { time: "11:15 – 13:15", text: "步行10分钟至<strong>留园</strong>（淡季¥45，四大名园之一，精致少爬坡）→ <strong>回酒店午休 1.5h</strong>。", mom: true, pills: [{ type: "dur", text: "⏱️ 2h" }, { type: "mom", text: "🛋️ 含午休缓冲" }] },
+        { time: "17:00 – 19:30", text: "地铁2号线至<strong>七里山塘</strong>，赏红灯笼水巷倒影与吃苏帮菜晚餐。", pills: [{ type: "dur", text: "⏱️ 2.5h" }, { type: "food", text: "🍜 松鼠桂鱼/响油鳝糊", kw: "山塘街苏州" }] }
+      ],
+      photos: [
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/Xiyuan_Temple,_Suzhou_(17).jpg?width=640", fb: "苏州 · 西园寺", name: "西园寺（¥5 门票+素面）", desc: "绿荫、猫咪、吃一碗清鲜素面" },
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/Lingering_Garden_1.jpg?width=640", fb: "苏州 · 留园", name: "留园 / 沧浪亭", desc: "避开拙政园人海，移步换景" },
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/Shantang_Street.jpg?width=640", fb: "苏州 · 七里山塘", name: "七里山塘夜景", desc: "2号线山塘街站出口即达" }
+      ],
+      transport: "西园寺与留园步行可达；七里山塘就在2号线「山塘街站」出口；市内短途4人滴滴快车仅 ¥12–16/车。",
+      budgetDay: "住宿 ¥1,000 + 门票 ¥200 + 餐饮 ¥550 + 交通 ¥50 ≈ <strong>¥1,800</strong>",
+      planB: "若提前7天预约到贝聿铭<strong>苏州博物馆（本馆）</strong>上午场，可把留园替换为全室内+庭院的苏博。"
+    },
+    {
+      id: "d4", chip: "D4 · 02/28 上海", title: "D4 · 02/28 (周日) · 苏州 → 上海 · 武康路 → 北外滩 & 2元轮渡",
+      meta: "🌅 06:22 天亮 · 🌇 17:50 天黑 · 顺路买沈大成青团", badge: "海拔 4–5m · 全平地", badgeClass: "tag-easy",
+      route: "🧭 今日主线：高铁抵沪 ➔ 武康路/安福路 ➔ 北外滩+2元太公线轮渡 ➔ 沈大成+头老爹本帮菜",
+      focus: "北外滩小巨蛋同框东方明珠，避开外滩主堤人潮；顺路买沈大成青团免 D6 绕路。",
+      momNote: "👵 护膝提示：武康路走累了随时进安福路/湖南路咖啡馆坐着喝茶，傍晚坐2元渡轮吹江风看夜景。",
+      slots: [
+        { time: "🏃 06:30 – 07:15", text: "<strong>个人晨跑：</strong>环古城河东段 <strong>5 km</strong>。", run: true },
+        { time: "09:30 – 11:30", text: "苏州站高铁30分达上海虹桥 → 地铁2/10号线入住<strong>南京东路/交大地铁口酒店</strong>。" },
+        { time: "12:00 – 16:30", text: "<strong>武康大楼 → 武康路 / 安福路 / 乌鲁木齐中路 Citywalk：</strong>打卡梧桐洋房与潮牌买手店。", pills: [{ type: "dur", text: "⏱️ 3.5h" }, { type: "food", text: "🍜 桔辣汁/小杨生煎/莱小笼", kw: "武康大楼上海" }] },
+        { time: "17:15 – 20:00", text: "<strong>北外滩小巨蛋 + 乍浦路桥 + 2元太公线轮渡</strong> → 顺路买<strong>沈大成青团</strong> → 晚餐吃地道本帮菜。", mom: true, pills: [{ type: "mom", text: "⛴️ 2元水上轮渡" }, { type: "food", text: "🍜 头老爹红烧肉", kw: "头老爹饭店上海" }, { type: "food", text: "🍡 沈大成青团", kw: "沈大成南京东路" }] }
+      ],
+      photos: [
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/Wukang_Mansion_20250504-2.jpg?width=640", fb: "上海 · 武康路", name: "武康路 & 安福路", desc: "梧桐树下慢走，拐入湖南路更清静" },
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/Raffles_City,_the_North_Bund.jpg?width=640", fb: "上海 · 北外滩", name: "北外滩 & 2元太公线轮渡", desc: "同框东方明珠，避开主堤人潮" }
+      ],
+      transport: "高铁苏州→虹桥（¥38×4=¥152）；10号线贯通虹桥→交大(武康路)→南京东路/天潼路(北外滩)。",
+      budgetDay: "高铁 ¥152 + 住宿 ¥1,100 + 餐饮 ¥650 + 交通 ¥90 ≈ <strong>¥1,992</strong>",
+      planB: "若武康大楼路口人太挤，直接改走相邻的<strong>愚园路静谧段</strong>或<strong>徐家汇书院</strong>（全室内暖气）。"
+    },
+    {
+      id: "d5", chip: "D5 · 03/01 迪士尼", title: "D5 · 03/01 (周一) · 上海迪士尼乐园（全周最低人潮日）",
+      meta: "🌅 06:21 天亮 · 🌇 17:51 天黑 · 地铁11号线直达", badge: "疯狂动物城 + 室内大秀", badgeClass: "tag-walk",
+      route: "🧭 今日主线：09:30入园 ➔ 动物城/加勒比海盗 ➔ 室内剧场午休 ➔ 20:00城堡烟花",
+      focus: "周一低峰日不抢早享卡！下午多安排室内大秀让妈妈坐着吹暖气恢复体力。",
+      momNote: "👵 护膝提示：入园左手边可随时租轮椅（¥90/天）；务必安排《米奇妙游》《冰雪奇缘》室内坐着看秀；散场直接叫六座滴滴回酒店。",
+      slots: [
+        { time: "🏃 06:30 – 07:00", text: "<strong>可选轻跑：</strong>仅轻跑 <strong>3 km</strong>（或跳过保存体力）。", run: true },
+        { time: "09:30 – 12:30", text: "09:30 从容入园：年轻人冲<strong>TRON创极速光轮</strong>，全家玩<strong>疯狂动物城、加勒比海盗、飞跃地平线</strong>。", pills: [{ type: "dur", text: "⏱️ 3h" }, { type: "spot", text: "✨ 全球唯一疯狂动物城" }] },
+        { time: "12:30 – 15:00", text: "午餐 + <strong>连看2场室内剧场秀</strong>（米奇妙游童话书、冰雪奇缘），给妈妈坐着彻底歇脚。", mom: true, pills: [{ type: "mom", text: "🎭 室内剧场休息" }, { type: "food", text: "🍜 巴波萨烧烤 / 皇家宴会厅", kw: "上海迪士尼巴波萨烧烤" }] },
+        { time: "15:15 – 20:30", text: "花车巡游 + 温和项目（小熊维尼、晶彩奇航）→ <strong>20:00 奇梦之光烟花秀</strong> → 滴滴六座回酒店。" }
+      ],
+      photos: [
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/DiSneyland_Shanghai.jpg?width=640", fb: "上海迪士尼", name: "上海迪士尼（周一低峰）", desc: "创极速光轮 + 疯狂动物城" },
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/%E4%B8%8A%E6%B5%B7%E8%BF%AA%E5%A3%AB%E5%B0%BC%E4%B9%90%E5%9B%AD%E5%A5%87%E5%B9%BB%E7%AB%A5%E8%AF%9D%E5%9F%8E%E5%A0%A1%E6%AD%A3%E9%9D%A2.jpg?width=640", fb: "奇幻童话城堡", name: "奇幻童话城堡烟花", desc: "20:00 晚间烟花后滴滴直回酒店" }
+      ],
+      transport: "去程地铁11号线直达「迪士尼站」（¥6×4=¥24）；回程烟花散场叫滴滴六座（约¥130/车），或住1站外的康桥诺富特享免费班车。",
+      budgetDay: "住宿 ¥1,100 + 门票(¥475×4) ¥1,900 + 园内餐饮 ¥700 + 交通 ¥155 ≈ <strong>¥3,855</strong>",
+      planB: "若遇中雨，所有室内剧场、加勒比海盗、小飞侠、创极速光轮均照常开放；走累立刻租园内轮椅（¥90/天）。"
+    },
+    {
+      id: "d6", chip: "D6 · 03/02 乌镇→杭", title: "D6 · 03/02 (周二) · 自然醒 ➔ 乌镇西栅慢游 ➔ 专车直达杭州",
+      meta: "🌅 06:20 天亮 · 🌇 17:52 天黑 · 迪士尼次日防累优化版", badge: "海拔 5m · 少折腾行李", badgeClass: "tag-easy",
+      route: "🧭 今日主线：09:00自然醒 ➔ 虹桥高铁至桐乡(35分) ➔ 乌镇西栅(午饭+摇橹船) ➔ 六座滴滴直达杭州酒店",
+      focus: "沈大成已挪到 D4 顺路买，今早睡饱！游完乌镇直接叫六座滴滴进杭州（1h15m / ¥220），免去2次倒高铁。",
+      momNote: "👵 护膝提示：迪士尼次日绝不早起！在乌镇西栅直接坐摇橹船+河边喝茶，16:45 专车直达杭州酒店门口。",
+      slots: [
+        { time: "🏃 建议休跑", text: "<strong>迪士尼次日建议休跑</strong>（仅在酒店附近拉伸散步20分钟）。", run: true },
+        { time: "09:30 – 11:55", text: "睡到自然醒退房 → 10:45 虹桥高铁35分至<strong>桐乡站</strong> → 滴滴30分达<strong>乌镇西栅</strong>（游客中心寄存4件行李）。" },
+        { time: "12:00 – 16:30", text: "<strong>乌镇西栅慢游：</strong>吃书生羊肉面，午后乘<strong>摇橹船</strong>游水巷，临河茶室喝茶吃萝卜丝饼。", mom: true, pills: [{ type: "dur", text: "⏱️ 4.5h" }, { type: "mom", text: "🛶 坐船喝茶歇脚" }, { type: "food", text: "🍜 书生羊肉面/萝卜丝饼", kw: "乌镇西栅" }] },
+        { time: "16:45 – 20:00", text: "<strong>乌镇直接叫六座滴滴赴杭州酒店</strong>（1h15m，18:00入住）→ 从容吃<strong>阿饼师傅拌川</strong>（或福缘居）。", pills: [{ type: "food", text: "🍜 火焰猪肝拌川/爆炸拌汤", kw: "阿饼师傅杭州" }] }
+      ],
+      photos: [
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/Shantang_Street_Canal.jpg?width=640", fb: "桐乡 · 乌镇西栅", name: "乌镇西栅（周二低人流）", desc: "全平地石板路 + 摇橹船" },
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/1000_Trees_04.jpg?width=640", fb: "上海 · 天安千树 (Plan B)", name: "天安·千树 / 豫园 (Plan B)", desc: "若跳过乌镇可逛苏州河悬浮森林" }
+      ],
+      transport: "虹桥→桐乡高铁（¥46×4=¥184）+ 滴滴至乌镇（¥60）；傍晚乌镇直接叫六座滴滴回杭州酒店（¥220/车，人均¥55）。",
+      budgetDay: "交通 ¥464 + 乌镇门票 ¥600 + 住宿 ¥860 + 餐饮 ¥600 ≈ <strong>¥2,524</strong>",
+      planB: "若迪士尼次日妈妈不想再逛古镇，睡到 10:30 逛<strong>上海天安·千树 + 豫园</strong>，15:30 虹桥直达杭州东（省 ¥600 门票）。"
+    },
+    {
+      id: "d7", chip: "D7 · 03/03 杭州", title: "D7 · 03/03 (周三) · 杭州：小河直街 → 里西湖公交船 → 德寿宫 → 河坊街 → 机场",
+      meta: "🌅 06:20 天亮 · 🌇 17:58 天黑 · 由北向南零回头", badge: "全平地 · 空手寄行李", badgeClass: "tag-easy",
+      route: "🧭 今日主线：寄送行李 ➔ 小河直街(北) ➔ 里西湖公交船 ➔ 德寿宫红墙 ➔ 河坊街/大马弄 ➔ 机场酒店",
+      focus: "早上用「轻松游」寄送4箱直达机场酒店，全天彻底空手逛运河、里西湖与宋韵红墙！",
+      momNote: "👵 护膝提示：全程零爬山！西湖坐公交船游湖，德寿宫全平地室内+庭院，下午在方回春堂喝热养生茶。",
+      slots: [
+        { time: "🏃 06:25 – 07:20", text: "<strong>个人晨跑：</strong>里西湖–杨公堤–茅家埠晨雾环线 <strong>6 km</strong>。", run: true },
+        { time: "09:00 – 10:45", text: "<strong>① 小河直街 &amp; 小河公园（城北）：</strong>明清运河老街 + 隈研吾老油库公园，清晨无人喝运河咖啡。", pills: [{ type: "dur", text: "⏱️ 1h45m" }, { type: "spot", text: "✨ 运河艺术油库" }] },
+        { time: "11:15 – 13:30", text: "<strong>② 里西湖 &amp; 极贤亭 + 西湖公交船：</strong>避开断桥人海，坐船游湖省脚力！顺路吃知味观与西湖 Gelato。", mom: true, pills: [{ type: "mom", text: "⛴️ 西湖公交船" }, { type: "food", text: "🍜 知味观条头糕/西湖Gelato", kw: "知味观湖滨店杭州" }] },
+        { time: "14:00 – 16:00", text: "<strong>③ 南宋德寿宫遗址博物馆（需提前预约）：</strong>红墙黛瓦极简庭院，全平地极好拍。", mom: true, pills: [{ type: "dur", text: "⏱️ 2h" }, { type: "spot", text: "✨ 宋韵红墙机位" }] },
+        { time: "16:15 – 18:30", text: "步行至相邻<strong>④ 河坊街 / 高银街 / 大马弄：</strong>逛胡庆余堂/方回春堂喝养生茶，吃大马弄葱包桧与晚餐 → 向东赴机场凯悦嘉轩。", pills: [{ type: "food", text: "🍜 大马弄葱包桧/富阳包子", kw: "大马弄杭州" }] }
+      ],
+      photos: [
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/West_Lake,_Hangzhou.jpg?width=640", fb: "杭州 · 里西湖 & 小河直街", name: "小河直街 & 里西湖公交船", desc: "避开断桥人海，水杉极美" },
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/Faxi_Temple_in_Hangzhou_(Mahavira_Hall).jpg?width=640", fb: "杭州 · 德寿宫", name: "南宋德寿宫 & 河坊街", desc: "红墙黛瓦 + 方回春堂养生茶" },
+        { img: "https://commons.wikimedia.org/wiki/Special:FilePath/Longjing_Tea_field,_Dragon_Well_area,_Meijiawu_China.jpg?width=640", fb: "杭州 · 茅家埠/茶博", name: "茅家埠 / 茶叶博物馆(避人潮)", desc: "免费湿地与茶园，零旅行团" }
+      ],
+      transport: "<strong>🧳 行李解放：</strong>早上用杭州<strong>「轻松游」行李寄送小程序</strong>（约¥35/件）直寄机场酒店！<br><strong>🚇 交通：</strong>小河直街近10号线北大桥站；德寿宫/河坊街近5/7号线江城路站，乘7号线或滴滴40分赴机场酒店。",
+      budgetDay: "机场酒店 ¥1,100 + 寄行李 ¥140 + 餐饮 ¥550 + 交通 ¥120 ≈ <strong>¥1,910</strong>",
+      planB: "若年轻人想祈福，可 06:00 前打车赴<strong>灵隐寺 + 北高峰索道</strong>，09:30 下山再与妈妈汇合游里西湖与德寿宫。"
+    },
+    {
+      id: "d8", chip: "D8 · 03/04 返程", title: "D8 · 03/04 (周四) · 杭州萧山机场 → 返程吉隆坡",
+      meta: "✈️ 09:00 起飞 (JH8677) · 步行 5 分钟进 T4", badge: "零赶路焦虑", badgeClass: "tag-easy",
+      route: "🧭 今日主线：06:15起床 ➔ 连廊步行5分钟进 T4 ➔ 09:00 起飞返马",
+      focus: "住机场凯悦嘉轩，早班机也能睡足觉。",
+      momNote: "👵 护膝提示：酒店直连 T4 航站楼室内连廊，全程无障碍平地推行李车。",
+      slots: [
+        { time: "06:15 – 09:00", text: "起床退房 → 室内连廊步行 5 分钟直达 T4 航站楼值机托运 → 09:00 平安返马。", mom: true }
+      ],
+      photos: [],
+      transport: "步行直达 T4 航站楼，零车费。",
+      budgetDay: "机场早餐约 ¥120",
+      planB: "国际航班建议最晚 06:45 抵达值机柜台。"
+    }
+  ];
+
+  const taxiCardsData = [
+    { zh: "杭州东站东广场亚朵酒店", en: "Atour Hotel Hangzhou East Station", addr: "杭州市上城区天城路 / 火车东站东广场", metro: "地铁1/4/6/19号线 火车东站(东广场) 步行4分" },
+    { zh: "杭州一飞酒店", en: "Hangzhou Yifei Hotel", addr: "杭州市中心（近高端商场与西湖）", metro: "近地铁1号线 龙翔桥 / 凤起路站" },
+    { zh: "杭州萧山国际机场凯悦嘉轩酒店", en: "Hyatt Place Hangzhou Int'l Airport", addr: "杭州市萧山区萧山国际机场 T4 交通中心", metro: "地铁1/7/19号线 萧山国际机场站 直连" },
+    { zh: "小河直街历史文化街区", en: "Xiaohe Historic Street & Park", addr: "杭州市拱墅区小河直街（运河畔）", metro: "地铁10号线 北大桥站 步行10分" },
+    { zh: "南宋德寿宫遗址博物馆", en: "Deshou Palace Museum", addr: "杭州市上城区望江路228号", metro: "地铁5/7号线 江城路站 步行6分" },
+    { zh: "苏州站（火车站）", en: "Suzhou Railway Station", addr: "苏州市姑苏区苏站路27号（非苏州北站！）", metro: "地铁2/4号线 苏州火车站" },
+    { zh: "苏州双塔市集 / 平江路", en: "Shuangta Market & Pingjiang Rd", addr: "苏州市姑苏区石匠弄2号 / 平江路", metro: "地铁1号线 临顿路站 / 相门站" },
+    { zh: "苏州西园寺", en: "Xiyuan Temple Suzhou", addr: "苏州市姑苏区留园路西园弄18号", metro: "地铁2号线 石路站 转短途滴滴" },
+    { zh: "上海虹桥火车站", en: "Shanghai Hongqiao Railway Station", addr: "上海市闵行区申贵路1500号", metro: "地铁2/10/17号线 虹桥火车站" },
+    { zh: "上海南京东路步行街 / 沈大成", en: "Nanjing East Rd & Shen Dacheng", addr: "上海市黄浦区南京东路636号", metro: "地铁2/10号线 南京东路站" },
+    { zh: "上海迪士尼度假区（西公交枢纽/落客区）", en: "Shanghai Disneyland Drop-off", addr: "上海市浦东新区川沙新镇黄赵路310号", metro: "地铁11号线 迪士尼站 1号口" },
+    { zh: "乌镇西栅景区游客服务中心", en: "Wuzhen West Gate Visitor Center", addr: "浙江省嘉兴市桐乡市石佛南路18号（寄存行李）", metro: "高铁桐乡站 滴滴30分钟直达" }
+  ];
+
+  const hotelsData = [
+    { tag: "D1/D6 杭州 · 调研推荐", tagCls: "tag-easy", name: "杭州一飞酒店 / 地铁全季·亚朵", price: "¥430 (~RM 260)", desc: "一飞带 LED 化妆镜、智能马桶、胶囊咖啡机与机器人送外卖，步行20分达西湖；全季/亚朵直通1/19号线。", kw: "杭州一飞酒店" },
+    { tag: "杭州古风度假备选", tagCls: "tag-mod", name: "西月龙庄 / 杭州君悦酒店", price: "¥800–1,400 (~RM 485–850)", desc: "西月龙庄带独立观景茶台小庭院；预算充足想看一线西湖景选1号线龙翔桥旁的杭州君悦（4.6–4.8分）。", kw: "杭州西月龙庄" },
+    { tag: "D2–D3 苏州 · 地铁1号线", tagCls: "tag-easy", name: "观前街/平江路地铁口酒店（或南园宾馆）", price: "¥380–650 (~RM 230–395)", desc: "近1号线临顿路/相门站，步行达平江路与双塔市集；想住古典园林选南门站苏州南园宾馆（4.8分）。", kw: "苏州平江路亚朵酒店" },
+    { tag: "D4–D5 上海 · 地铁2/10号线", tagCls: "tag-walk", name: "南京路步行街周边酒店（或徐汇交大）", price: "¥480–750 (~RM 290–455)", desc: "步行3分到2/10号线地铁口、15分到外滩与沈大成；去迪士尼可2转11号线，回程滴滴六座直达。", kw: "上海南京东路全季酒店" },
+    { tag: "D7 杭州机场 · 直连T4", tagCls: "tag-easy", name: "萧山国际机场凯悦嘉轩酒店", price: "¥500–680 (~RM 305–410)", desc: "直连 T4 航站楼与19号线（4.5–4.8分），次日 09:00 早班机步行5分钟值机，零焦虑。", kw: "杭州萧山国际机场凯悦嘉轩酒店" }
+  ];
+
+  const disneyHotelsData = [
+    { tag: "性价比 & 接驳首选", tagCls: "tag-easy", name: "上海康桥诺富特酒店 (Novotel Clover)", price: "⭐ 4.5 · ¥350–550", desc: "免费定时迪士尼班车(10–15分) + 步行达11号线「康新公路站」(1站进迪士尼)，带自助洗衣房。", kw: "上海康桥诺富特酒店" },
+    { tag: "最省钱含早之选", tagCls: "tag-walk", name: "浦东川沙/康桥智选假日 (Holiday Inn Express)", price: "⭐ 4.2 · ¥250–350", desc: "洲际集团干净标准 + 免费中西自助早餐，部分川沙/康桥分店含免费班车（订前确认时刻）。", kw: "上海浦东川沙智选假日酒店" },
+    { tag: "睡眠舒适度最高", tagCls: "tag-easy", name: "国际旅游度假区/川沙亚朵酒店", price: "⭐ 4.6+ · ¥380–550", desc: "床品极舒适、隔音好、带免费洗衣与深夜粥，部分分店提供班车（或滴滴¥20十分钟到）。", kw: "亚朵酒店上海国际旅游度假区" },
+    { tag: "最近园区门口", tagCls: "tag-mod", name: "国际旅游度假区万怡酒店 (Courtyard)", price: "⭐ 4.5+ · ¥650–950", desc: "紧邻园区外围，班车 5–8 分钟直达门口，万豪系服务稳定，适合仅 03/01 当晚入住。", kw: "上海国际旅游度假区万怡酒店" }
+  ];
+
+  const foodData = [
+    { name: "1. 杭州 · 阿饼师傅拌川 & 爆炸拌汤", desc: "猛火锅气！火焰猪肝拌川爽脆、炸鳝鱼浸原汤爆炸拌汤。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/ChineseNoodles.jpg?width=640", kw: "阿饼师傅杭州" },
+    { name: "2. 杭州 · 大马弄葱包桧 & 富阳包子", desc: "铁板压酥刷甜面酱(¥6/对)，顺路吃豆腐包、笋干包、咸豆浆。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/West_Lake,_Hangzhou.jpg?width=640", kw: "大马弄杭州" },
+    { name: "3. 杭州 · 知味观 & 御街定胜糕", desc: "必买糯叽叽红豆条头糕、桃花酥与黑芝麻定胜糕。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Dongpo_pork_(a_Hangzhou_dish).jpg?width=640", kw: "知味观湖滨店杭州" },
+    { name: "4. 杭州 · 脆皮大肠 & 西湖 Gelato", desc: "新式杭帮菜蘸甜鸭酱脆皮大肠；西湖 Gelato 小黄姜/柿子味。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Longjing_tea.jpg?width=640", kw: "杭州高银街" },
+    { name: "5. 杭州 · 衢州菜 & 温州海鲜排档", desc: "爱辣冲衢州烤饼/生炒排骨；不吃辣选现挑大闸蟹/大螺片。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/West_Lake,_Hangzhou.jpg?width=640", kw: "杭州武林夜市" },
+    { name: "6. 苏州 · 双塔市集（蛋饼/拉丝麻糬）", desc: "老客满鸡蛋饼、芋泥控必吃拉丝麻糬、桃花三拼生煎。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Pingjiang_Road,_Suzhou.jpg?width=640", kw: "苏州双塔市集" },
+    { name: "7. 苏州 · 梅月梅花糕 & 鑫震源生煎", desc: "平江路边走边吃：外壳酥脆热乎梅花糕 + 大虾生煎。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/ShengJianBaoShanghaiChina.jpg?width=640", kw: "鑫震源平江路" },
+    { name: "8. 苏州 · 西园寺素斋（素面/素包）", desc: "香菇油面筋笋丝素面清鲜无比，配现蒸素菜包，长辈超爱。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/ChineseNoodles.jpg?width=640", kw: "苏州西园寺" },
+    { name: "9. 苏州 · 松鼠桂鱼（松鹤楼）", desc: "外脆里嫩、酸甜开胃，去骨方便妈妈夹食。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Suzhou_Squirrel_fish_%E6%9D%BE%E9%BC%A0%E9%B1%B7%E9%AD%9A_-_img_02.jpg?width=640", kw: "松鹤楼观前街" },
+    { name: "10. 上海 · 头老爹饭店（本帮菜）", desc: "必点外婆红烧肉、黑松露炒饭、咸蛋黄白条。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/DongPoRou.jpg?width=640", kw: "头老爹饭店上海" },
+    { name: "11. 上海 · 沈大成青团 & 鲍师傅", desc: "南京东路现做糯叽叽青团/双酿团，伴手礼首选海苔肉松小贝。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Xiao_Long_Bao_at_Nanxiang_Mantou_Dian_1.jpg?width=640", kw: "沈大成南京东路" },
+    { name: "12. 上海 · 小杨生煎 / 莱小笼 / 南翔馒头", desc: "底部焦脆喷汁生煎配蟹黄小笼包，豫园城隍庙必打卡。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/ShengJianBaoShanghaiChina.jpg?width=640", kw: "南翔馒头店豫园" },
+    { name: "13. 上海 · 鲜得来排骨年糕 & 葱油拌面", desc: "外酥里嫩大排配软糯年糕淋甜面酱，老上海地道风味。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Shanghai_oil_noodle.jpg?width=640", kw: "鲜得来排骨年糕上海" },
+    { name: "14. 乌镇 · 书生羊肉面（西栅必吃）", desc: "早春微凉来一碗红烧湖羊肉面，酥烂浓香暖身。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/ChineseNoodles.jpg?width=640", kw: "书生羊肉面乌镇西栅" },
+    { name: "15. 乌镇 · 萝卜丝饼 & 三珍斋酱鸭", desc: "西栅老街油炸萝卜丝饼(¥5)，酱鸭鲜甜不腻。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Shantang_Street_Canal.jpg?width=640", kw: "乌镇西栅滋啦啦油煎铺" },
+    { name: "16. 杭州 · 片儿川（方老大）& 龙井虾仁", desc: "冬笋雪菜肉丝片儿川鲜美爽口；手剥河虾配明前龙井。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/ChineseNoodles.jpg?width=640", kw: "方老大面杭州" },
+    { name: "17. 杭州 · 福缘居东坡肉 & 酒酿馒头", desc: "外酥里嫩脆皮大肠 + 入口即化东坡肉，夹酒酿馒头一绝。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/DongPoRou.jpg?width=640", kw: "福缘居杭州" },
+    { name: "18. 苏州 · 桂花鸡头米 & 赤豆糊小圆子", desc: "潘玉麟糖粥、温热鸡头米糖水，软糯清甜极其养胃。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/Pingjiang_Road,_Suzhou.jpg?width=640", kw: "潘玉麟糖粥苏州" }
+  ];
+
+  // ==================== 2. RENDERERS ====================
+  function bindImgFallbacks(scope = document) {
+    scope.querySelectorAll("img.spot-img").forEach(img => {
+      img.addEventListener("error", function () {
+        const label = this.dataset.fallback || this.alt || "实景图片";
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ccfbf1"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs><rect width="640" height="330" fill="url(#g)"/><path d="M0,250 Q160,180 320,235 T640,210 L640,330 L0,330 Z" fill="#0d6e66" opacity="0.18"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="700" fill="#094d47">${label}</text><text x="50%" y="61%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0d6e66">联网可加载实景图</text></svg>`;
+        this.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      });
+    });
+  }
+
+  function renderItinerary() {
+    const switcher = document.getElementById("daySwitcher");
+    switcher.innerHTML = `<button class="day-chip active" data-day="all">📋 全部 8 天</button>` +
+      itineraryData.map(d => `<button class="day-chip" data-day="${d.id}">${d.chip}</button>`).join("");
+
+    const root = document.getElementById("itineraryRoot");
+    root.innerHTML = itineraryData.map(d => `
+      <div class="day-block" id="sec-${d.id}" data-day="${d.id}">
+        <div class="day-head">
+          <div>
+            <div class="day-title">${d.title}</div>
+            <div style="font-size:0.81rem;color:var(--muted);">${d.meta}</div>
+          </div>
+          <span class="tag ${d.badgeClass}">${d.badge}</span>
+        </div>
+        <div class="day-focus-banner">
+          <div class="day-focus-route">${d.route}</div>
+          <div>🎯 <strong>重点：</strong>${d.focus}</div>
+        </div>
+        <div class="mom-banner">${d.momNote}</div>
+        <div class="slot-list">
+          ${d.slots.map(s => `
+            <div class="slot-item ${s.run ? "run-slot" : ""} ${s.mom ? "mom-highlight" : ""}">
+              <div class="slot-time">${s.time}</div>
+              <div>
+                <div>${s.text}</div>
+                ${s.pills ? `<div class="hl-row">${s.pills.map(p => {
+                  if (p.kw) return `<a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=${encodeURIComponent(p.kw)}" target="_blank" rel="noopener">${p.text}</a>`;
+                  const cls = p.type === "dur" ? "hl-dur" : p.type === "mom" ? "hl-mom" : "hl-spot";
+                  return `<span class="hl-pill ${cls}">${p.text}</span>`;
+                }).join("")}</div>` : ""}
+              </div>
+            </div>`).join("")}
+        </div>
+        ${d.photos.length ? `
+          <div class="${d.photos.length === 2 ? "grid-2" : "grid-3"}" style="margin-bottom:12px;">
+            ${d.photos.map(ph => `
+              <div class="spot-card">
+                <img class="spot-img" src="${ph.img}" alt="${ph.name}" data-fallback="${ph.fb}" />
+                <div class="spot-body"><div class="spot-name">${ph.name}</div><div class="spot-desc">${ph.desc}</div></div>
+              </div>`).join("")}
+          </div>` : ""}
+        <div class="ext-grid">
+          <details class="ext-box day-detail"><summary>🚇 交通接驳 · 💰 当日预算</summary><div class="ext-content">${d.transport}<div style="margin-top:6px;">💰 <strong>当日约计：</strong>${d.budgetDay}</div></div></details>
+          <details class="ext-box day-detail planb-detail"><summary>🔄 备用方案 Plan B（护膝 / 避雨 / 容错）</summary><div class="ext-content">${d.planB}</div></details>
+        </div>
+      </div>`).join("");
+
+    bindImgFallbacks(root);
+    wireDayControls();
+  }
+
+  function renderHotelsAndFood() {
+    const mkHotel = h => `
+      <div class="hotel-card">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+          <div><span class="tag ${h.tagCls}">${h.tag}</span><h3 style="margin-top:6px;font-size:0.98rem;">${h.name}</h3></div>
+          <span class="rating-pill">${h.price}</span>
+        </div>
+        <p style="font-size:0.83rem;color:#475569;margin:8px 0 10px;">${h.desc}</p>
+        <a class="btn-link" href="https://uri.amap.com/search?keyword=${encodeURIComponent(h.kw)}" target="_blank" rel="noopener">📍 高德定位</a>
+      </div>`;
+    document.getElementById("hotelsRoot").innerHTML = hotelsData.map(mkHotel).join("");
+    document.getElementById("disneyHotelsRoot").innerHTML = disneyHotelsData.map(mkHotel).join("");
+
+    const foodRoot = document.getElementById("foodRoot");
+    foodRoot.innerHTML = foodData.map(f => `
+      <div class="spot-card">
+        <img class="spot-img" src="${f.img}" alt="${f.name}" data-fallback="${f.name}" />
+        <div class="spot-body">
+          <div><div class="spot-name">${f.name}</div><div class="spot-desc">${f.desc}</div></div>
+          <a class="btn-link" href="https://uri.amap.com/search?keyword=${encodeURIComponent(f.kw)}" target="_blank" rel="noopener">📍 高德找店</a>
+        </div>
+      </div>`).join("");
+    bindImgFallbacks(foodRoot);
+  }
+
+  function renderTaxiCards() {
+    const root = document.getElementById("taxiCardsRoot");
+    root.innerHTML = taxiCardsData.map((c, i) => `
+      <div class="taxi-card">
+        <div>
+          <div class="taxi-en">${c.en}</div>
+          <div class="taxi-zh">${c.zh}</div>
+          <div class="taxi-meta">📍 ${c.addr}<br>🚇 ${c.metro}</div>
+        </div>
+        <div class="taxi-actions">
+          <button type="button" class="btn-link btn-teal copy-taxi-btn" data-idx="${i}">📋 复制中文名</button>
+          <button type="button" class="btn-link show-taxi-btn" data-idx="${i}">🔍 全屏给司机看</button>
+        </div>
+      </div>`).join("");
+
+    root.querySelectorAll(".copy-taxi-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const txt = taxiCardsData[Number(btn.dataset.idx)].zh;
+        navigator.clipboard?.writeText(txt).catch(() => {});
+        const orig = btn.textContent;
+        btn.textContent = "已复制 ✓";
+        setTimeout(() => btn.textContent = orig, 1400);
+      });
+    });
+
+    root.querySelectorAll(".show-taxi-btn").forEach(btn => {
+      btn.addEventListener("click", () => openTaxiModal(taxiCardsData[Number(btn.dataset.idx)]));
+    });
+  }
+
+  let currentModalZh = "";
+  function openTaxiModal(c) {
+    currentModalZh = c.zh;
+    document.getElementById("modalZh").textContent = c.zh;
+    document.getElementById("modalEn").textContent = c.en;
+    document.getElementById("modalSub").textContent = "地址：" + c.addr;
+    document.getElementById("modalMetro").textContent = "🚇 " + c.metro;
+    document.getElementById("addrModal").classList.add("open");
+  }
+  document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("addrModal").classList.remove("open"));
+  document.getElementById("addrModal").addEventListener("click", e => { if (e.target.id === "addrModal") e.target.classList.remove("open"); });
+  document.getElementById("modalCopyBtn").addEventListener("click", e => {
+    navigator.clipboard?.writeText(currentModalZh).catch(() => {});
+    e.target.textContent = "已复制 ✓";
+    setTimeout(() => e.target.textContent = "📋 复制中文名", 1400);
+  });
+
+  // ==================== 3. DAY CONTROLS, MOM MODE, PRINT ====================
+  function wireDayControls() {
+    const chips = document.querySelectorAll("#daySwitcher .day-chip");
+    const blocks = document.querySelectorAll("#itineraryRoot .day-block");
+    let currentFilter = "all";
+
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        chips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.day;
+        blocks.forEach(b => {
+          b.classList.toggle("hidden-day", currentFilter !== "all" && b.dataset.day !== currentFilter);
+        });
+        if (currentFilter !== "all") {
+          document.getElementById("sec-" + currentFilter)?.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
     });
+
+    // Smooth-scroll active day highlight when viewing "all"
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(entries => {
+        if (currentFilter !== "all") return;
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            const id = en.target.dataset.day;
+            chips.forEach(c => c.classList.toggle("active", c.dataset.day === id));
+          }
+        });
+      }, { rootMargin: "-25% 0px -65% 0px" });
+      blocks.forEach(b => obs.observe(b));
+    }
+
+    let expandedAll = false;
+    const toggleBtn = document.getElementById("toggleAllDetailsBtn");
+    toggleBtn.addEventListener("click", () => {
+      expandedAll = !expandedAll;
+      document.querySelectorAll("#itineraryRoot details.day-detail").forEach(d => d.open = expandedAll);
+      toggleBtn.classList.toggle("active", expandedAll);
+      toggleBtn.textContent = expandedAll ? "📁 全部收起细节" : "📂 全部展开细节";
+    });
+
+    let momMode = false;
+    const momBtn = document.getElementById("momModeBtn");
+    momBtn.addEventListener("click", () => {
+      momMode = !momMode;
+      document.body.classList.toggle("mom-mode", momMode);
+      momBtn.classList.toggle("mom-active", momMode);
+      momBtn.textContent = momMode ? "👵 已开启：妈妈护膝高亮" : "👵 妈妈护膝模式";
+      document.querySelectorAll("#itineraryRoot details.planb-detail").forEach(d => d.open = momMode);
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      document.querySelectorAll("details.ext-box").forEach(d => d.open = true);
+      window.print();
+    });
+  }
+
+  // ==================== 4. DYNAMIC BUDGET & FX CALCULATOR ====================
+  let currentTier = "comfort";
+  const budgetPaxEl = document.getElementById("budgetPax");
+  const budgetFxEl = document.getElementById("budgetFx");
+  const fxRmbEl = document.getElementById("fxRmb");
+  const fxRateEl = document.getElementById("fxRate");
+
+  function computeBudget() {
+    const pax = Math.max(1, parseInt(budgetPaxEl.value, 10) || 4);
+    const fx = Math.max(0.5, parseFloat(budgetFxEl.value) || 1.65);
+    const rooms = Math.ceil(pax / 2);
+    const isLux = currentTier === "luxury";
+
+    const rows = [
+      { item: `🏨 住宿（7晚 × ${rooms}间房 = ${rooms * 7}间夜）`, calc: `${isLux ? "轻奢均价 ¥1,050" : "精选均价 ¥470"} × ${rooms * 7}间夜`, rmb: (isLux ? 1050 : 470) * rooms * 7 },
+      { item: `🚄 高铁（杭→苏 / 苏→沪 / 沪→桐乡 × ${pax}人）`, calc: `${isLux ? "一等座 ¥330" : "二等座 ¥202"} × ${pax}人`, rmb: (isLux ? 330 : 202) * pax },
+      { item: "🚕 市内地铁 + 滴滴六座（含乌镇直达杭州）+ 摇橹船", calc: `${Math.ceil(pax / 4)}台车计费 + 地铁/船票`, rmb: (isLux ? 2350 : 1480) * Math.ceil(pax / 4) },
+      { item: `🎟️ 门票（迪士尼 + 乌镇西栅 + 西园寺/留园 × ${pax}人）`, calc: `${isLux ? "¥925(含快通)" : "¥675"} × ${pax}人`, rmb: (isLux ? 925 : 675) * pax },
+      { item: `🍜 餐饮（8天正餐 + 18道调研美食 × ${pax}人）`, calc: `${isLux ? "¥1,700" : "¥1,275"} × ${pax}人`, rmb: (isLux ? 1700 : 1275) * pax },
+      { item: "🧳 「轻松游」寄行李 / 伴手礼 / 备用金", calc: `${isLux ? "¥410" : "¥288"} × ${pax}人`, rmb: (isLux ? 410 : 288) * pax }
+    ];
+
+    const totalRmb = rows.reduce((s, r) => s + r.rmb, 0);
+    const totalMyr = Math.round(totalRmb / fx);
+    const perRmb = Math.round(totalRmb / pax);
+    const perMyr = Math.round(totalMyr / pax);
+    const dayRmb = Math.round(totalRmb / 8);
+    const dayMyr = Math.round(totalMyr / 8);
+
+    document.getElementById("bTotalRmb").textContent = "¥" + totalRmb.toLocaleString();
+    document.getElementById("bTotalMyr").textContent = "RM " + totalMyr.toLocaleString();
+    document.getElementById("bPerPerson").textContent = "¥" + perRmb.toLocaleString();
+    document.getElementById("bPerPersonMyr").textContent = `RM ${perMyr.toLocaleString()} / 人`;
+    document.getElementById("bPerDay").textContent = "¥" + dayRmb.toLocaleString();
+    document.getElementById("bPerDayMyr").textContent = `RM ${dayMyr.toLocaleString()} / 天`;
+    document.getElementById("budgetSummaryText").textContent = `¥${totalRmb.toLocaleString()} / RM ${totalMyr.toLocaleString()} (${pax}人)`;
+
+    document.getElementById("budgetBody").innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r.item}</strong></td>
+        <td style="font-size:0.81rem;color:#475569;">${r.calc}</td>
+        <td><strong>¥${r.rmb.toLocaleString()}</strong></td>
+        <td style="color:var(--primary);font-weight:700;">RM ${Math.round(r.rmb / fx).toLocaleString()}</td>
+      </tr>`).join("");
+  }
+
+  function updateQuickFx() {
+    const rmb = Math.max(0, parseFloat(fxRmbEl.value) || 0);
+    const rate = Math.max(0.1, parseFloat(fxRateEl.value) || 1.65);
+    const pax = Math.max(1, parseInt(budgetPaxEl.value, 10) || 4);
+    const myr = rmb / rate;
+    document.getElementById("fxMyrOut").textContent = `RM ${myr.toFixed(2)}`;
+    document.getElementById("fxAaOut").textContent = `${pax}人AA：¥${(rmb / pax).toFixed(1)} / RM ${(myr / pax).toFixed(1)} 每人`;
+  }
+
+  document.querySelectorAll("#budgetTierBtns .pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#budgetTierBtns .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTier = btn.dataset.tier;
+      computeBudget();
+    });
+  });
+  budgetPaxEl.addEventListener("input", () => { computeBudget(); updateQuickFx(); });
+  budgetFxEl.addEventListener("input", () => { fxRateEl.value = budgetFxEl.value; computeBudget(); updateQuickFx(); });
+  fxRateEl.addEventListener("input", () => { budgetFxEl.value = fxRateEl.value; computeBudget(); updateQuickFx(); });
+  fxRmbEl.addEventListener("input", updateQuickFx);
+
+  // ==================== 5. ACTIONABLE CHECKLIST + CUSTOM ITEMS ====================
+  const CHK_STATE_KEY = "jiangnan_chk_state_v2";
+  const CHK_CUSTOM_KEY = "jiangnan_chk_custom_v2";
+  const defaultChecklist = [
+    { id: "c1", due: "2027-01-25 (提前30天)", text: "🏨 预订全部 7 晚住宿（每晚 2 间房，确认取消政策）" },
+    { id: "c2", due: "2027-02-05 (提前20天)", text: "🏰 购买 03/01 (周一) 上海迪士尼 4 人门票并绑定证件" },
+    { id: "c3", due: "2027-02-11 (提前14天)", text: "🚄 12306 绑定 4 本护照，开票日抢 3 程高铁票（杭→苏 / 苏→沪 / 沪→桐乡）" },
+    { id: "c4", due: "2027-02-18 (提前7天)", text: "🏛️ 官方小程序预约「苏州博物馆（本馆）」门票" },
+    { id: "c5", due: "2027-02-20 (提前5天)", text: "🏯 官方小程序预约「南宋德寿宫遗址博物馆」03/03 下午场" },
+    { id: "c6", due: "2027-02-22 (提前3天)", text: "💳 开通验证 Alipay / WeChat Pay（绑大马卡）+ 确认 TNG eWallet" },
+    { id: "c7", due: "2027-02-23 (提前2天)", text: "📱 开通免翻墙中国 eSIM / 漫游，测试高德地图与滴滴小程序" },
+    { id: "c8", due: "2027-02-24 (出发前1天)", text: "✈️ 核对航班 HJ8678/JH8677 + 为妈妈准备防滑缓震鞋与防风外套" }
+  ];
+
+  let chkState = {}, customItems = [];
+  try {
+    chkState = JSON.parse(localStorage.getItem(CHK_STATE_KEY) || "{}");
+    customItems = JSON.parse(localStorage.getItem(CHK_CUSTOM_KEY) || "[]");
+  } catch (e) {}
+
+  function renderChecklist() {
+    const all = [...defaultChecklist, ...customItems];
+    let done = 0;
+    const listEl = document.getElementById("chkList");
+    listEl.innerHTML = all.map(item => {
+      const checked = !!chkState[item.id];
+      if (checked) done++;
+      return `
+        <div class="chk-item ${checked ? "done" : ""}">
+          <label class="chk-left">
+            <input type="checkbox" data-id="${item.id}" ${checked ? "checked" : ""} />
+            <div>
+              <div class="chk-text">${item.text}</div>
+              ${item.due ? `<span class="due-tag">⏰ ${item.due}</span>` : ""}
+            </div>
+          </label>
+          ${item.custom ? `<button type="button" class="del-btn" data-del="${item.id}" title="删除">✕</button>` : ""}
+        </div>`;
+    }).join("");
+    document.getElementById("chkProgress").textContent = `${done}/${all.length} 已完成`;
+
+    listEl.querySelectorAll("input[type=checkbox]").forEach(cb => {
+      cb.addEventListener("change", () => {
+        chkState[cb.dataset.id] = cb.checked;
+        try { localStorage.setItem(CHK_STATE_KEY, JSON.stringify(chkState)); } catch (e) {}
+        renderChecklist();
+      });
+    });
+    listEl.querySelectorAll(".del-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        customItems = customItems.filter(x => x.id !== btn.dataset.del);
+        try { localStorage.setItem(CHK_CUSTOM_KEY, JSON.stringify(customItems)); } catch (e) {}
+        renderChecklist();
+      });
+    });
+  }
+
+  document.getElementById("addChkBtn").addEventListener("click", () => {
+    const inp = document.getElementById("customChkInput");
+    const val = inp.value.trim();
+    if (!val) return;
+    customItems.push({ id: "u_" + Date.now(), text: "📝 " + val, custom: true });
+    inp.value = "";
+    try { localStorage.setItem(CHK_CUSTOM_KEY, JSON.stringify(customItems)); } catch (e) {}
+    renderChecklist();
+  });
+  document.getElementById("chkResetBtn").addEventListener("click", () => {
+    chkState = {}; customItems = [];
+    try { localStorage.removeItem(CHK_STATE_KEY); localStorage.removeItem(CHK_CUSTOM_KEY); } catch (e) {}
+    renderChecklist();
   });
 
+  // ==================== 6. COLOR-CODED LEAFLET + AMAP MAP ====================
+  let mapInitialized = false, mapObj = null;
+  function initChinaMap() {
+    mapInitialized = true;
+    if (typeof L === "undefined") return;
+    mapObj = L.map("chinaMap").setView([30.82, 120.85], 8);
+    L.tileLayer("https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}", {
+      subdomains: ["1", "2", "3", "4"], maxZoom: 18, attribution: "高德地图 Amap"
+    }).addTo(mapObj);
+
+    const routeGroup = L.layerGroup().addTo(mapObj);
+    const hotelGroup = L.layerGroup().addTo(mapObj);
+    const spotGroup = L.layerGroup().addTo(mapObj);
+    const foodGroup = L.layerGroup().addTo(mapObj);
+    const metroGroup = L.layerGroup().addTo(mapObj);
+
+    // Loop: Hangzhou -> Suzhou -> Shanghai -> Tongxiang/Wuzhen -> Hangzhou
+    L.polyline([[30.2910, 120.2130], [31.3302, 120.6105], [31.1940, 121.3205], [30.6315, 120.5565], [30.7460, 120.4900], [30.2565, 120.1650], [30.2369, 120.4344]], { color: "#e11d48", weight: 3, dashArray: "8,8", opacity: 0.85 }).addTo(routeGroup);
+
+    function addM(grp, lat, lng, color, iconText, title, desc, kw) {
+      const icon = L.divIcon({ className: "", html: `<div style="background:${color};color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);">${iconText}</div>`, iconSize: [26, 26], iconAnchor: [13, 13] });
+      const amapApp = `amapuri://route/plan/?dlat=${lat}&dlon=${lng}&dname=${encodeURIComponent(kw)}&dev=0&t=0`;
+      const amapWeb = `https://uri.amap.com/search?keyword=${encodeURIComponent(kw)}`;
+      const appleUrl = `https://maps.apple.com/?q=${encodeURIComponent(kw)}&ll=${lat},${lng}`;
+      const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(kw)}`;
+      L.marker([lat, lng], { icon }).addTo(grp).bindPopup(`
+        <div style="min-width:210px;font-family:sans-serif;">
+          <strong>${title}</strong><br><span style="font-size:12px;color:#475569;">${desc}</span>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">
+            <a href="${amapApp}" style="padding:4px 8px;background:#0d6e66;color:#fff;border-radius:6px;text-decoration:none;font-size:11px;">高德App</a>
+            <a href="${amapWeb}" target="_blank" rel="noopener" style="padding:4px 8px;background:#1d4ed8;color:#fff;border-radius:6px;text-decoration:none;font-size:11px;">高德网页</a>
+            <a href="${appleUrl}" target="_blank" rel="noopener" style="padding:4px 8px;background:#334155;color:#fff;border-radius:6px;text-decoration:none;font-size:11px;">Apple Maps</a>
+            <a href="${gmapUrl}" target="_blank" rel="noopener" style="padding:4px 8px;background:#64748b;color:#fff;border-radius:6px;text-decoration:none;font-size:11px;">Google</a>
+          </div>
+        </div>`);
+    }
+
+    // Hotels (Dark Slate #1e293b)
+    addM(hotelGroup, 30.2915, 120.2165, "#1e293b", "🏨", "D1 杭州东站亚朵", "地铁19号线直达", "杭州东站东广场亚朵酒店");
+    addM(hotelGroup, 31.3110, 120.6250, "#1e293b", "🏨", "D2-3 苏州观前/平江路酒店", "近1号线临顿路站", "苏州平江路亚朵酒店");
+    addM(hotelGroup, 31.2360, 121.4810, "#1e293b", "🏨", "D4-5 上海南京路周边酒店", "近2/10号线，步行到外滩", "上海南京东路全季酒店");
+    addM(hotelGroup, 31.1325, 121.6155, "#1e293b", "🏨", "迪士尼备选·上海康桥诺富特", "免费班车 + 11号线1站直达", "上海康桥诺富特酒店");
+    addM(hotelGroup, 30.2565, 120.1650, "#1e293b", "🏨", "D6 杭州一飞酒店", "~RM 260/晚近西湖", "杭州一飞酒店");
+    addM(hotelGroup, 30.2369, 120.4310, "#1e293b", "🏨", "D7 萧山机场凯悦嘉轩", "直连T4航站楼", "杭州萧山国际机场凯悦嘉轩酒店");
+
+    // Spots color-coded by Day: D2-3 Suzhou (#0d6e66), D4-5 Shanghai (#1d4ed8), D6 Wuzhen (#d97706), D7 Hangzhou (#7c3aed)
+    addM(spotGroup, 31.3075, 120.6315, "#0d6e66", "2", "D2 苏州·双塔市集", "蛋饼/拉丝麻糬", "苏州双塔市集");
+    addM(spotGroup, 31.3168, 120.6335, "#0d6e66", "2", "D2 苏州·平江路", "梅花糕/手摇船", "苏州平江路");
+    addM(spotGroup, 31.3180, 120.6780, "#0d6e66", "2", "D2 苏州·金鸡湖东方之门", "落日打卡", "苏州东方之门");
+    addM(spotGroup, 31.3175, 120.5855, "#0d6e66", "3", "D3 苏州·西园寺", "¥5门票+撸猫+素面", "苏州西园寺");
+    addM(spotGroup, 31.3155, 120.5935, "#0d6e66", "3", "D3 苏州·留园", "四大名园", "苏州留园");
+    addM(spotGroup, 31.3185, 120.6020, "#0d6e66", "3", "D3 苏州·七里山塘", "夜景红灯笼水巷", "苏州山塘街");
+    addM(spotGroup, 31.2065, 121.4372, "#1d4ed8", "4", "D4 上海·武康路Citywalk", "武康大楼/安福路", "上海武康大楼");
+    addM(spotGroup, 31.2485, 121.4910, "#1d4ed8", "4", "D4 上海·北外滩&2元轮渡", "东方明珠同框机位", "上海北外滩公园");
+    addM(spotGroup, 31.1413, 121.6580, "#1d4ed8", "5", "D5 上海迪士尼乐园", "03/01 周一低峰日", "上海迪士尼乐园");
+    addM(spotGroup, 30.7460, 120.4900, "#d97706", "6", "D6 桐乡·乌镇西栅", "沪杭正中间顺路水乡", "乌镇西栅");
+    addM(spotGroup, 30.3125, 120.1365, "#7c3aed", "7", "D7 杭州·小河直街&公园", "隈研吾油库公园", "杭州小河直街");
+    addM(spotGroup, 30.2440, 120.1380, "#7c3aed", "7", "D7 杭州·里西湖&公交船", "避开断桥人潮", "杭州里西湖");
+    addM(spotGroup, 30.2450, 120.1755, "#7c3aed", "7", "D7 杭州·德寿宫博物馆", "宋韵红墙", "杭州德寿宫");
+    addM(spotGroup, 30.2395, 120.1710, "#7c3aed", "7", "D7 杭州·河坊街/大马弄", "方回春堂+葱包桧", "杭州河坊街");
+
+    // Food (#be123c)
+    addM(foodGroup, 30.2620, 120.1630, "#be123c", "🍜", "杭州·阿饼师傅拌川", "火焰猪肝拌川/爆炸拌汤", "阿饼师傅杭州");
+    addM(foodGroup, 31.2358, 121.4820, "#be123c", "🍜", "上海·沈大成", "青团/双酿团", "沈大成南京东路");
+    addM(foodGroup, 31.2310, 121.4720, "#be123c", "🍜", "上海·头老爹饭店", "外婆红烧肉", "头老爹饭店上海");
+
+    // Hubs
+    addM(metroGroup, 30.2910, 120.2130, "#475569", "🚄", "杭州东站", "高铁+1/4/6/19号线", "杭州东站");
+    addM(metroGroup, 31.3302, 120.6105, "#475569", "🚄", "苏州站", "高铁+2/4号线", "苏州站");
+    addM(metroGroup, 31.1940, 121.3205, "#475569", "🚄", "上海虹桥站", "高铁+2/10号线", "上海虹桥站");
+    addM(metroGroup, 30.6315, 120.5565, "#475569", "🚄", "桐乡站", "乌镇高铁枢纽", "桐乡站");
+    addM(metroGroup, 30.2369, 120.4344, "#475569", "✈️", "杭州萧山机场", "T4 + 1/7/19号线", "杭州萧山国际机场");
+
+    document.querySelectorAll("#cityZoomBtns .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#cityZoomBtns .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        mapObj.setView([Number(btn.dataset.lat), Number(btn.dataset.lng)], Number(btn.dataset.z));
+      });
+    });
+
+    const bindT = (id, grp) => document.getElementById(id).addEventListener("change", e => e.target.checked ? mapObj.addLayer(grp) : mapObj.removeLayer(grp));
+    bindT("chkRoute", routeGroup); bindT("chkHotel", hotelGroup); bindT("chkSpot", spotGroup); bindT("chkFood", foodGroup); bindT("chkMetro", metroGroup);
+  }
+
+  // ==================== 7. MAIN TAB SWITCHING & INIT ====================
   const tabBtns = document.querySelectorAll("#mainTabs .tab-btn");
   const tabPanels = document.querySelectorAll(".tab-panel");
-  let mapInitialized = false, mapObj = null;
-
   tabBtns.forEach(btn => {
     btn.addEventListener("click", () => {
       tabBtns.forEach(b => b.classList.remove("active"));
@@ -1341,213 +1238,15 @@
     });
   });
 
-  document.querySelectorAll("img.spot-img").forEach(img => {
-    img.addEventListener("error", function () {
-      const label = this.dataset.fallback || this.alt || "实景图片";
-      const svgFallback = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330">
-          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ccfbf1"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs>
-          <rect width="640" height="330" fill="url(#g)"/>
-          <path d="M0,250 Q160,180 320,235 T640,210 L640,330 L0,330 Z" fill="#0d6e66" opacity="0.18"/>
-          <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="700" fill="#094d47">${label}</text>
-          <text x="50%" y="61%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0d6e66">联网可加载 Wikimedia 实景图</text>
-        </svg>`;
-      this.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgFallback);
-    });
-  });
-
-  function initChinaMap() {
-    mapInitialized = true;
-    if (typeof L === "undefined") return;
-    mapObj = L.map("chinaMap").setView([30.85, 120.85], 8);
-    L.tileLayer("https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}", {
-      subdomains: ["1", "2", "3", "4"], maxZoom: 18, attribution: "高德地图 Amap"
-    }).addTo(mapObj);
-
-    const routeGroup = L.layerGroup().addTo(mapObj);
-    const hotelGroup = L.layerGroup().addTo(mapObj);
-    const spotGroup = L.layerGroup().addTo(mapObj);
-    const foodGroup = L.layerGroup().addTo(mapObj);
-    const metroGroup = L.layerGroup().addTo(mapObj);
-
-    L.polyline([[30.2910, 120.2130], [31.3302, 120.6105], [31.1940, 121.3205], [30.6315, 120.5565], [30.2910, 120.2130]], { color: "#e11d48", weight: 3, dashArray: "8,8", opacity: 0.8 }).addTo(routeGroup);
-    L.polyline([[30.6315, 120.5565], [30.7460, 120.4900]], { color: "#0d6e66", weight: 3, dashArray: "5,5", opacity: 0.8 }).addTo(routeGroup);
-    L.polyline([[30.3125, 120.1365], [30.2440, 120.1380], [30.2450, 120.1755], [30.2395, 120.1710], [30.2369, 120.4344]], { color: "#0d6e66", weight: 3.5, opacity: 0.85 }).addTo(routeGroup);
-
-    function addM(grp, lat, lng, color, iconText, title, desc, kw) {
-      const icon = L.divIcon({ className: "", html: `<div style="background:${color};color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);">${iconText}</div>`, iconSize: [26, 26], iconAnchor: [13, 13] });
-      L.marker([lat, lng], { icon }).addTo(grp).bindPopup(`<div style="min-width:190px;font-family:sans-serif;"><strong>${title}</strong><br><span style="font-size:12px;color:#475569;">${desc}</span><br><a href="https://uri.amap.com/search?keyword=${encodeURIComponent(kw)}" target="_blank" style="display:inline-block;margin-top:6px;padding:4px 9px;background:#1d4ed8;color:#fff;border-radius:6px;text-decoration:none;font-size:12px;">🧭 高德导航</a></div>`);
-    }
-
-    // Hotels
-    addM(hotelGroup, 30.2915, 120.2165, "#1d4ed8", "🏨", "D1 杭州东站亚朵/全季", "地铁19号线直达", "杭州东站东广场亚朵酒店");
-    addM(hotelGroup, 30.2565, 120.1650, "#1d4ed8", "🏨", "D6 杭州一飞酒店/全季", "~RM 280/晚，智能房型近西湖", "杭州一飞酒店");
-    addM(hotelGroup, 31.3110, 120.6250, "#1d4ed8", "🏨", "D2-3 苏州观前/平江路酒店", "近1号线临顿路站，步行达双塔市集", "苏州平江路亚朵酒店");
-    addM(hotelGroup, 31.2360, 121.4810, "#1d4ed8", "🏨", "D4-5 上海南京路周边酒店", "近2/10号线，步行到外滩与沈大成", "上海南京东路全季酒店");
-    addM(hotelGroup, 31.1325, 121.6155, "#1d4ed8", "🏨", "迪士尼接驳优选·上海康桥诺富特", "4.5分 ¥350-550 · 免费迪士尼班车+11号线1站直达", "上海康桥诺富特酒店");
-    addM(hotelGroup, 31.1920, 121.6980, "#1d4ed8", "🏨", "川沙智选假日/亚朵(迪士尼圈)", "¥250-550 · 高性价比含早/部分带班车", "上海浦东川沙智选假日酒店");
-    addM(hotelGroup, 30.2369, 120.4310, "#1d4ed8", "🏨", "D7 萧山机场凯悦嘉轩", "直连T4航站楼", "杭州萧山国际机场凯悦嘉轩酒店");
-
-    // Spots (Including additional low-crowd hidden gems)
-    addM(spotGroup, 31.3075, 120.6315, "#0d6e66", "📍", "D2 苏州·双塔市集", "蛋饼/拉丝麻糬", "苏州双塔市集");
-    addM(spotGroup, 31.3168, 120.6335, "#0d6e66", "📍", "D2 苏州·平江路", "梅花糕/手摇船", "苏州平江路");
-    addM(spotGroup, 31.3145, 120.6085, "#0d6e66", "🌿", "苏州避人潮·艺圃", "明代小众水园，几乎无旅行团", "苏州艺圃");
-    addM(spotGroup, 31.2962, 120.6215, "#0d6e66", "🌿", "苏州避人潮·沧浪亭", "最古老竹林名园，全平地极幽静", "苏州沧浪亭");
-    addM(spotGroup, 31.3185, 120.6412, "#0d6e66", "🌿", "苏州避人潮·耦园", "三面环水，可坐手摇船", "苏州耦园");
-    addM(spotGroup, 31.3180, 120.6780, "#0d6e66", "📍", "D2 苏州·东方之门金鸡湖", "落日打卡", "苏州东方之门");
-    addM(spotGroup, 31.3175, 120.5855, "#0d6e66", "📍", "D3 苏州·西园寺", "5元门票+撸猫+素面", "苏州西园寺");
-    addM(spotGroup, 31.3155, 120.5935, "#0d6e66", "📍", "D3 苏州·留园", "四大名园，紧邻西园寺", "苏州留园");
-    addM(spotGroup, 31.3185, 120.6020, "#0d6e66", "📍", "D3 苏州·七里山塘", "夜景红灯笼水巷", "苏州山塘街");
-    addM(spotGroup, 31.2065, 121.4372, "#0d6e66", "📍", "D4 上海·武康路Citywalk", "武康大楼/安福路", "上海武康大楼");
-    addM(spotGroup, 31.2195, 121.4250, "#0d6e66", "🌿", "上海避人潮·愚园路静谧段", "老洋房与独立咖啡，人比武康路少", "上海愚园路");
-    addM(spotGroup, 31.1685, 121.4565, "#0d6e66", "🌿", "上海避人潮·西岸滨江", "开阔江景与美术馆大道，跑者圣地", "上海西岸美术馆");
-    addM(spotGroup, 31.2485, 121.4910, "#0d6e66", "📍", "D4 上海·北外滩&太公线轮渡", "2元轮渡+东方明珠机位", "上海北外滩公园");
-    addM(spotGroup, 31.1413, 121.6580, "#0d6e66", "🏰", "D5 上海迪士尼", "03/01 周一低峰日", "上海迪士尼乐园");
-    addM(spotGroup, 31.2435, 121.4415, "#0d6e66", "📍", "D6 上海·天安千树", "苏州河悬浮森林", "上海天安千树");
-    addM(spotGroup, 31.2275, 121.4925, "#0d6e66", "📍", "D6 上海·豫园城隍庙(Plan B)", "南翔小笼+古风园林", "上海豫园");
-    addM(spotGroup, 30.7460, 120.4900, "#0d6e66", "🏮", "D6 桐乡·乌镇西栅", "沪杭正中间顺路水乡，书生羊肉面+初灯", "乌镇西栅");
-    addM(metroGroup, 30.6315, 120.5565, "#7c3aed", "🚄", "桐乡站 (乌镇高铁站)", "虹桥35分直达；去杭州东仅17分", "桐乡站");
-    addM(spotGroup, 30.3125, 120.1365, "#0d6e66", "📍", "D7 ① 杭州·小河直街&公园", "隈研吾设计油库公园", "杭州小河直街");
-    addM(spotGroup, 30.2440, 120.1380, "#0d6e66", "📍", "D7 ② 杭州·里西湖&公交船", "避断桥人潮，水杉极美", "杭州里西湖");
-    addM(spotGroup, 30.2448, 120.1305, "#0d6e66", "🌿", "杭州避人潮·郭庄", "西湖园林之冠，看苏堤远景无人挤", "杭州郭庄");
-    addM(spotGroup, 30.2360, 120.1265, "#0d6e66", "🌿", "杭州避人潮·茅家埠&浴鹄湾", "本地人湿地木栈道，零旅行团", "杭州茅家埠");
-    addM(spotGroup, 30.2310, 120.1180, "#0d6e66", "🌿", "杭州避人潮·中国茶叶博物馆", "双峰馆区免费茶园，室内避雨佳地", "中国茶叶博物馆双峰馆区");
-    addM(spotGroup, 30.2145, 120.1495, "#0d6e66", "🌿", "杭州避人潮·八卦田遗址公园", "南宋皇家籍田，开阔平地无人潮", "杭州八卦田遗址公园");
-    addM(spotGroup, 30.2450, 120.1755, "#0d6e66", "📍", "D7 ③ 杭州·德寿宫博物馆", "红墙黛瓦宋韵美学", "杭州德寿宫");
-    addM(spotGroup, 30.2395, 120.1710, "#0d6e66", "📍", "D7 ④ 杭州·河坊街胡庆余堂", "方回春堂养生茶", "杭州河坊街");
-
-    // Food
-    addM(foodGroup, 30.2370, 120.1705, "#d97706", "🍜", "杭州·大马弄葱包桧", "6元/对+富阳包子", "大马弄杭州");
-    addM(foodGroup, 30.2620, 120.1630, "#d97706", "🍜", "杭州·阿饼师傅拌川", "火焰猪肝拌川/爆炸拌汤", "阿饼师傅杭州");
-    addM(foodGroup, 31.2358, 121.4820, "#d97706", "🍜", "上海·沈大成", "青团/双酿团", "沈大成南京东路");
-    addM(foodGroup, 31.2310, 121.4720, "#d97706", "🍜", "上海·头老爹饭店", "外婆红烧肉/黑松露炒饭", "头老爹饭店上海");
-
-    // Metro/HSR
-    addM(metroGroup, 30.2910, 120.2130, "#7c3aed", "🚄", "杭州东站", "高铁+1/4/6/19号线", "杭州东站");
-    addM(metroGroup, 31.3302, 120.6105, "#7c3aed", "🚄", "苏州站", "高铁+2/4号线", "苏州站");
-    addM(metroGroup, 31.1940, 121.3205, "#7c3aed", "🚄", "上海虹桥站", "高铁+2/10号线", "上海虹桥站");
-    addM(metroGroup, 30.2369, 120.4344, "#7c3aed", "✈️", "杭州萧山机场", "T4+1/7/19号线", "杭州萧山国际机场");
-
-    document.querySelectorAll("#cityZoomBtns .pill-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#cityZoomBtns .pill-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        mapObj.setView([Number(btn.dataset.lat), Number(btn.dataset.lng)], Number(btn.dataset.z));
-      });
-    });
-
-    const bindT = (id, grp) => document.getElementById(id).addEventListener("change", e => e.target.checked ? mapObj.addLayer(grp) : mapObj.removeLayer(grp));
-    bindT("chkRoute", routeGroup); bindT("chkHotel", hotelGroup); bindT("chkSpot", spotGroup); bindT("chkFood", foodGroup); bindT("chkMetro", metroGroup);
-  }
-
-  const FX = 1.65;
-  const budgetData = {
-    comfort: [
-      { item: "🏨 住宿（7晚 × 2间房 = 14间夜）", calc: "一飞/全季/亚朵/机场嘉轩均价 ¥470 × 14", rmb: 6580 },
-      { item: "🚄 城际高铁（杭→苏 / 苏→沪 / 沪→桐乡 × 4人）", calc: "¥118 + ¥38 + ¥46 = ¥202/人 × 4", rmb: 808 },
-      { item: "🚕 市内地铁 + 滴滴（含乌镇直达杭州专车¥220）+ 摇橹船", calc: "地铁主力 + 乌镇直达专车 + 迪士尼回程 + 摇橹船/公交船", rmb: 1480 },
-      { item: "🎟️ 门票（迪士尼 + 乌镇西栅 + 西园寺/留园）", calc: "迪士尼 ¥475×4 + 乌镇 ¥150×4 + 西园寺/留园 ¥200", rmb: 2700 },
-      { item: "🍜 餐饮（8天正餐 + 18道调研小吃）", calc: "4人每餐约 ¥260–350 × 14顿 + 迪士尼园内", rmb: 5100 },
-      { item: "🧳 行李寄送 / 伴手礼 / 应急备用金", calc: "「轻松游」寄行李 + 青团/茶叶/流量卡", rmb: 1150 }
-    ],
-    luxury: [
-      { item: "🏨 住宿（7晚 × 2间房 = 14间夜）", calc: "西月龙庄/南园/君悦/外滩高端/机场凯悦均价 ¥1,050 × 14", rmb: 14700 },
-      { item: "🚄 城际高铁（一等座 × 4人）", calc: "约 ¥330/人 × 4", rmb: 1320 },
-      { item: "🚕 全程商务六座滴滴专车（含乌镇→杭州直达）", calc: "含迪士尼、乌镇与杭州全天专车", rmb: 2350 },
-      { item: "🎟️ 门票（迪士尼+尊享卡 + 乌镇西栅 + 园林）", calc: "迪士尼 + 个别快通 + 乌镇 ¥600 + 园林", rmb: 3700 },
-      { item: "🍜 餐饮（含高端江浙菜与海鲜排档）", calc: "大闸蟹/海鲜/高端本帮菜", rmb: 6800 },
-      { item: "🧳 行李寄送 / 精品茶叶伴手礼", calc: "明前茶礼盒、迪士尼周边、行李寄送", rmb: 1650 }
-    ]
-  };
-
-  function renderBudget(tier) {
-    const rows = budgetData[tier], totalRmb = rows.reduce((s, r) => s + r.rmb, 0), totalMyr = Math.round(totalRmb / FX);
-    document.getElementById("bTotalRmb").textContent = "¥" + totalRmb.toLocaleString();
-    document.getElementById("bTotalMyr").textContent = `约 RM ${totalMyr.toLocaleString()}`;
-    document.getElementById("bPerPerson").textContent = `（人均 ¥${Math.round(totalRmb/4).toLocaleString()} / RM ${Math.round(totalMyr/4).toLocaleString()}）`;
-    document.getElementById("budgetBody").innerHTML = rows.map(r => `<tr><td><strong>${r.item}</strong></td><td style="font-size:0.82rem;color:#475569;">${r.calc}</td><td><strong>¥${r.rmb.toLocaleString()}</strong></td><td style="color:var(--primary);font-weight:600;">RM ${Math.round(r.rmb/FX).toLocaleString()}</td></tr>`).join("");
-  }
-  document.querySelectorAll("#budgetTierBtns .pill-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#budgetTierBtns .pill-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active"); renderBudget(btn.dataset.tier);
-    });
-  });
-  renderBudget("comfort");
-
-  // Live Currency Converter (RMB <-> MYR + 4-Person AA)
-  const fxRmbEl = document.getElementById("fxRmb");
-  const fxRateEl = document.getElementById("fxRate");
-  function updateFx() {
-    const rmb = Math.max(0, parseFloat(fxRmbEl.value) || 0);
-    const rate = Math.max(0.1, parseFloat(fxRateEl.value) || 1.65);
-    const myr = rmb / rate;
-    document.getElementById("fxMyrOut").textContent = `RM ${myr.toFixed(2)}`;
-    document.getElementById("fxAaOut").textContent = `4人AA：¥${(rmb / 4).toFixed(1)} / RM ${(myr / 4).toFixed(1)} 每人`;
-  }
-  fxRmbEl.addEventListener("input", updateFx);
-  fxRateEl.addEventListener("input", updateFx);
-  updateFx();
-
-  // Driver Big-Font Address Modal
-  const addrModal = document.getElementById("addrModal");
-  document.querySelectorAll("#addrCards .addr-card").forEach(card => {
-    card.addEventListener("click", () => {
-      document.getElementById("modalZh").textContent = card.dataset.zh;
-      document.getElementById("modalSub").textContent = card.dataset.sub;
-      addrModal.classList.add("open");
-    });
-  });
-  document.getElementById("closeModalBtn").addEventListener("click", () => addrModal.classList.remove("open"));
-  addrModal.addEventListener("click", e => { if (e.target === addrModal) addrModal.classList.remove("open"); });
-
-  // LocalStorage Booking & Prep Checklist
-  const CHK_KEY = "jiangnan_trip_checklist_v1";
-  const chkItems = [
-    { id: "c1", text: "✈️ 核对航班 HJ8678 (02/25 20:55 抵杭) & JH8677 (03/04 09:00 离杭) 值机信息" },
-    { id: "c2", text: "🏨 预订 7 晚住宿（每晚 2 间房：杭州东站 / 苏州 / 上海·迪士尼 / 西湖 / 机场凯悦嘉轩）" },
-    { id: "c3", text: "🚄 12306 / Trip.com 绑定 4 本马来西亚护照，提前 14 天抢 3 程高铁票（杭→苏 / 苏→沪 / 沪→杭）" },
-    { id: "c4", text: "🏰 购买 03/01 (周一) 上海迪士尼乐园 4 人门票（官网/App 绑定身份证件）" },
-    { id: "c5", text: "🏛️ 提前预约：苏州博物馆（提前 7 天）& 南宋德寿宫遗址博物馆（官方小程序）" },
-    { id: "c6", text: "💳 开通并实名验证 Alipay / WeChat Pay（绑大马卡）+ 确认 Touch 'n Go eWallet 可扫国内码" },
-    { id: "c7", text: "📱 准备中国漫游/免翻墙 eSIM（确保高德地图、滴滴出行、微信可用）" },
-    { id: "c8", text: "👟 为妈妈准备防滑缓震运动鞋 + 轻便折叠伞 + 早春 5–13°C 防风保暖外套" }
-  ];
-  let chkState = {};
-  try { chkState = JSON.parse(localStorage.getItem(CHK_KEY) || "{}"); } catch (e) {}
-
-  function renderChecklist() {
-    const listEl = document.getElementById("chkList");
-    let doneCount = 0;
-    listEl.innerHTML = chkItems.map(item => {
-      const checked = !!chkState[item.id];
-      if (checked) doneCount++;
-      return `<label class="chk-item ${checked ? "done" : ""}">
-        <input type="checkbox" data-id="${item.id}" ${checked ? "checked" : ""} />
-        <span>${item.text}</span>
-      </label>`;
-    }).join("");
-    document.getElementById("chkProgress").textContent = `${doneCount}/${chkItems.length} 已完成`;
-    listEl.querySelectorAll("input[type=checkbox]").forEach(cb => {
-      cb.addEventListener("change", () => {
-        chkState[cb.dataset.id] = cb.checked;
-        try { localStorage.setItem(CHK_KEY, JSON.stringify(chkState)); } catch (e) {}
-        renderChecklist();
-      });
-    });
-  }
-  document.getElementById("chkResetBtn").addEventListener("click", () => {
-    chkState = {};
-    try { localStorage.removeItem(CHK_KEY); } catch (e) {}
-    renderChecklist();
-  });
+  renderItinerary();
+  renderHotelsAndFood();
+  renderTaxiCards();
   renderChecklist();
+  computeBudget();
+  updateQuickFx();
 
-  // Register Service Worker for PWA (HTTPS / localhost only)
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   }
 </script>
 </body>
