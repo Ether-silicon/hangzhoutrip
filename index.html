@@ -334,6 +334,31 @@
       }
     }
 
+    .fx-box {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 12px; align-items: end;
+    }
+    .fx-input {
+      width: 100%; padding: 10px 12px; font-size: 1.05rem; font-weight: 700;
+      border: 1.5px solid var(--border); border-radius: 10px; outline: none;
+      color: var(--text); background: #fff;
+    }
+    .fx-input:focus { border-color: var(--primary); }
+    .addr-card {
+      padding: 12px 14px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface-soft); cursor: pointer; transition: all 0.15s ease;
+    }
+    .addr-card:hover { border-color: var(--primary); background: #eefaf6; }
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 20px; padding: 26px 22px; max-width: 440px; width: 100%;
+      text-align: center; box-shadow: 0 24px 48px rgba(0,0,0,0.3);
+    }
     .chk-list { display: grid; gap: 8px; margin-top: 8px; }
     .chk-item {
       display: flex; align-items: flex-start; gap: 10px;
@@ -361,7 +386,7 @@
   <nav class="tabs-bar" id="mainTabs">
     <button class="tab-btn active" data-tab="itinerary"><span>🗓️</span><span class="tab-full"> 逐日顺路行程（含交通/预算/Plan B）</span><span class="tab-short">行程</span></button>
     <button class="tab-btn" data-tab="chinamap"><span>🗺️</span><span class="tab-full"> 中国全路线可视化地图（高德+地铁）</span><span class="tab-short">地图</span></button>
-    <button class="tab-btn" data-tab="elevation"><span>📈</span><span class="tab-full"> 海拔爬升</span><span class="tab-short">海拔</span></button>
+    <button class="tab-btn" data-tab="toolkit"><span>🧰</span><span class="tab-full"> 实用工具（汇率/打车对比/地址卡）</span><span class="tab-short">工具</span></button>
     <button class="tab-btn" data-tab="running"><span>🏃‍♂️</span><span class="tab-full"> 晨跑路线</span><span class="tab-short">晨跑</span></button>
     <button class="tab-btn" data-tab="hotels"><span>🏨</span><span class="tab-full"> 调研酒店 &amp; 地铁选址</span><span class="tab-short">酒店</span></button>
     <button class="tab-btn" data-tab="food"><span>🍜</span><span class="tab-full"> 调研美食大全 (18道)</span><span class="tab-short">美食</span></button>
@@ -905,28 +930,147 @@
     </div>
   </section>
 
-  <!-- TAB 3: ELEVATION -->
-  <section class="tab-panel" id="tab-elevation">
-    <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">主线最高海拔</div><div class="kpi-value">28 m</div><div class="kpi-sub">全程城市/湖畔/运河平地（极度护膝）</div></div>
-      <div class="kpi-card"><div class="kpi-label">可选北高峰索道</div><div class="kpi-value">314 m</div><div class="kpi-sub">可乘缆车上下，无需徒步爬山</div></div>
-      <div class="kpi-card"><div class="kpi-label">日均步行（不含晨跑）</div><div class="kpi-value">4 – 6 km</div><div class="kpi-sub">迪士尼日约 10–12 km（全平地）</div></div>
-      <div class="kpi-card"><div class="kpi-label">妈妈膝盖友好度</div><div class="kpi-value">★★★★★</div><div class="kpi-sub">西湖乘公交船 + 苏州坐摇橹船</div></div>
-    </div>
+  <!-- TAB 3: ESSENTIAL TRAVEL TOOLKIT (REPLACES ELEVATION) -->
+  <section class="tab-panel" id="tab-toolkit">
+    <!-- 1. Live RMB <-> MYR + 4-Person AA Converter -->
     <div class="card">
       <div class="card-header">
-        <div><div class="card-title">行程海拔剖面图 (Elevation Profile)</div></div>
-        <div class="pill-group" id="modeButtons">
-          <button class="pill-btn active" data-mode="overview">8天总览</button>
-          <button class="pill-btn" data-mode="day7">D7 杭州（运河→里西湖→德寿宫）</button>
+        <div>
+          <div class="card-title">💱 实时汇率速算器（人民币 ¥ ↔ 马币 RM + 4人AA人均）</div>
+          <div style="font-size:0.83rem;color:var(--muted);">点菜、打车、买门票直接输入金额，立刻看马币与每人分摊价</div>
         </div>
       </div>
-      <div class="chart-wrap">
-        <svg class="elev-chart" id="elevChart" viewBox="0 0 960 295" preserveAspectRatio="none"></svg>
-        <div class="tooltip" id="tooltip"></div>
+      <div class="fx-box">
+        <div>
+          <label style="font-size:0.8rem;color:var(--muted);font-weight:600;">人民币金额 (RMB ¥)</label>
+          <input type="number" id="fxRmb" class="fx-input" value="220" min="0" step="1" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem;color:var(--muted);font-weight:600;">汇率 (1 MYR = ? RMB)</label>
+          <input type="number" id="fxRate" class="fx-input" value="1.65" min="0.5" step="0.01" />
+        </div>
+        <div class="kpi-card" style="padding:12px 14px;background:#eefaf6;border-color:#99f6e4;">
+          <div class="kpi-label">折合马币总价</div>
+          <div class="kpi-value" id="fxMyrOut" style="font-size:1.3rem;color:var(--primary-deep);">RM 133.33</div>
+          <div class="kpi-sub" id="fxAaOut">4人AA：¥55.0 / RM 33.3 每人</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 4 People + 4 Suitcases: Didi 6-Seater vs Metro vs Hitchhike (顺风车) -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🚕 4人 + 4个行李箱：滴滴六座 vs 地铁 vs 顺风车 实测对比</div>
+          <div style="font-size:0.83rem;color:var(--muted);">帮你们把每一程的 4人总价算清楚，选最省力、最高性价比的方案</div>
+        </div>
+      </div>
+      <div class="warn-box" style="margin-bottom:14px;">
+        <strong>🚫 避坑结论：千万不要用「顺风车」！</strong><br>
+        你们有 <strong>4人 + 4个24–28寸大行李箱</strong>。顺风车多为普通5座家用轿车，后备箱最多塞2个大箱子，极易被司机现场拒载、加价或拼单延误，带妈妈赶高铁/飞机风险太高！<br>
+        <strong>✅ 黄金法则：</strong> ① <strong>带4个行李箱转场</strong> → 滴滴直接选<strong>「六座商务 / 专车六座（如别克GL8）」</strong>；② <strong>空手逛市区短途（&lt; 6 km）</strong> → 4人打<strong>滴滴快车（5座）</strong>仅 ¥12–22/车，人均 ¥3–5 和地铁同价还免爬楼梯；③ <strong>长距离怕堵车（如上海去迪士尼/去外滩）</strong> → 坐<strong>地铁</strong>最稳。
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>行程路段</th><th>4人地铁/高铁总价</th><th>滴滴车费（4人总价）</th><th>最终推荐方案</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>D1 萧山机场 → 杭州东站酒店</strong><br><small style="color:var(--muted);">带4箱 · 21:45夜间</small></td>
+              <td>19号线 ¥7×4 = <strong>¥28</strong> (23分)</td>
+              <td>六座商务约 <strong>¥120–140</strong> (35分)</td>
+              <td><span class="tag tag-easy">推荐六座滴滴</span> 夜间拖4箱直达门口（省力）</td>
+            </tr>
+            <tr>
+              <td><strong>D2 杭州东 → 苏州站 → 酒店</strong><br><small style="color:var(--muted);">带4箱</small></td>
+              <td>高铁 ¥118×4 = <strong>¥472</strong> + 地铁 ¥12</td>
+              <td>跨城六座约 ¥550+（慢）</td>
+              <td><span class="tag tag-walk">高铁 + 出站六座滴滴</span> 出站打车约 ¥25–35</td>
+            </tr>
+            <tr>
+              <td><strong>D2–D3 苏州市内景点间</strong><br><small style="color:var(--muted);">空手游玩</small></td>
+              <td>地铁 ¥2–4×4 = <strong>¥8–16</strong></td>
+              <td>快车5座 <strong>¥12–18/车</strong></td>
+              <td><span class="tag tag-easy">滴滴快车更香</span> 人均 ¥3–4，点对点免换乘</td>
+            </tr>
+            <tr>
+              <td><strong>D4 苏州站 → 上海虹桥</strong><br><small style="color:var(--muted);">带4箱</small></td>
+              <td>高铁 ¥38×4 = <strong>¥152</strong> (30分)</td>
+              <td>跨城车约 ¥350+（堵车）</td>
+              <td><span class="tag tag-walk">高铁 + 六座滴滴进酒店</span> 虹桥打六座约 ¥85</td>
+            </tr>
+            <tr>
+              <td><strong>D5 市区 ↔ 上海迪士尼</strong><br><small style="color:var(--muted);">空手游玩</small></td>
+              <td>11号线 ¥6×4 = <strong>¥24</strong>/程</td>
+              <td>舒适/六座约 <strong>¥110–140</strong>/程</td>
+              <td><span class="tag tag-mod">去程地铁 · 回程滴滴</span> 烟花散场打车不挤</td>
+            </tr>
+            <tr>
+              <td><strong>D6 虹桥 → 乌镇 → 杭州酒店</strong><br><small style="color:var(--muted);">带4箱</small></td>
+              <td>两段高铁+公交约 ¥380（换乘4次）</td>
+              <td>乌镇直达杭州六座约 <strong>¥220</strong></td>
+              <td><span class="tag tag-easy">虹桥高铁至桐乡 + 乌镇六座直达杭州</span></td>
+            </tr>
+            <tr>
+              <td><strong>D7 杭州西湖游玩 + 赴机场酒店</strong><br><small style="color:var(--muted);">行李「轻松游」寄送 ¥140</small></td>
+              <td>7号线至机场 ¥8×4 = <strong>¥32</strong></td>
+              <td>市区短途 ¥15/次；去机场六座 ¥120</td>
+              <td><span class="tag tag-easy">市区快车 + 傍晚地铁/六座赴机场</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. Big-Font Chinese Address Cards for Taxi Drivers -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">🪪 司机大字中文地址卡（点击全屏放大给司机看）</div>
+          <div style="font-size:0.83rem;color:var(--muted);">打车或问路时点一下，手机直接弹出超大号中文字，零沟通障碍</div>
+        </div>
+      </div>
+      <div class="grid-3" id="addrCards">
+        <div class="addr-card" data-zh="杭州东站东广场亚朵酒店" data-sub="杭州市上城区天城路/东站东广场"><strong>D1 杭州东站酒店</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
+        <div class="addr-card" data-zh="苏州平江路 / 观前街地铁口酒店" data-sub="苏州市姑苏区（临顿路/相门站旁）"><strong>D2–D3 苏州酒店</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
+        <div class="addr-card" data-zh="上海南京东路步行街 / 徐汇交大酒店" data-sub="上海市黄浦区 / 徐汇区"><strong>D4–D5 上海酒店</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
+        <div class="addr-card" data-zh="乌镇西栅景区游客服务中心" data-sub="浙江省嘉兴市桐乡市石佛南路18号（寄存行李）"><strong>D6 乌镇西栅</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
+        <div class="addr-card" data-zh="杭州一飞酒店 / 西湖边全季酒店" data-sub="杭州市上城区/拱墅区"><strong>D6 杭州酒店</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
+        <div class="addr-card" data-zh="杭州萧山国际机场凯悦嘉轩酒店（T4航站楼）" data-sub="杭州市萧山区萧山国际机场交通中心"><strong>D7 机场凯悦嘉轩</strong><div style="font-size:0.8rem;color:var(--muted);">点击放大给司机看</div></div>
+      </div>
+    </div>
+
+    <!-- 4. Emergency & Essential Apps Card -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">🆘 马来西亚旅客中国应急与必备 App 卡</div></div>
+      <div class="grid-2" style="font-size:0.86rem;color:#334155;">
+        <div>
+          <strong>紧急联络电话：</strong><br>
+          • 报警：<strong>110</strong> ｜ 急救：<strong>120</strong> ｜ 火警：<strong>119</strong><br>
+          • 铁路12306客服：<strong>12306</strong><br>
+          • 马来西亚驻上海总领事馆：<strong>+86-21-6090-0360</strong>
+        </div>
+        <div>
+          <strong>出发前必装 5 个 App：</strong><br>
+          • <strong>Alipay / WeChat</strong>（支付 + 内置「滴滴出行」小程序）<br>
+          • <strong>高德地图 (Amap)</strong>（导航 + 地铁换乘 + 叫车比价）<br>
+          • <strong>铁路12306 / Trip.com</strong>（买高铁票）<br>
+          • <strong>上海迪士尼度假区 App</strong>（看实时排队时间）
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Big-Font Address Modal -->
+  <div class="modal-backdrop" id="addrModal">
+    <div class="modal-box">
+      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">请带我去这里（给司机看）：</div>
+      <div id="modalZh" style="font-size:1.75rem;font-weight:800;color:var(--text);line-height:1.35;margin-bottom:10px;"></div>
+      <div id="modalSub" style="font-size:0.9rem;color:var(--muted);margin-bottom:18px;"></div>
+      <button type="button" class="pill-btn active" id="closeModalBtn" style="padding:9px 26px;font-size:0.9rem;">关闭</button>
+    </div>
+  </div>
 
   <!-- TAB 4: RUNNING -->
   <section class="tab-panel" id="tab-running">
@@ -965,10 +1109,10 @@
         <div class="hotel-card">
           <div style="display:flex;justify-content:space-between;gap:8px;">
             <div><span class="tag tag-mod">杭州古风度假备选</span><h3 style="margin-top:6px;">西月龙庄 / 杭州君悦酒店</h3></div>
-            <span class="rating-pill">⭐ 4.6–4.8 / 5</span>
+            <span class="rating-pill">¥800–1,400 (~RM 485–850)</span>
           </div>
           <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            ✅ <strong>亮点：</strong>西月龙庄带独立观景茶台小庭院，私密古风慢节奏；若预算充足想看一线西湖景可选地铁1号线龙翔桥旁的杭州君悦。
+            ✅ <strong>亮点：</strong>西月龙庄带独立观景茶台小庭院，私密古风慢节奏；若预算充足想看一线西湖景可选地铁1号线龙翔桥旁的杭州君悦（4.6–4.8分）。
           </p>
           <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=杭州西月龙庄" target="_blank">📍 高德地图定位</a>
         </div>
@@ -976,10 +1120,10 @@
         <div class="hotel-card">
           <div style="display:flex;justify-content:space-between;gap:8px;">
             <div><span class="tag tag-easy">D2–D3 苏州 · 地铁1号线</span><h3 style="margin-top:6px;">观前街/平江路地铁口酒店（或南园宾馆）</h3></div>
-            <span class="rating-pill">⭐ 4.7–4.8 / 5</span>
+            <span class="rating-pill">¥380–650 (~RM 230–395)</span>
           </div>
           <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            🚇 <strong>地铁：</strong>近1号线「临顿路/相门站」，步行即达平江路、双塔市集；若想住进古典园林可选南门站「苏州南园宾馆」。
+            🚇 <strong>地铁：</strong>近1号线「临顿路/相门站」，步行即达平江路、双塔市集；若想住进古典园林可选南门站「苏州南园宾馆」（约 ¥650–850/晚，4.8分）。
           </p>
           <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=苏州平江路亚朵酒店" target="_blank">📍 高德地图定位</a>
         </div>
@@ -987,7 +1131,7 @@
         <div class="hotel-card">
           <div style="display:flex;justify-content:space-between;gap:8px;">
             <div><span class="tag tag-walk">D4–D5 上海 · 地铁2/10号线</span><h3 style="margin-top:6px;">南京路步行街周边酒店（或徐汇交大）</h3></div>
-            <span class="rating-pill">⭐ 4.5–4.7 / 5</span>
+            <span class="rating-pill">¥480–750 (~RM 290–455)</span>
           </div>
           <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
             🚇 <strong>地铁：</strong>南京路周边步行3分钟到2/10号线地铁口、15分钟走到外滩，早晚吃沈大成青团极方便；去迪士尼可2号线转11号线（约50分）。
@@ -998,10 +1142,10 @@
         <div class="hotel-card">
           <div style="display:flex;justify-content:space-between;gap:8px;">
             <div><span class="tag tag-easy">D7 杭州机场 · 直连T4</span><h3 style="margin-top:6px;">萧山国际机场凯悦嘉轩酒店</h3></div>
-            <span class="rating-pill">⭐ 4.5–4.8 / 5</span>
+            <span class="rating-pill">¥500–680 (~RM 305–410)</span>
           </div>
           <p style="font-size:0.84rem;color:#475569;margin:8px 0;">
-            🚇 <strong>便利度：</strong>直连 T4 航站楼与地铁19号线，次日 09:00 早班机步行5分钟值机，零焦虑。
+            🚇 <strong>便利度：</strong>直连 T4 航站楼与地铁19号线（4.5–4.8分），次日 09:00 早班机步行5分钟值机，零焦虑。
           </p>
           <a class="btn-link btn-map" href="https://uri.amap.com/search?keyword=杭州萧山国际机场凯悦嘉轩酒店" target="_blank">📍 高德地图定位</a>
         </div>
@@ -1331,68 +1475,31 @@
   });
   renderBudget("comfort");
 
-  const datasets = {
-    overview: {
-      points: [
-        { label: "D1 杭州落地", elev: 10, terrain: "机场/地铁平地", note: "19号线或滴滴回酒店" },
-        { label: "D2 双塔/平江/金鸡湖", elev: 5, terrain: "全平地", note: "坐手摇船极省力" },
-        { label: "D3 西园寺/留园/山塘", elev: 6, terrain: "全平地", note: "西园寺吃素面撸猫" },
-        { label: "D4 武康/北外滩", elev: 4, terrain: "平坦街区+轮渡", note: "2元太公线轮渡看外滩" },
-        { label: "D5 迪士尼", elev: 5, terrain: "全平地高步数", note: "周一低峰日" },
-        { label: "D6 豫园/钱塘江", elev: 12, terrain: "全平地", note: "晚上看城市阳台灯光秀" },
-        { label: "D7 小河直街(北)", elev: 14, terrain: "运河平地", note: "隈研吾油库公园" },
-        { label: "D7 里西湖/公交船", elev: 18, terrain: "湖畔平地", note: "避开断桥人海，坐船游湖" },
-        { label: "D7 德寿宫/河坊街", elev: 16, terrain: "全平地", note: "红墙拍照+大马弄小吃" },
-        { label: "D8 萧山机场", elev: 7, terrain: "平地送机", note: "步行5分钟至T4" }
-      ]
-    },
-    day7: {
-      points: [
-        { label: "小河直街(北)", elev: 14, terrain: "运河石板平路", note: "清晨无人，运河咖啡" },
-        { label: "里西湖/极贤亭", elev: 18, terrain: "湖畔平路+公交船", note: "水杉湿地，坐船省脚力" },
-        { label: "德寿宫(东南)", elev: 16, terrain: "室内+庭院平地", note: "宋韵红墙（需提前预约）" },
-        { label: "河坊街/大马弄", elev: 15, terrain: "平地老街", note: "方回春堂喝茶+葱包桧" },
-        { label: "机场凯悦嘉轩(东)", elev: 8, terrain: "平地", note: "地铁7号线/滴滴直达机场" }
-      ]
-    }
-  };
-
-  const svg = document.getElementById("elevChart"), tooltip = document.getElementById("tooltip");
-  function renderChart(mode) {
-    const data = datasets[mode].points, W = 960, H = 295, pad = { top: 32, right: 42, bottom: 52, left: 52 };
-    const plotW = W - pad.left - pad.right, plotH = H - pad.top - pad.bottom;
-    const yMax = 50, x = i => pad.left + (i / (data.length - 1)) * plotW, y = v => pad.top + plotH - (v / yMax) * plotH;
-    let html = `<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d6e66" stop-opacity="0.28"/><stop offset="100%" stop-color="#0d6e66" stop-opacity="0.02"/></linearGradient></defs>`;
-    for (let s = 0; s <= 5; s++) {
-      const val = s * 10, yy = y(val);
-      html += `<line x1="${pad.left}" y1="${yy}" x2="${W - pad.right}" y2="${yy}" stroke="#e2e8f0" stroke-dasharray="4 4"/><text x="${pad.left - 10}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#64748b">${val}m</text>`;
-    }
-    const linePts = data.map((d, i) => `${x(i)},${y(d.elev)}`).join(" "), areaPts = `${x(0)},${y(0)} ${linePts} ${x(data.length - 1)},${y(0)}`;
-    html += `<polygon points="${areaPts}" fill="url(#areaGrad)"/><polyline points="${linePts}" fill="none" stroke="#0d6e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-    data.forEach((d, i) => {
-      const cx = x(i), cy = y(d.elev);
-      html += `<circle cx="${cx}" cy="${cy}" r="6" fill="#fff" stroke="#0d6e66" stroke-width="3" class="pt-main" data-idx="${i}" style="cursor:pointer;"/><text x="${cx}" y="${cy - 12}" text-anchor="middle" font-size="11" font-weight="600" fill="#0d6e66">${d.elev}m</text><text x="${cx}" y="${H - 20}" text-anchor="middle" font-size="11" fill="#334155">${d.label}</text>`;
-    });
-    svg.innerHTML = html;
-    svg.querySelectorAll(".pt-main").forEach(el => {
-      el.addEventListener("mouseenter", e => {
-        const d = data[Number(e.target.dataset.idx)];
-        tooltip.innerHTML = `<div style="font-weight:700;margin-bottom:3px;">${d.label} · ${d.elev}m</div><div style="color:#99f6e4;margin-bottom:4px;">地形：${d.terrain}</div><div>${d.note}</div>`;
-        const rect = svg.getBoundingClientRect();
-        tooltip.style.left = Math.min(e.clientX - rect.left + 12, rect.width - 250) + "px";
-        tooltip.style.top = Math.max(e.clientY - rect.top - 85, 8) + "px";
-        tooltip.style.opacity = 1;
-      });
-      el.addEventListener("mouseleave", () => { tooltip.style.opacity = 0; });
-    });
+  // Live Currency Converter (RMB <-> MYR + 4-Person AA)
+  const fxRmbEl = document.getElementById("fxRmb");
+  const fxRateEl = document.getElementById("fxRate");
+  function updateFx() {
+    const rmb = Math.max(0, parseFloat(fxRmbEl.value) || 0);
+    const rate = Math.max(0.1, parseFloat(fxRateEl.value) || 1.65);
+    const myr = rmb / rate;
+    document.getElementById("fxMyrOut").textContent = `RM ${myr.toFixed(2)}`;
+    document.getElementById("fxAaOut").textContent = `4人AA：¥${(rmb / 4).toFixed(1)} / RM ${(myr / 4).toFixed(1)} 每人`;
   }
-  document.querySelectorAll("#modeButtons .pill-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#modeButtons .pill-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active"); renderChart(btn.dataset.mode);
+  fxRmbEl.addEventListener("input", updateFx);
+  fxRateEl.addEventListener("input", updateFx);
+  updateFx();
+
+  // Driver Big-Font Address Modal
+  const addrModal = document.getElementById("addrModal");
+  document.querySelectorAll("#addrCards .addr-card").forEach(card => {
+    card.addEventListener("click", () => {
+      document.getElementById("modalZh").textContent = card.dataset.zh;
+      document.getElementById("modalSub").textContent = card.dataset.sub;
+      addrModal.classList.add("open");
     });
   });
-  renderChart("overview");
+  document.getElementById("closeModalBtn").addEventListener("click", () => addrModal.classList.remove("open"));
+  addrModal.addEventListener("click", e => { if (e.target === addrModal) addrModal.classList.remove("open"); });
 
   // LocalStorage Booking & Prep Checklist
   const CHK_KEY = "jiangnan_trip_checklist_v1";

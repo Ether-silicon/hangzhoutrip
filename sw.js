@@ -1,4 +1,4 @@
-const CACHE_NAME = "jiangnan-trip-v4";
+const CACHE_NAME = "jiangnan-trip-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
