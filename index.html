@@ -131,11 +131,17 @@
       margin-bottom: 4px;
     }
     .day-switcher {
+      position: sticky;
+      top: 66px;
+      z-index: 450;
+      background: rgba(244, 246, 244, 0.94);
+      backdrop-filter: blur(8px);
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding: 4px 2px 10px;
-      margin-bottom: 12px;
+      padding: 8px 4px;
+      margin: 0 -4px 12px;
+      border-radius: 12px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -280,6 +286,20 @@
       .slot-item::before { left: -16px; }
       #chinaMap { height: 58vh; min-height: 340px; }
       .map-controls { flex-direction: column; align-items: stretch; }
+      .day-switcher { top: 0; border-radius: 0 0 12px 12px; padding: 8px 6px; margin: -6px -10px 12px; border-bottom: 1px solid var(--border); }
+      .day-block .grid-2, .day-block .grid-3 {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 10px;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .day-block .grid-2 .spot-card, .day-block .grid-3 .spot-card {
+        flex: 0 0 78%;
+        scroll-snap-align: start;
+      }
+      .day-block .spot-img { height: 135px; }
       .tab-full { display: none; }
       .tab-short { display: block; font-size: 0.72rem; margin-top: 2px; }
 
@@ -615,10 +635,11 @@
         </div>
         <div class="slot-item">
           <div class="slot-time">17:15 – 20:00</div>
-          <div><strong>北外滩小巨蛋 + 乍浦路桥复古机位 + 2元太公线水上轮渡：</strong>避开外滩主堤人挤人，同框东方明珠！晚餐吃地道本帮菜。
+          <div><strong>北外滩小巨蛋 + 乍浦路桥复古机位 + 2元太公线水上轮渡：</strong>避开外滩主堤人挤人，同框东方明珠！顺路在南京东路买<strong>沈大成青团/双酿团</strong>，晚餐吃地道本帮菜。
             <div class="hl-row">
               <span class="hl-pill hl-dur">⏱️ 用时 2.5h</span>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=头老爹饭店上海" target="_blank">🍜 必吃：头老爹饭店（外婆红烧肉、黑松露炒饭、咸蛋黄白条）</a>
+              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=头老爹饭店上海" target="_blank">🍜 必吃：头老爹饭店（外婆红烧肉、黑松露炒饭）</a>
+              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=沈大成南京东路" target="_blank">🍡 顺路买：沈大成青团</a>
             </div>
           </div>
         </div>
@@ -690,54 +711,50 @@
       </div>
     </div>
 
-    <!-- D6 (SHANGHAI -> WUZHEN -> HANGZHOU, ZERO BACKTRACKING) -->
+    <!-- D6 (AUDITED & RELAXED: SHANGHAI -> WUZHEN -> DIRECT DIDI TO HANGZHOU) -->
     <div class="day-block" data-day="d6">
       <div class="day-head">
         <div>
-          <div class="day-title">D6 · 03/02 (周二) · 上海 ➔ 乌镇西栅（顺路水乡）➔ 杭州</div>
-          <div style="font-size:0.82rem;color:var(--muted);">🌅 06:20 天亮 · 🌇 17:52 天黑 · 周二低人流逛乌镇！</div>
+          <div class="day-title">D6 · 03/02 (周二) · 睡到自然醒 ➔ 乌镇西栅慢游 ➔ 直达杭州</div>
+          <div style="font-size:0.82rem;color:var(--muted);">🌅 06:20 天亮 · 🌇 17:52 天黑 · 迪士尼次日防累优化版</div>
         </div>
-        <span class="tag tag-easy">海拔 5m · 沪杭顺路直达</span>
+        <span class="tag tag-easy">海拔 5m · 少折腾行李</span>
       </div>
       <div class="day-focus-banner">
-        <div class="day-focus-route">🧭 今日主线：沈大成买青团 ➔ 高铁至桐乡站(35分) ➔ 乌镇西栅(午餐+摇橹船+初灯) ➔ 高铁17分进杭州</div>
-        <div>🎯 <strong>重点：</strong>桐乡站正好在上海与杭州正中间，完全不绕路！周二西栅人少清幽，17:45 看亮灯后 17 分钟高铁直达杭州。</div>
+        <div class="day-focus-route">🧭 今日主线：09:00自然醒 ➔ 高铁至桐乡站(35分) ➔ 乌镇西栅(午饭+坐船+喝茶) ➔ 专车直达杭州酒店</div>
+        <div>🎯 <strong>审核优化：</strong>沈大成已挪到 D4 顺路买，今早睡饱！游完乌镇<strong>直接叫六座滴滴开回杭州酒店（约1h15m / ¥220）</strong>，免去回桐乡站安检+倒高铁+再打车的2次折腾。</div>
       </div>
       <div class="slot-list">
         <div class="slot-item run-slot">
-          <div class="slot-time">🏃 06:45 – 07:30</div>
-          <div><strong>晨跑：</strong>徐汇滨江或外滩滨江跑道 <strong>6 km</strong>（迪士尼次日轻松排酸）。</div>
+          <div class="slot-time">🏃 可选 07:15</div>
+          <div><strong>迪士尼次日建议休跑</strong>（或仅在酒店附近慢走拉伸 20 分钟，保护双腿）。</div>
         </div>
         <div class="slot-item">
-          <div class="slot-time">09:00 – 10:30</div>
-          <div>退房 → 南京东路<strong>沈大成买青团/双酿团 + 鲍师傅肉松小贝</strong>（或吃一碗排骨年糕）→ 赴上海虹桥站。
+          <div class="slot-time">09:30 – 11:55</div>
+          <div>睡到自然醒退房 → 10:45 上海虹桥高铁 35 分钟至<strong>桐乡站</strong> → 滴滴 30 分钟达<strong>乌镇西栅</strong>（游客服务中心寄存4件行李，¥10–20/件）。</div>
+        </div>
+        <div class="slot-item">
+          <div class="slot-time">12:00 – 16:30</div>
+          <div><strong>乌镇西栅慢节奏半日游：</strong>先吃热腾腾的书生羊肉面，午后乘<strong>摇橹船</strong>游水巷（给刚走完迪士尼的妈妈彻底歇脚），临河茶室喝茶吃萝卜丝饼。
             <div class="hl-row">
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=沈大成南京东路" target="_blank">🍜 高德直达：沈大成青团 / 鲜得来排骨年糕</a>
+              <span class="hl-pill hl-dur">⏱️ 游玩 4.5h</span>
+              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=乌镇西栅" target="_blank">🍜 必吃：书生羊肉面、萝卜丝饼、定胜糕、三珍斋酱鸭</a>
             </div>
           </div>
         </div>
         <div class="slot-item">
-          <div class="slot-time">11:00 – 17:30</div>
-          <div>高铁35分钟达<strong>桐乡站</strong> → 滴滴30分钟直达<strong>乌镇西栅</strong>（游客中心免费/平价寄存行李）→ 逛水乡古镇、坐摇橹船、喝临河茶、17:20 看刚亮灯的蓝调水乡！
-            <div class="hl-row">
-              <span class="hl-pill hl-dur">⏱️ 游玩 5h</span>
-              <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=乌镇西栅" target="_blank">🍜 必吃：书生羊肉面、萝卜丝饼、定胜糕、乌镇酱鸭</a>
-            </div>
-          </div>
-        </div>
-        <div class="slot-item">
-          <div class="slot-time">17:45 – 19:45</div>
-          <div>乘车回桐乡站 → <strong>高铁仅 17 分钟直达杭州东站</strong> → 入住杭州一飞酒店 / 西湖边全季 → 吃<strong>阿饼师傅拌川</strong>（或19:30看城市阳台灯光秀）。
+          <div class="slot-time">16:45 – 20:00</div>
+          <div><strong>16:45 乌镇直接叫六座滴滴赴杭州酒店</strong>（约1h15m，18:00入住）→ 19:00 从容吃<strong>阿饼师傅拌川</strong>（或福缘居）。<br><small style="color:var(--muted);">*提示：钱塘江灯光秀非节假日通常仅周五/六 19:30 开放，周二晚上建议轻松吃面早休息。</small>
             <div class="hl-row">
               <a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=阿饼师傅杭州" target="_blank">🍜 高德直达：火焰猪肝拌川、爆炸拌汤</a>
             </div>
           </div>
         </div>
       </div>
-      <div class="grid-3" style="margin-bottom:12px;">
+      <div class="grid-2" style="margin-bottom:12px;">
         <div class="spot-card">
           <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Shantang_Street_Canal.jpg?width=640" alt="乌镇西栅" data-fallback="桐乡 · 乌镇西栅（沪杭正中间）" />
-          <div class="spot-body"><div class="spot-name">乌镇西栅（周二低人流）</div><div class="spot-desc">全平地石板路+摇橹船，傍晚亮灯绝美</div></div>
+          <div class="spot-body"><div class="spot-name">乌镇西栅（周二低人流）</div><div class="spot-desc">全平地石板路+摇橹船，省脚力</div></div>
         </div>
         <div class="spot-card">
           <img class="spot-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/1000_Trees_04.jpg?width=640" alt="天安千树" data-fallback="上海 · 天安·千树 (Plan B)" />
@@ -746,15 +763,16 @@
       </div>
       <div class="ext-grid">
         <details class="ext-box">
-          <summary>🚇 交通接驳（高铁分段买：虹桥→桐乡→杭州东） · 💰 当日预算约 ¥2,380</summary>
+          <summary>🚇 交通接驳（高铁至桐乡 + 乌镇直达杭州滴滴） · 💰 当日预算约 ¥2,580</summary>
           <div class="ext-content">
-            <strong>分段高铁：</strong>上海虹桥 → 桐乡站（35分，¥46/人）；桐乡站 → 杭州东站（17分，¥28/人）。<br>
-            <strong>桐乡站↔乌镇西栅：</strong>滴滴约30分钟（¥60/车）或 K282 公交直达。西栅门票 ¥150/人。
+            <strong>去程：</strong>上海虹桥 → 桐乡站（35分，¥46×4=¥184）+ 滴滴至乌镇（¥60）。<br>
+            <strong>进杭州：</strong>乌镇西栅直接叫滴滴六座直达杭州酒店（约 ¥220/车，4人平摊每人仅 ¥55，比倒高铁省时省力得多！）。<br>
+            <strong>门票：</strong>乌镇西栅 ¥150×4 = ¥600（已准确计入总预算）。
           </div>
         </details>
         <details class="ext-box">
-          <summary>🔄 备用方案 Plan B（若不想中途下车或下雨）</summary>
-          <div class="ext-content">跳过乌镇，上午在上海逛<strong>天安·千树 + 豫园（南翔馒头店）</strong>，15:30 直接高铁50分钟回杭州。</div>
+          <summary>🔄 备用方案 Plan B（若迪士尼次日妈妈不想再逛古镇）</summary>
+          <div class="ext-content">跳过乌镇（因苏州已逛过水乡），睡到 10:30 逛<strong>上海天安·千树 + 豫园</strong>，15:30 虹桥直达杭州东（省 ¥600 门票与转车）。</div>
         </details>
       </div>
     </div>
@@ -829,8 +847,11 @@
       </div>
       <div class="ext-grid">
         <details class="ext-box">
-          <summary>🚇 交通接驳（地铁5/7号线 + 公交船 + 滴滴） · 💰 当日预算约 ¥1,850</summary>
-          <div class="ext-content">小河直街近地铁10号线「北大桥站」；德寿宫与河坊街近地铁5/7号线「江城路站」；傍晚直接从江城路乘7号线或滴滴40分钟赴萧山机场凯悦嘉轩酒店。</div>
+          <summary>🚇 交通接驳 + 🧳 行李不拖累秘诀 · 💰 当日预算约 ¥1,850</summary>
+          <div class="ext-content">
+            <strong>🧳 行李解放（关键）：</strong>早上退房后可将4个行李箱通过杭州官方<strong>「轻松游」行李寄送小程序</strong>（约 ¥30–40/件）直接从市区酒店寄送到萧山机场酒店，全天彻底空手逛西湖！或寄存在市区酒店前台，18:00 顺路取上再叫六座滴滴赴机场酒店。<br>
+            <strong>🚇 交通：</strong>小河直街近10号线「北大桥站」；德寿宫与河坊街近5/7号线「江城路站」，乘7号线或滴滴40分钟直达萧山机场凯悦嘉轩。
+          </div>
         </details>
         <details class="ext-box">
           <summary>🔄 备用方案 Plan B（若想去调研中的「灵隐寺 &amp; 北高峰财神庙」）</summary>
@@ -1168,9 +1189,10 @@
       tabPanels.forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       if (btn.dataset.tab === "chinamap") {
         if (!mapInitialized) initChinaMap();
-        else setTimeout(() => mapObj && mapObj.invalidateSize(), 120);
+        else setTimeout(() => mapObj && mapObj.invalidateSize(), 150);
       }
     });
   });
@@ -1278,19 +1300,19 @@
   const budgetData = {
     comfort: [
       { item: "🏨 住宿（7晚 × 2间房 = 14间夜）", calc: "一飞/全季/亚朵/机场嘉轩均价 ¥470 × 14", rmb: 6580 },
-      { item: "🚄 城际高铁（3程 × 4人）", calc: "杭→苏 ¥118 + 苏→沪 ¥38 + 沪→杭 ¥73 = ¥229/人 × 4", rmb: 916 },
-      { item: "🚇 地铁 + 短途滴滴 + 手摇船/轮渡", calc: "地铁主力 + 必要滴滴 + 摇橹船/公交船/轮渡", rmb: 1100 },
-      { item: "🎟️ 门票（迪士尼 + 西园寺/留园/德寿宫）", calc: "迪士尼 ¥475×4 + 西园寺¥5 + 留园¥45", rmb: 2250 },
-      { item: "🍜 餐饮（8天正餐 + 15道调研小吃）", calc: "4人每餐约 ¥260–350 × 14顿 + 迪士尼园内", rmb: 5100 },
-      { item: "🛍️ 伴手礼 / 沈大成青团 / 知味观", calc: "青团、蝴蝶酥、龙井茶", rmb: 1004 }
+      { item: "🚄 城际高铁（杭→苏 / 苏→沪 / 沪→桐乡 × 4人）", calc: "¥118 + ¥38 + ¥46 = ¥202/人 × 4", rmb: 808 },
+      { item: "🚕 市内地铁 + 滴滴（含乌镇直达杭州专车¥220）+ 摇橹船", calc: "地铁主力 + 乌镇直达专车 + 迪士尼回程 + 摇橹船/公交船", rmb: 1480 },
+      { item: "🎟️ 门票（迪士尼 + 乌镇西栅 + 西园寺/留园）", calc: "迪士尼 ¥475×4 + 乌镇 ¥150×4 + 西园寺/留园 ¥200", rmb: 2700 },
+      { item: "🍜 餐饮（8天正餐 + 18道调研小吃）", calc: "4人每餐约 ¥260–350 × 14顿 + 迪士尼园内", rmb: 5100 },
+      { item: "🧳 行李寄送 / 伴手礼 / 应急备用金", calc: "「轻松游」寄行李 + 青团/茶叶/流量卡", rmb: 1150 }
     ],
     luxury: [
       { item: "🏨 住宿（7晚 × 2间房 = 14间夜）", calc: "西月龙庄/南园/君悦/外滩高端/机场凯悦均价 ¥1,050 × 14", rmb: 14700 },
-      { item: "🚄 城际高铁（一等座 × 4人）", calc: "约 ¥370/人 × 4", rmb: 1480 },
-      { item: "🚕 全程商务六座滴滴专车", calc: "含迪士尼与杭州全天专车", rmb: 2100 },
-      { item: "🎟️ 门票（含迪士尼个别尊享卡）", calc: "迪士尼 + 尊享卡 + 园林", rmb: 3100 },
+      { item: "🚄 城际高铁（一等座 × 4人）", calc: "约 ¥330/人 × 4", rmb: 1320 },
+      { item: "🚕 全程商务六座滴滴专车（含乌镇→杭州直达）", calc: "含迪士尼、乌镇与杭州全天专车", rmb: 2350 },
+      { item: "🎟️ 门票（迪士尼+尊享卡 + 乌镇西栅 + 园林）", calc: "迪士尼 + 个别快通 + 乌镇 ¥600 + 园林", rmb: 3700 },
       { item: "🍜 餐饮（含高端江浙菜与海鲜排档）", calc: "大闸蟹/海鲜/高端本帮菜", rmb: 6800 },
-      { item: "🛍️ 伴手礼 / 精品茶叶", calc: "明前茶礼盒、迪士尼周边", rmb: 1500 }
+      { item: "🧳 行李寄送 / 精品茶叶伴手礼", calc: "明前茶礼盒、迪士尼周边、行李寄送", rmb: 1650 }
     ]
   };
 
