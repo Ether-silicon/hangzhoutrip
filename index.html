@@ -106,7 +106,6 @@
     .px-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
     .px-btn.active { background: var(--jade); color: #fff; }
     .px-btn.gold { background: var(--gold-light); }
-    .px-btn.mom-on { background: var(--coral); color: #fff; }
 
     /* N Row x 2 Column Pixel Launcher Grid */
     .home-section-label {
@@ -247,14 +246,6 @@
     .slot-time { font-weight: 900; color: var(--jade-dark); font-size: 0.8rem; }
     .run-slot .slot-time { color: var(--coral); }
 
-    body.mom-mode .slot-item.run-slot { opacity: 0.35; }
-    body.mom-mode .slot-item.mom-highlight { background: var(--gold-light); box-shadow: 2px 2px 0 var(--gold); }
-    body.mom-mode .mom-banner { display: block; }
-    .mom-banner {
-      display: none; background: var(--coral-light); border: 2px solid var(--coral);
-      padding: 7px 10px; border-radius: 5px; font-size: 0.8rem; color: #881337; margin-bottom: 10px; font-weight: 700;
-    }
-
     .hl-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
     .hl-pill {
       display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem;
@@ -264,7 +255,6 @@
     .hl-dur { background: var(--soft); }
     .hl-food { background: var(--gold-light); }
     .hl-spot { background: var(--jade-light); }
-    .hl-mom { background: var(--coral-light); }
 
     details.ext-box {
       border: 2px solid var(--ink); border-radius: 5px; background: var(--paper); margin-top: 8px;
@@ -379,7 +369,7 @@
 
   <!-- Quick Global Toggles -->
   <div class="quick-strip">
-    <button type="button" class="px-btn" id="homeMomBtn">👵 妈妈护膝模式: 关</button>
+    <button type="button" class="px-btn active" onclick="openSheet('ledger')">🧾 记一笔账</button>
     <button type="button" class="px-btn gold" onclick="openSheet('fx')">💱 现场算汇率</button>
     <button type="button" class="px-btn" onclick="openSheet('taxi')">🚕 给司机看地址</button>
   </div>
@@ -408,6 +398,14 @@
       <div>
         <div class="tile-name">金币预算算盘</div>
         <div class="tile-desc">档次/人数/马币汇率实时联动</div>
+      </div>
+    </button>
+
+    <button type="button" class="menu-tile t-plum" onclick="openSheet('ledger')">
+      <div class="tile-top"><div class="tile-icon">🧾</div><span class="tile-badge px-font" id="tileLedgerBadge">CLOUD</span></div>
+      <div>
+        <div class="tile-name">云端记账 AA</div>
+        <div class="tile-desc">4人同步 · 付款人/方式/自动结算</div>
       </div>
     </button>
 
@@ -513,9 +511,8 @@
       meta: "🌙 20:55 落地 (HJ8678)", badge: "全平地",
       route: "🧭 萧山机场 T4 ➔ 19号线/六座滴滴 ➔ 杭州东站酒店",
       focus: "夜航落地直接住高铁站旁，养足精神。",
-      momNote: "👵 护膝：夜间带4个大箱子，建议直接叫滴滴六座直达大堂。",
       slots: [
-        { time: "20:55–22:45", text: "落地萧山机场 → 清关取行李 → 入住<strong>杭州东站东广场亚朵/全季</strong>。", mom: true, pills: [{ type: "food", text: "🍜 免费深夜暖胃粥", kw: "杭州东站东广场亚朵酒店" }] }
+        { time: "20:55–22:45", text: "落地萧山机场 → 清关取行李 → 入住<strong>杭州东站东广场亚朵/全季</strong>。", pills: [{ type: "food", text: "🍜 免费深夜暖胃粥", kw: "杭州东站东广场亚朵酒店" }] }
       ],
       photos: [],
       transport: "① 地铁19号线 23分钟直达东站（¥7/人，<strong>末班 23:14</strong>）；② GTC 夜间大巴 23:40–01:50（¥40/人）；③ 滴滴六座约 ¥120–140/车。",
@@ -527,12 +524,11 @@
       meta: "🌅 06:26 · 🌇 17:47", badge: "海拔5m",
       route: "🧭 高铁抵苏 ➔ 双塔市集 ➔ 平江路手摇船 ➔ 金鸡湖落日",
       focus: "坐摇橹船逛平江水巷，傍晚1号线直达金鸡湖。",
-      momNote: "👵 护膝：平江路直接包手摇船（¥150-200/船），少走2公里。",
       slots: [
         { time: "🏃 06:30–07:20", text: "<strong>晨跑：</strong>钱塘江城市阳台江堤 <strong>6 km</strong>。", run: true },
         { time: "08:30–11:35", text: "高铁杭州东→<strong>苏州站</strong> → 入住观前/平江路地铁口酒店。" },
         { time: "12:00–13:30", text: "<strong>双塔市集：</strong>打卡老客满鸡蛋饼、拉丝麻糬。", pills: [{ type: "dur", text: "⏱️ 1.5h" }, { type: "food", text: "🍜 双塔市集", kw: "苏州双塔市集" }] },
-        { time: "14:15–16:45", text: "<strong>平江路 + 手摇船：</strong>坐船听摇橹，吃热乎梅花糕。", mom: true, pills: [{ type: "mom", text: "🛶 手摇船" }, { type: "food", text: "🍜 梅花糕/鑫震源", kw: "平江路苏州" }] },
+        { time: "14:15–16:45", text: "<strong>平江路 + 手摇船：</strong>坐船听摇橹，吃热乎梅花糕。", pills: [{ type: "spot", text: "🛶 手摇船" }, { type: "food", text: "🍜 梅花糕/鑫震源", kw: "平江路苏州" }] },
         { time: "17:15–19:45", text: "1号线至<strong>金鸡湖东方之门</strong>看落日与晚餐。" }
       ],
       photos: [
@@ -548,11 +544,10 @@
       meta: "🌅 06:25 · 🌇 17:48", badge: "妈妈最爱",
       route: "🧭 西园寺(素面撸猫) ➔ 留园 ➔ 酒店午休 ➔ 七里山塘夜景",
       focus: "周六避开拙政园旅行团，去清幽的西园寺与留园。",
-      momNote: "👵 护膝：西园寺与留园仅距800m全平地，中午回酒店午休1.5h。",
       slots: [
         { time: "🏃 06:30–07:20", text: "<strong>晨跑：</strong>环古城河相门–耦园 <strong>5–6 km</strong>。", run: true },
-        { time: "08:45–11:00", text: "<strong>西园寺：</strong>¥5门票赠三支香，撸猫吃清鲜素面。", mom: true, pills: [{ type: "dur", text: "⏱️ 2h" }, { type: "food", text: "🍜 西园寺素面", kw: "苏州西园寺" }] },
-        { time: "11:15–13:15", text: "步行10分至<strong>留园</strong>(¥45) → <strong>回酒店午休1.5h</strong>。", mom: true, pills: [{ type: "mom", text: "🛋️ 含午休" }] },
+        { time: "08:45–11:00", text: "<strong>西园寺：</strong>¥5门票赠三支香，撸猫吃清鲜素面。", pills: [{ type: "dur", text: "⏱️ 2h" }, { type: "food", text: "🍜 西园寺素面", kw: "苏州西园寺" }] },
+        { time: "11:15–13:15", text: "步行10分至<strong>留园</strong>(¥45) → <strong>回酒店午休1.5h</strong>。", pills: [{ type: "spot", text: "🛋️ 含午休" }] },
         { time: "17:00–19:30", text: "2号线至<strong>七里山塘</strong>赏红灯笼倒影与晚餐。", pills: [{ type: "food", text: "🍜 松鼠桂鱼", kw: "山塘街苏州" }] }
       ],
       photos: [
@@ -569,12 +564,11 @@
       meta: "🌅 06:22 · 🌇 17:50", badge: "顺路买青团",
       route: "🧭 高铁抵沪 ➔ 武康路/安福路 ➔ 北外滩+2元轮渡 ➔ 沈大成+头老爹",
       focus: "北外滩同框东方明珠避开主堤人潮；顺路买沈大成青团。",
-      momNote: "👵 护膝：走累随时进梧桐咖啡馆休息，傍晚坐2元渡轮吹江风。",
       slots: [
         { time: "🏃 06:30–07:15", text: "<strong>晨跑：</strong>环古城河东段 <strong>5 km</strong>。", run: true },
         { time: "09:30–11:30", text: "高铁30分抵上海虹桥 → 地铁2/10号线入住酒店。" },
         { time: "12:00–16:30", text: "<strong>武康大楼 → 安福路/乌鲁木齐中路 Citywalk</strong>。", pills: [{ type: "dur", text: "⏱️ 3.5h" }, { type: "food", text: "🍜 小杨生煎/莱小笼", kw: "武康大楼上海" }] },
-        { time: "17:15–20:00", text: "<strong>北外滩 + 乍浦路桥 + 2元太公线轮渡</strong> → 买沈大成青团 → 吃头老爹本帮菜。", mom: true, pills: [{ type: "mom", text: "⛴️ 2元轮渡" }, { type: "food", text: "🍜 头老爹红烧肉", kw: "头老爹饭店上海" }, { type: "food", text: "🍡 沈大成青团", kw: "沈大成南京东路" }] }
+        { time: "17:15–20:00", text: "<strong>北外滩 + 乍浦路桥 + 2元太公线轮渡</strong> → 买沈大成青团 → 吃头老爹本帮菜。", pills: [{ type: "spot", text: "⛴️ 2元轮渡" }, { type: "food", text: "🍜 头老爹红烧肉", kw: "头老爹饭店上海" }, { type: "food", text: "🍡 沈大成青团", kw: "沈大成南京东路" }] }
       ],
       photos: [
         { img: "https://commons.wikimedia.org/wiki/Special:FilePath/Wukang_Mansion_20250504-2.jpg?width=640", fb: "上海武康大楼", name: "武康路 & 安福路", desc: "梧桐老洋房与买手店" },
@@ -589,11 +583,10 @@
       meta: "🌅 06:21 · 🌇 17:51", badge: "周一低峰日",
       route: "🧭 09:30入园 ➔ 动物城/加勒比海盗 ➔ 室内大秀午休 ➔ 20:00烟花",
       focus: "周一不赶早享卡！下午多看室内剧场让妈妈坐着休息。",
-      momNote: "👵 护膝：入园左手可租轮椅(¥90/天)；连看2场室内大秀；散场叫六座滴滴。",
       slots: [
         { time: "🏃 06:30–07:00", text: "<strong>可选轻跑：</strong>仅轻跑 <strong>3 km</strong> 或跳过保存体力。", run: true },
         { time: "09:30–12:30", text: "玩<strong>疯狂动物城、加勒比海盗、飞跃地平线</strong>，年轻人冲创极速光轮。" },
-        { time: "12:30–15:00", text: "午餐 + <strong>连看2场室内剧场秀</strong>（米奇妙游/冰雪奇缘）。", mom: true, pills: [{ type: "mom", text: "🎭 室内坐着歇脚" }, { type: "food", text: "🍜 巴波萨/皇家宴会厅", kw: "上海迪士尼巴波萨烧烤" }] },
+        { time: "12:30–15:00", text: "午餐 + <strong>连看2场室内剧场秀</strong>（米奇妙游/冰雪奇缘）。", pills: [{ type: "spot", text: "🎭 室内剧场" }, { type: "food", text: "🍜 巴波萨/皇家宴会厅", kw: "上海迪士尼巴波萨烧烤" }] },
         { time: "15:15–20:30", text: "花车巡游 + 温和项目 → <strong>20:00 城堡烟花</strong> → 六座滴滴回酒店。" }
       ],
       photos: [
@@ -609,11 +602,10 @@
       meta: "🌅 06:20 · 🌇 17:52", badge: "防累优化版",
       route: "🧭 09:00自然醒 ➔ 虹桥高铁至桐乡(35分) ➔ 乌镇西栅坐船喝茶 ➔ 六座滴滴直达杭州",
       focus: "迪士尼次日睡饱！游完乌镇直接叫六座滴滴进杭州(¥220)，少转2次车。",
-      momNote: "👵 护膝：今早不赶路，乌镇西栅坐摇橹船+喝茶，16:45 专车直达杭州酒店门口。",
       slots: [
         { time: "🏃 建议休跑", text: "<strong>迪士尼次日休跑</strong>，保护双腿。", run: true },
         { time: "09:30–11:55", text: "自然醒退房 → 10:45 虹桥高铁35分至<strong>桐乡站</strong> → 滴滴30分达<strong>乌镇西栅</strong>（游客中心寄存4箱）。" },
-        { time: "12:00–16:30", text: "<strong>乌镇西栅慢游：</strong>吃书生羊肉面，乘<strong>摇橹船</strong>游水巷，河边喝茶吃萝卜丝饼。", mom: true, pills: [{ type: "dur", text: "⏱️ 4.5h" }, { type: "mom", text: "🛶 坐船喝茶" }, { type: "food", text: "🍜 书生羊肉面/萝卜丝饼", kw: "乌镇西栅" }] },
+        { time: "12:00–16:30", text: "<strong>乌镇西栅慢游：</strong>吃书生羊肉面，乘<strong>摇橹船</strong>游水巷，河边喝茶吃萝卜丝饼。", pills: [{ type: "dur", text: "⏱️ 4.5h" }, { type: "spot", text: "🛶 坐船喝茶" }, { type: "food", text: "🍜 书生羊肉面/萝卜丝饼", kw: "乌镇西栅" }] },
         { time: "16:45–20:00", text: "<strong>乌镇直接叫六座滴滴赴杭州酒店</strong>(1h15m / ¥220) → 晚餐吃<strong>阿饼师傅拌川</strong>。", pills: [{ type: "food", text: "🍜 火焰猪肝拌川", kw: "阿饼师傅杭州" }] }
       ],
       photos: [
@@ -629,12 +621,11 @@
       meta: "🌅 06:20 · 🌇 17:58", badge: "空手寄行李",
       route: "🧭 寄行李 ➔ 小河直街(北) ➔ 里西湖公交船 ➔ 德寿宫红墙 ➔ 河坊街/大马弄 ➔ 机场酒店",
       focus: "早上用「轻松游」把4箱直寄机场酒店，全天彻底空手逛运河、里西湖与宋韵红墙！",
-      momNote: "👵 护膝：全程零爬山！西湖坐公交船，德寿宫全平地，方回春堂喝热养生茶。",
       slots: [
         { time: "🏃 06:25–07:20", text: "<strong>晨跑：</strong>里西湖–杨公堤–茅家埠 <strong>6 km</strong>。", run: true },
         { time: "09:00–10:45", text: "<strong>① 小河直街 &amp; 小河公园：</strong>运河老街 + 隈研吾油库公园喝咖啡。", pills: [{ type: "dur", text: "⏱️ 1h45m" }] },
-        { time: "11:15–13:30", text: "<strong>② 里西湖 &amp; 极贤亭 + 西湖公交船：</strong>避开断桥人海，顺路吃知味观与西湖 Gelato。", mom: true, pills: [{ type: "mom", text: "⛴️ 西湖公交船" }, { type: "food", text: "🍜 知味观/西湖Gelato", kw: "知味观湖滨店杭州" }] },
-        { time: "14:00–16:00", text: "<strong>③ 南宋德寿宫遗址博物馆（需预约）：</strong>红墙黛瓦极简庭院。", mom: true, pills: [{ type: "dur", text: "⏱️ 2h" }] },
+        { time: "11:15–13:30", text: "<strong>② 里西湖 &amp; 极贤亭 + 西湖公交船：</strong>避开断桥人海，顺路吃知味观与西湖 Gelato。", pills: [{ type: "spot", text: "⛴️ 西湖公交船" }, { type: "food", text: "🍜 知味观/西湖Gelato", kw: "知味观湖滨店杭州" }] },
+        { time: "14:00–16:00", text: "<strong>③ 南宋德寿宫遗址博物馆（需预约）：</strong>红墙黛瓦极简庭院。", pills: [{ type: "dur", text: "⏱️ 2h" }] },
         { time: "16:15–18:30", text: "<strong>④ 河坊街 / 大马弄：</strong>胡庆余堂/方回春堂养生茶 + 葱包桧 → 向东入住萧山机场凯悦嘉轩。", pills: [{ type: "food", text: "🍜 大马弄葱包桧", kw: "大马弄杭州" }] }
       ],
       photos: [
@@ -650,9 +641,8 @@
       meta: "✈️ 09:00 起飞 (JH8677)", badge: "步行5分进T4",
       route: "🧭 06:15起床 ➔ 室内连廊步行5分进T4 ➔ 09:00 起飞返马",
       focus: "住机场凯悦嘉轩，早班机也能睡足觉。",
-      momNote: "👵 护膝：全室内无障碍连廊直通值机大厅。",
       slots: [
-        { time: "06:15–09:00", text: "退房步行 5 分钟进 T4 航站楼值机托运 → 09:00 平安返马。", mom: true }
+        { time: "06:15–09:00", text: "退房步行 5 分钟进 T4 航站楼值机托运 → 09:00 平安返马。" }
       ],
       photos: [],
       transport: "步行直达 T4，零车费。",
@@ -713,7 +703,6 @@
   ];
 
   // ==================== GLOBAL STATE ====================
-  let momMode = false;
   let budgetTier = "comfort", budgetPax = 4, budgetFx = 1.65;
   const CHK_STATE_KEY = "jiangnan_chk_state_v2", CHK_CUSTOM_KEY = "jiangnan_chk_custom_v2";
   const defaultChecklist = [
@@ -762,6 +751,7 @@
     itinerary: { icon: "🗓️", title: "每日冒险行程 (D1–D8)" },
     map:       { icon: "🗺️", title: "江南世界地图 (按天分色)" },
     budget:    { icon: "💰", title: "金币预算 & 汇率算盘" },
+    ledger:    { icon: "🧾", title: "云端记账本 & AA 结算" },
     fx:        { icon: "💱", title: "现场汇率 & AA 速算器" },
     checklist: { icon: "✅", title: "行前预订与倒计时清单" },
     taxi:      { icon: "🚕", title: "离线双语打车闪卡 (12张)" },
@@ -784,6 +774,7 @@
     if (type === "itinerary") renderItinerarySheet();
     else if (type === "map") renderMapSheet();
     else if (type === "budget") renderBudgetSheet();
+    else if (type === "ledger") renderLedgerSheet();
     else if (type === "fx") renderFxSheet();
     else if (type === "checklist") renderChecklistSheet();
     else if (type === "taxi") renderTaxiSheet();
@@ -816,15 +807,6 @@
   document.getElementById("sheetExpandToggle").addEventListener("click", toggleExpand);
   document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); document.getElementById("addrModal").classList.remove("open"); } });
 
-  // Home Mom Mode Toggle
-  const homeMomBtn = document.getElementById("homeMomBtn");
-  homeMomBtn.addEventListener("click", () => {
-    momMode = !momMode;
-    document.body.classList.toggle("mom-mode", momMode);
-    homeMomBtn.classList.toggle("mom-on", momMode);
-    homeMomBtn.textContent = momMode ? "👵 妈妈护膝模式: 开 ✓" : "👵 妈妈护膝模式: 关";
-  });
-
   // ==================== SHEET RENDERERS ====================
   function renderItinerarySheet() {
     sheetBody.innerHTML = `
@@ -834,7 +816,6 @@
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
         <button type="button" class="px-btn" id="sheetExpandAll">📂 展开全部细节</button>
-        <button type="button" class="px-btn ${momMode ? "mom-on" : ""}" id="sheetMomBtn">${momMode ? "👵 护膝高亮: 开" : "👵 护膝高亮"}</button>
         <button type="button" class="px-btn gold" id="sheetPrintBtn">🖨️ 打印/PDF</button>
       </div>
       <div id="itinList">
@@ -848,23 +829,22 @@
               <div style="font-weight:900;color:var(--jade-dark);margin-bottom:2px;">${d.route}</div>
               <div>🎯 ${d.focus}</div>
             </div>
-            <div class="mom-banner">${d.momNote}</div>
             <div class="slot-list">
               ${d.slots.map(s => `
-                <div class="slot-item ${s.run ? "run-slot" : ""} ${s.mom ? "mom-highlight" : ""}">
+                <div class="slot-item ${s.run ? "run-slot" : ""}">
                   <div class="slot-time">${s.time}</div>
                   <div>
                     <div>${s.text}</div>
                     ${s.pills ? `<div class="hl-row">${s.pills.map(p => p.kw
                       ? `<a class="hl-pill hl-food" href="https://uri.amap.com/search?keyword=${encodeURIComponent(p.kw)}" target="_blank" rel="noopener">${p.text}</a>`
-                      : `<span class="hl-pill ${p.type === "dur" ? "hl-dur" : p.type === "mom" ? "hl-mom" : "hl-spot"}">${p.text}</span>`
+                      : `<span class="hl-pill ${p.type === "dur" ? "hl-dur" : "hl-spot"}">${p.text}</span>`
                     ).join("")}</div>` : ""}
                   </div>
                 </div>`).join("")}
             </div>
             ${d.photos.length ? `<div class="photo-strip">${d.photos.map(ph => `<div class="spot-card"><img class="spot-img" src="${ph.img}" alt="${ph.name}" data-fallback="${ph.fb}" /><div class="spot-body"><div class="spot-name">${ph.name}</div><div class="spot-desc">${ph.desc}</div></div></div>`).join("")}</div>` : ""}
             <details class="ext-box day-det"><summary>🚇 交通接驳 · 💰 ${d.budgetDay}</summary><div class="ext-content">${d.transport}</div></details>
-            <details class="ext-box day-det planb-det" ${momMode ? "open" : ""}><summary>🔄 备用方案 Plan B</summary><div class="ext-content">${d.planB}</div></details>
+            <details class="ext-box day-det planb-det"><summary>🔄 备用方案 Plan B</summary><div class="ext-content">${d.planB}</div></details>
           </div>`).join("")}
       </div>`;
     bindImgFallbacks(sheetBody);
@@ -882,12 +862,6 @@
       allOpen = !allOpen;
       sheetBody.querySelectorAll("details.day-det").forEach(d => d.open = allOpen);
       e.target.textContent = allOpen ? "📁 收起全部细节" : "📂 展开全部细节";
-    });
-    sheetBody.querySelector("#sheetMomBtn").addEventListener("click", e => {
-      homeMomBtn.click();
-      e.target.classList.toggle("mom-on", momMode);
-      e.target.textContent = momMode ? "👵 护膝高亮: 开" : "👵 护膝高亮";
-      sheetBody.querySelectorAll("details.planb-det").forEach(d => d.open = momMode);
     });
     sheetBody.querySelector("#sheetPrintBtn").addEventListener("click", () => {
       sheetBody.querySelectorAll("details.day-det").forEach(d => d.open = true);
@@ -989,6 +963,328 @@
     sheetBody.querySelector("#sPax").addEventListener("input", e => { budgetPax = Math.max(1, parseInt(e.target.value,10)||4); calc(); });
     sheetBody.querySelector("#sFx").addEventListener("input", e => { budgetFx = Math.max(0.5, parseFloat(e.target.value)||1.65); calc(); });
     calc();
+  }
+
+  // ==================== CLOUD LEDGER (SUPABASE) ====================
+  const SUPABASE_URL = "https://mztvdrlglttkstapmthb.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_ZkG8UjmJ8BGrTnQNfnPeRQ_ImS4XFFP";
+  const LEDGER_CACHE_KEY = "jiangnan_ledger_cache_v1";
+  const LEDGER_MEMBERS_KEY = "jiangnan_ledger_members_v1";
+  let ledgerRows = [];
+  let ledgerMembers = ["爸爸", "妈妈", "Patrick", "成员4"];
+  try {
+    const savedRows = JSON.parse(localStorage.getItem(LEDGER_CACHE_KEY) || "[]");
+    if (Array.isArray(savedRows)) ledgerRows = savedRows;
+    const savedMembers = JSON.parse(localStorage.getItem(LEDGER_MEMBERS_KEY) || "null");
+    if (Array.isArray(savedMembers) && savedMembers.length >= 2) ledgerMembers = savedMembers;
+  } catch (e) {}
+
+  function escHtml(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function toRmb(amount, currency) {
+    const val = Number(amount) || 0;
+    return currency === "MYR" ? val * budgetFx : val;
+  }
+
+  async function sbFetch(path, opts = {}) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+      ...opts,
+      headers: {
+        apikey: SUPABASE_KEY,
+        "Content-Type": "application/json",
+        ...(opts.headers || {})
+      }
+    });
+    if (!res.ok) {
+      const txt = await res.text().catch(() => "");
+      throw new Error(`HTTP ${res.status}: ${txt}`);
+    }
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
+  }
+
+  async function loadLedgerFromCloud() {
+    const data = await sbFetch("expenses?select=*&order=created_at.desc");
+    ledgerRows = Array.isArray(data) ? data : [];
+    try { localStorage.setItem(LEDGER_CACHE_KEY, JSON.stringify(ledgerRows)); } catch (e) {}
+    const badge = document.getElementById("tileLedgerBadge");
+    if (badge) badge.textContent = `${ledgerRows.length}笔`;
+    return ledgerRows;
+  }
+
+  function computeSettlement(rows) {
+    const paid = {}, owed = {};
+    const peopleSet = new Set(ledgerMembers);
+    rows.forEach(r => {
+      if (r.payer) peopleSet.add(r.payer);
+      if (Array.isArray(r.split_between)) r.split_between.forEach(p => p && peopleSet.add(p));
+    });
+    const people = [...peopleSet];
+    people.forEach(p => { paid[p] = 0; owed[p] = 0; });
+
+    rows.forEach(r => {
+      const rmb = toRmb(r.amount, r.currency);
+      if (r.payer) paid[r.payer] = (paid[r.payer] || 0) + rmb;
+      const split = (Array.isArray(r.split_between) && r.split_between.length) ? r.split_between : people;
+      const share = rmb / split.length;
+      split.forEach(p => { owed[p] = (owed[p] || 0) + share; });
+    });
+
+    const summary = people.map(p => ({ name: p, paid: paid[p], owed: owed[p], net: paid[p] - owed[p] }));
+    const debtors = summary.filter(s => s.net < -0.5).map(s => ({ name: s.name, amt: -s.net })).sort((a, b) => b.amt - a.amt);
+    const creditors = summary.filter(s => s.net > 0.5).map(s => ({ name: s.name, amt: s.net })).sort((a, b) => b.amt - a.amt);
+    const transfers = [];
+    let i = 0, j = 0;
+    while (i < debtors.length && j < creditors.length) {
+      const amt = Math.min(debtors[i].amt, creditors[j].amt);
+      if (amt >= 0.5) transfers.push({ from: debtors[i].name, to: creditors[j].name, rmb: amt });
+      debtors[i].amt -= amt;
+      creditors[j].amt -= amt;
+      if (debtors[i].amt < 0.5) i++;
+      if (creditors[j].amt < 0.5) j++;
+    }
+    return { summary, transfers };
+  }
+
+  function renderLedgerSheet() {
+    let filterDay = "ALL";
+    let statusText = "🔄 连接云端...";
+    let showMembersEditor = false;
+    const days = ["行前", "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"];
+    const cats = ["餐饮", "交通", "住宿", "门票", "购物", "其他"];
+    const methods = ["Alipay", "WeChat", "TNG", "现金", "刷卡"];
+
+    const draw = () => {
+      const filtered = filterDay === "ALL" ? ledgerRows : ledgerRows.filter(r => r.day === filterDay);
+      const totalRmb = ledgerRows.reduce((s, r) => s + toRmb(r.amount, r.currency), 0);
+      const totalMyr = totalRmb / budgetFx;
+      const { summary, transfers } = computeSettlement(ledgerRows);
+
+      sheetBody.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <span class="tile-badge" style="font-size:0.75rem;">${statusText}</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="px-btn" id="ldgMembersBtn" style="padding:4px 9px;font-size:0.75rem;">👥 成员名</button>
+            <button type="button" class="px-btn gold" id="ldgRefreshBtn" style="padding:4px 9px;font-size:0.75rem;">🔄 同步</button>
+          </div>
+        </div>
+
+        ${showMembersEditor ? `
+          <div class="px-card" style="background:var(--gold-light);">
+            <div style="font-size:0.8rem;font-weight:900;margin-bottom:6px;">👥 自定义同行成员（用逗号隔开）</div>
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="ldgMembersInput" class="px-input" style="font-size:0.85rem;" value="${escHtml(ledgerMembers.join(", "))}" />
+              <button type="button" class="px-btn active" id="ldgMembersSave">保存</button>
+            </div>
+          </div>` : ""}
+
+        <div class="kpi-row">
+          <div class="kpi-mini"><div class="kpi-mini-l">云端总花费</div><div class="kpi-mini-v">¥${Math.round(totalRmb).toLocaleString()}</div><div style="font-size:0.72rem;color:var(--jade-dark);font-weight:800;">RM ${Math.round(totalMyr).toLocaleString()}</div></div>
+          <div class="kpi-mini" style="background:var(--jade-light);"><div class="kpi-mini-l">已记账单</div><div class="kpi-mini-v">${ledgerRows.length} 笔</div><div style="font-size:0.72rem;color:var(--muted);">汇率 1:${budgetFx}</div></div>
+          <div class="kpi-mini" style="background:var(--sky-light);"><div class="kpi-mini-l">人均实花</div><div class="kpi-mini-v">RM ${Math.round(totalMyr / Math.max(1, ledgerMembers.length)).toLocaleString()}</div><div style="font-size:0.72rem;color:var(--muted);">¥${Math.round(totalRmb / Math.max(1, ledgerMembers.length)).toLocaleString()}</div></div>
+        </div>
+
+        <div class="px-card">
+          <div class="px-card-title">➕ 记一笔（实时同步到 4 人手机）</div>
+          <form id="ledgerForm" style="display:grid;gap:8px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label style="font-size:0.74rem;font-weight:800;">日期</label>
+                <select id="lgDay" class="px-input" style="font-size:0.85rem;padding:7px;">${days.map(d => `<option value="${d}" ${d === "D1" ? "selected" : ""}>${d}</option>`).join("")}</select>
+              </div>
+              <div>
+                <label style="font-size:0.74rem;font-weight:800;">分类</label>
+                <select id="lgCat" class="px-input" style="font-size:0.85rem;padding:7px;">${cats.map(c => `<option value="${c}">${c}</option>`).join("")}</select>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.74rem;font-weight:800;">项目名称</label>
+              <input type="text" id="lgTitle" class="px-input" placeholder="如：双塔市集蛋饼 / 滴滴六座 / 迪士尼门票" style="font-size:0.88rem;" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:8px;">
+              <div>
+                <label style="font-size:0.74rem;font-weight:800;">金额</label>
+                <input type="number" id="lgAmount" class="px-input" placeholder="0.00" step="0.01" min="0.01" style="font-size:0.9rem;" required />
+              </div>
+              <div>
+                <label style="font-size:0.74rem;font-weight:800;">币种</label>
+                <select id="lgCurr" class="px-input" style="font-size:0.85rem;padding:7px;"><option value="RMB">RMB (¥)</option><option value="MYR">MYR (RM)</option></select>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label style="font-size:0.74rem;font-weight:800;">谁付的钱</label>
+                <select id="lgPayer" class="px-input" style="font-size:0.85rem;padding:7px;">${ledgerMembers.map(m => `<option value="${escHtml(m)}">${escHtml(m)}</option>`).join("")}</select>
+              </div>
+              <div>
+                <label style="font-size:0.74rem;font-weight:800;">支付方式</label>
+                <select id="lgMethod" class="px-input" style="font-size:0.85rem;padding:7px;">${methods.map(m => `<option value="${m}">${m}</option>`).join("")}</select>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.74rem;font-weight:800;display:block;margin-bottom:4px;">参与分摊（默认全员 AA）</label>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                ${ledgerMembers.map(m => `<label style="display:inline-flex;align-items:center;gap:4px;font-size:0.82rem;font-weight:700;padding:4px 8px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;cursor:pointer;"><input type="checkbox" class="lg-split" value="${escHtml(m)}" checked />${escHtml(m)}</label>`).join("")}
+              </div>
+            </div>
+            <div>
+              <input type="text" id="lgNote" class="px-input" placeholder="备注（可选，如：含小费/已平分）" style="font-size:0.82rem;padding:7px;" />
+            </div>
+            <button type="submit" class="px-btn active" id="lgSubmitBtn" style="justify-content:center;padding:10px;">💾 保存到云端账本</button>
+          </form>
+        </div>
+
+        <div class="px-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <div class="px-card-title" style="margin-bottom:0;">⚖️ AA 自动结账</div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="px-btn gold" id="ldgCopyBtn" style="padding:4px 8px;font-size:0.74rem;">📋 复制汇总</button>
+              <button type="button" class="px-btn" id="ldgCsvBtn" style="padding:4px 8px;font-size:0.74rem;">📥 导出CSV</button>
+            </div>
+          </div>
+          ${transfers.length ? `
+            <div style="display:grid;gap:6px;margin-bottom:10px;">
+              ${transfers.map(t => `<div style="padding:8px 10px;border:2px solid var(--ink);border-radius:5px;background:var(--jade-light);font-size:0.84rem;font-weight:800;">💸 ${escHtml(t.from)} ➔ ${escHtml(t.to)}：<span style="color:var(--coral);">¥${t.rmb.toFixed(1)}</span> (RM ${(t.rmb / budgetFx).toFixed(1)})</div>`).join("")}
+            </div>` : `<div style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">目前无需转账，账目已平。</div>`}
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>成员</th><th>实付</th><th>应付</th><th>净额(正=应收)</th></tr></thead>
+              <tbody>
+                ${summary.map(s => `<tr><td><strong>${escHtml(s.name)}</strong></td><td>¥${s.paid.toFixed(0)}</td><td>¥${s.owed.toFixed(0)}</td><td style="font-weight:900;color:${s.net >= 0 ? "var(--jade-dark)" : "var(--coral)"};">${s.net >= 0 ? "+" : ""}¥${s.net.toFixed(0)} (RM ${(s.net / budgetFx).toFixed(0)})</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="px-card">
+          <div class="px-card-title">📜 账单明细 (${filtered.length}笔)</div>
+          <div class="day-switcher" id="ldgDayFilter">
+            <button type="button" class="day-chip ${filterDay === "ALL" ? "active" : ""}" data-f="ALL">全部</button>
+            ${days.map(d => `<button type="button" class="day-chip ${filterDay === d ? "active" : ""}" data-f="${d}">${d}</button>`).join("")}
+          </div>
+          ${filtered.length ? `<div style="display:grid;gap:8px;">${filtered.map(r => {
+            const rmb = toRmb(r.amount, r.currency);
+            const myr = rmb / budgetFx;
+            const splitTxt = (Array.isArray(r.split_between) && r.split_between.length) ? r.split_between.join("/") : "全员";
+            return `
+              <div style="padding:10px;border:2px solid var(--ink);border-radius:5px;background:#fff;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+                <div style="flex:1;">
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:3px;">
+                    <span class="tile-badge" style="background:var(--soft);">${escHtml(r.day)}</span>
+                    <span class="tile-badge" style="background:var(--gold-light);">${escHtml(r.category)}</span>
+                    <strong style="font-size:0.9rem;">${escHtml(r.title)}</strong>
+                  </div>
+                  <div style="font-size:0.76rem;color:var(--muted);">
+                    💳 <strong>${escHtml(r.payer)}</strong> 用 <strong>${escHtml(r.pay_method)}</strong> 付 · 分摊：${escHtml(splitTxt)}
+                    ${r.note ? `<br>📝 ${escHtml(r.note)}` : ""}
+                  </div>
+                </div>
+                <div style="text-align:right;white-space:nowrap;">
+                  <div style="font-weight:900;font-size:0.92rem;color:var(--ink);">${r.currency === "MYR" ? "RM " : "¥"}${Number(r.amount).toFixed(2)}</div>
+                  <div style="font-size:0.72rem;color:var(--jade-dark);font-weight:700;">${r.currency === "MYR" ? `≈ ¥${rmb.toFixed(0)}` : `≈ RM ${myr.toFixed(1)}`}</div>
+                  <button type="button" class="px-btn lg-del" data-id="${escHtml(r.id)}" style="margin-top:4px;padding:2px 7px;font-size:0.7rem;background:var(--coral-light);">删除</button>
+                </div>
+              </div>`;
+          }).join("")}</div>` : `<div style="font-size:0.82rem;color:var(--muted);text-align:center;padding:16px 0;">还没有账单记录，在上方记第一笔吧！</div>`}
+        </div>`;
+
+      sheetBody.querySelector("#ldgMembersBtn").addEventListener("click", () => { showMembersEditor = !showMembersEditor; draw(); });
+      sheetBody.querySelector("#ldgMembersSave")?.addEventListener("click", () => {
+        const raw = sheetBody.querySelector("#ldgMembersInput").value;
+        const arr = raw.split(/[,，、\s]+/).map(x => x.trim()).filter(Boolean);
+        if (arr.length >= 2) {
+          ledgerMembers = [...new Set(arr)];
+          try { localStorage.setItem(LEDGER_MEMBERS_KEY, JSON.stringify(ledgerMembers)); } catch (e) {}
+          showMembersEditor = false;
+          draw();
+        }
+      });
+      sheetBody.querySelector("#ldgRefreshBtn").addEventListener("click", async () => {
+        statusText = "🔄 同步中..."; draw();
+        try { await loadLedgerFromCloud(); statusText = "🟢 云端已同步"; } catch (e) { statusText = "🟠 离线缓存模式"; }
+        draw();
+      });
+      sheetBody.querySelectorAll("#ldgDayFilter .day-chip").forEach(b => b.addEventListener("click", () => {
+        filterDay = b.dataset.f; draw();
+      }));
+
+      sheetBody.querySelector("#ledgerForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const btn = sheetBody.querySelector("#lgSubmitBtn");
+        const title = sheetBody.querySelector("#lgTitle").value.trim();
+        const amount = parseFloat(sheetBody.querySelector("#lgAmount").value);
+        if (!title || !(amount > 0)) return;
+        const split = [...sheetBody.querySelectorAll(".lg-split:checked")].map(cb => cb.value);
+        const payload = {
+          day: sheetBody.querySelector("#lgDay").value,
+          category: sheetBody.querySelector("#lgCat").value,
+          title,
+          amount: Number(amount.toFixed(2)),
+          currency: sheetBody.querySelector("#lgCurr").value,
+          payer: sheetBody.querySelector("#lgPayer").value,
+          pay_method: sheetBody.querySelector("#lgMethod").value,
+          split_between: split.length ? split : ledgerMembers,
+          note: sheetBody.querySelector("#lgNote").value.trim()
+        };
+        btn.disabled = true; btn.textContent = "⏳ 保存中...";
+        try {
+          await sbFetch("expenses", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(payload) });
+          await loadLedgerFromCloud();
+          statusText = "🟢 已保存到云端 ✓";
+          draw();
+        } catch (err) {
+          alert("保存失败（请检查网络）：" + err.message);
+          btn.disabled = false; btn.textContent = "💾 保存到云端账本";
+        }
+      });
+
+      sheetBody.querySelectorAll(".lg-del").forEach(b => b.addEventListener("click", async () => {
+        if (!confirm("确定删除这条云端账单吗？")) return;
+        b.disabled = true; b.textContent = "...";
+        try {
+          await sbFetch(`expenses?id=eq.${encodeURIComponent(b.dataset.id)}`, { method: "DELETE" });
+          await loadLedgerFromCloud();
+          statusText = "🟢 已删除并同步";
+          draw();
+        } catch (err) {
+          alert("删除失败：" + err.message);
+          b.disabled = false; b.textContent = "删除";
+        }
+      }));
+
+      sheetBody.querySelector("#ldgCopyBtn").addEventListener("click", e => {
+        const lines = [
+          `【江南慢旅账单汇总】共 ${ledgerRows.length} 笔`,
+          `总花费：¥${Math.round(totalRmb)} (≈ RM ${Math.round(totalMyr)}，汇率 1:${budgetFx})`,
+          "",
+          "⚖️ AA 转账建议：",
+          ...(transfers.length ? transfers.map(t => `- ${t.from} ➔ ${t.to}：¥${t.rmb.toFixed(1)} (RM ${(t.rmb / budgetFx).toFixed(1)})`) : ["- 账目已平，无需转账"])
+        ];
+        navigator.clipboard?.writeText(lines.join("\n")).catch(() => {});
+        e.target.textContent = "已复制 ✓";
+        setTimeout(() => e.target.textContent = "📋 复制汇总", 1400);
+      });
+
+      sheetBody.querySelector("#ldgCsvBtn").addEventListener("click", () => {
+        const header = ["日期", "分类", "项目", "金额", "币种", "折合RMB", "付款人", "支付方式", "分摊人", "备注"];
+        const csvRows = [header, ...ledgerRows.map(r => [
+          r.day, r.category, r.title, r.amount, r.currency, toRmb(r.amount, r.currency).toFixed(2),
+          r.payer, r.pay_method, (r.split_between || []).join("/"), r.note || ""
+        ])].map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        const blob = new Blob(["\ufeff" + csvRows], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "jiangnan-trip-expenses.csv";
+        a.click();
+      });
+    };
+
+    draw();
+    loadLedgerFromCloud()
+      .then(() => { statusText = "🟢 云端已同步"; draw(); })
+      .catch(() => { statusText = "🟠 离线缓存模式"; draw(); });
   }
 
   function renderFxSheet() {
