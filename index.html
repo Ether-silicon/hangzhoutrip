@@ -529,16 +529,18 @@
   const itineraryData = [
     {
       id: "d1", chip: "D1 抵杭", title: "D1 · 02/25 (四) · 吉隆坡 → 杭州落地",
-      meta: "🌙 20:55 落地 (HJ8678)", badge: "全平地",
-      route: "🧭 萧山机场 T4 ➔ 19号线/六座滴滴 ➔ 杭州东站酒店",
-      focus: "夜航落地直接住高铁站旁，养足精神。",
+      meta: "🌙 20:55 落地 (HJ8678)", badge: "已订酒店",
+      route: "🧭 萧山机场 T4 ➔ 地铁19号线(往火车西站/苕溪) ➔ 火车东站(东广场) ➔ 东宁路 ➔ 锦江都城",
+      focus: "已预订 JinJang Metropolo Hangzhou Hotel East Station（RM 264.60 · Yoong Sin 付 · 2027-02-24 12:00 前免费取消）。",
       slots: [
-        { time: "20:55–22:45", text: "落地萧山机场 → 清关取行李 → 入住<strong>杭州东站东广场亚朵/全季</strong>。", pills: [{ type: "food", text: "🍜 免费深夜暖胃粥", kw: "杭州东站东广场亚朵酒店" }] }
+        { time: "20:55–21:40", text: "<strong>① 落地 T4 → 走到地铁 19 号线：</strong>清关取行李出 T4 国际到达口 → 跟随头顶<strong>「地铁 / 交通中心 GTC」</strong>指示牌走室内连廊（平地有自动步道，步行 5–8 分钟）→ 下到 GTC 地下二层进站。", pills: [{ type: "dur", text: "⏱️ 步行 5-8分" }] },
+        { time: "21:40–22:15", text: "<strong>② 乘 19 号线（机场快线）：</strong>刷 Alipay「杭州地铁乘车码」进站（¥7/人）→ 认准<strong>往「火车西站 / 苕溪」方向</strong> → 坐 3 站（永盛路 → 御道 → <strong>火车东站·东广场</strong>），约 25–30 分钟直达（末班约 23:14）。", pills: [{ type: "spot", text: "🚇 19号线 3站直达" }] },
+        { time: "22:15–22:40", text: "<strong>③ 东广场 → 锦江都城酒店（杭州火车东站店）：</strong>从<strong>东广场出站口</strong>上地面，沿<strong>东宁路</strong>步行（约 10–12 分钟）或带 4 箱直接打起步价短途车（3–5 分钟，约 ¥12–15）直达酒店办理入住。", pills: [{ type: "food", text: "📍 导航去锦江都城", kw: "锦江都城酒店杭州火车东站店" }] }
       ],
       photos: [],
-      transport: "① 地铁19号线 23分钟直达东站（¥7/人，<strong>末班 23:14</strong>）；② GTC 夜间大巴 23:40–01:50（¥40/人）；③ 滴滴六座约 ¥120–140/车。",
-      budgetDay: "住宿2间 ¥500 + 接驳 ¥130 ≈ ¥630",
-      planB: "若航班延误超 23:14，改乘 GTC 一楼夜间大巴或滴滴六座。"
+      transport: "<strong>🚇 地铁19号线导航：</strong>萧山国际机场站（往火车西站/苕溪方向）→ 3站直达火车东站（东广场），约25–30分钟（¥7/人，末班约23:14），出站沿东宁路步行或起步价短途车。<br><strong>🚕 备选：</strong>若航班延误超 23:14，改乘 GTC 一楼夜间大巴或滴滴六座（约 ¥120–140/车）。",
+      budgetDay: "住宿已付 RM 264.60 (Yoong Sin) + 19号线 ¥28 + 短途车 ¥15",
+      planB: "⏰ <strong>免费取消提醒：</strong>JinJang Metropolo 需在 <strong>2027-02-24 12:00</strong> 前取消，可在「行前清单」一键加入手机日历提醒。若航班延误超 23:14，直接叫滴滴六座赴酒店。"
     },
     {
       id: "d2", chip: "D2 苏州", title: "D2 · 02/26 (五) · 杭州东 → 苏州 · 双塔/平江/金鸡湖",
@@ -673,7 +675,7 @@
   ];
 
   const taxiCardsData = [
-    { zh: "杭州东站东广场亚朵酒店", en: "Atour Hotel Hangzhou East Station", addr: "杭州市上城区天城路 / 火车东站东广场", metro: "地铁1/4/6/19号线 火车东站(东广场)" },
+    { zh: "锦江都城酒店（杭州火车东站店）", en: "JinJang Metropolo Hangzhou Hotel East Station", addr: "杭州市上城区东宁路（近火车东站东广场）", metro: "地铁19号线 火车东站(东广场) 出站沿东宁路步行或短途车" },
     { zh: "杭州一飞酒店", en: "Hangzhou Yifei Hotel", addr: "杭州市中心（近高端商场与西湖）", metro: "近地铁1号线 龙翔桥 / 凤起路站" },
     { zh: "杭州萧山国际机场凯悦嘉轩酒店", en: "Hyatt Place Hangzhou Airport (T4)", addr: "杭州市萧山区萧山国际机场 T4 交通中心", metro: "地铁1/7/19号线 萧山国际机场站 直连" },
     { zh: "小河直街历史文化街区", en: "Xiaohe Historic Street & Park", addr: "杭州市拱墅区小河直街（运河畔）", metro: "地铁10号线 北大桥站 步行10分" },
@@ -688,7 +690,8 @@
   ];
 
   const hotelsData = [
-    { tag: "D1/D6 杭州", name: "杭州一飞酒店 / 地铁全季·亚朵", price: "¥430 (~RM260)", desc: "一飞带 LED 化妆镜、智能马桶、胶囊咖啡机与机器人送外卖；全季/亚朵直通1/19号线。", kw: "杭州一飞酒店" },
+    { tag: "✅ D1 已预订", name: "锦江都城酒店 · 杭州火车东站店 (JinJang Metropolo)", price: "RM 264.60 (已付)", desc: "Yoong Sin 已付；2027-02-24 12:00 前免费取消。19号线火车东站(东广场)出站沿东宁路即达。", kw: "锦江都城酒店杭州火车东站店" },
+    { tag: "D6 杭州推荐", name: "杭州一飞酒店 / 地铁全季·亚朵", price: "¥430 (~RM260)", desc: "一飞带 LED 化妆镜、智能马桶、胶囊咖啡机与机器人送外卖；全季/亚朵直通1/19号线。", kw: "杭州一飞酒店" },
     { tag: "杭州古风备选", name: "西月龙庄 / 杭州君悦酒店", price: "¥800–1,400", desc: "西月龙庄带观景茶台庭院；高预算看一线西湖景选1号线龙翔桥旁君悦。", kw: "杭州西月龙庄" },
     { tag: "D2–D3 苏州", name: "观前/平江路地铁口酒店 (或南园宾馆)", price: "¥380–650", desc: "近1号线临顿路/相门站，步行达双塔市集与平江路；南园宾馆自带古典园林。", kw: "苏州平江路亚朵酒店" },
     { tag: "D4–D5 上海", name: "南京路步行街酒店 (或徐汇交大)", price: "¥480–750", desc: "步行3分到2/10号线地铁口、15分到外滩与沈大成；迪士尼回程叫六座滴滴。", kw: "上海南京东路全季酒店" },
@@ -727,7 +730,8 @@
   let budgetTier = "comfort", budgetPax = 4, budgetFx = 1.65;
   const CHK_STATE_KEY = "jiangnan_chk_state_v2", CHK_CUSTOM_KEY = "jiangnan_chk_custom_v2";
   const defaultChecklist = [
-    { id: "c1", due: "2027-01-25 (提前30天)", text: "🏨 预订全部 7 晚住宿（每晚 2 间房，确认取消政策）" },
+    { id: "c0", due: "2027-02-24 12:00 截止", text: "🔔 D1酒店免费取消最后期限：JinJang Metropolo Hangzhou East Station (RM 264.60 · Yoong Sin 已付)" },
+    { id: "c1", due: "2027-01-25 (提前30天)", text: "🏨 预订剩余 6 晚住宿（D1已定，确认其余酒店取消政策）" },
     { id: "c2", due: "2027-02-05 (提前20天)", text: "🏰 购买 03/01 (周一) 上海迪士尼 4 人门票并绑定证件" },
     { id: "c3", due: "2027-02-11 (提前14天)", text: "🚄 12306 绑定 4 本护照，抢 3 程高铁票（杭→苏/苏→沪/沪→桐乡）" },
     { id: "c4", due: "2027-02-18 (提前7天)", text: "🏛️ 官方小程序预约「苏州博物馆（本馆）」门票" },
@@ -910,7 +914,7 @@
       L.polyline([[30.2910,120.2130],[31.3302,120.6105],[31.1940,121.3205],[30.6315,120.5565],[30.7460,120.4900],[30.2565,120.1650],[30.2369,120.4344]], { color: "#d95368", weight: 3, dashArray: "7,7" }).addTo(activeMapObj);
 
       const pins = [
-        [30.2915,120.2165,"#1e3531","🏨","D1 杭州东站亚朵","地铁19号线直达","杭州东站东广场亚朵酒店"],
+        [30.2915,120.2195,"#1e3531","🏨","D1 锦江都城·杭州火车东站店","已订 RM264.60 · 19号线东广场沿东宁路","锦江都城酒店杭州火车东站店"],
         [31.3075,120.6315,"#26877b","2","D2 苏州双塔市集","蛋饼/麻糬","苏州双塔市集"],
         [31.3168,120.6335,"#26877b","2","D2 苏州平江路","手摇船/梅花糕","苏州平江路"],
         [31.3175,120.5855,"#26877b","3","D3 苏州西园寺","¥5门票+素面撸猫","苏州西园寺"],
@@ -1461,10 +1465,85 @@
     run();
   }
 
+  // ==================== CANCELLATION REMINDERS (.ICS + WEB NOTIFY) ====================
+  const CANCEL_DEADLINE_ISO = "2027-02-24T12:00:00+08:00";
+  function getCancelCountdown() {
+    const diffMs = new Date(CANCEL_DEADLINE_ISO).getTime() - Date.now();
+    if (diffMs <= 0) return { passed: true, text: "已过免费取消时间" };
+    const days = Math.floor(diffMs / 86400000);
+    const hrs = Math.floor((diffMs % 86400000) / 3600000);
+    return { passed: false, days, text: days > 0 ? `还剩 ${days} 天 ${hrs} 小时` : `仅剩 ${hrs} 小时！` };
+  }
+
+  function downloadCancelIcs() {
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//JiangnanTrip//HotelReminder//ZH",
+      "BEGIN:VEVENT",
+      "UID:d1-jinjang-metropolo-cancel@jiangnantrip",
+      "DTSTAMP:20261219T000000Z",
+      "DTSTART:20270224T040000Z",
+      "DTEND:20270224T043000Z",
+      "SUMMARY:⚠️ 免费取消截止：JinJang Metropolo 杭州东站酒店 (RM 264.60)",
+      "DESCRIPTION:D1 杭州酒店 JinJang Metropolo Hangzhou Hotel East Station 免费取消截止时间 2027-02-24 12:00 (GMT+8)。付款人：Yoong Sin，总价 RM 264.60。如行程有变请在此时间前取消！",
+      "BEGIN:VALARM",
+      "TRIGGER:-P1D",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:明天 12:00 是 JinJang Metropolo 杭州酒店免费取消截止时间！",
+      "END:VALARM",
+      "BEGIN:VALARM",
+      "TRIGGER:-PT2H",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:2小时后 (12:00) 是 JinJang Metropolo 杭州酒店免费取消截止时间！",
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "D1-JinJang-Metropolo-Cancel-Reminder.ics";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  async function enableCancelWebNotify(btn) {
+    if (!("Notification" in window)) {
+      alert("当前浏览器不支持网页推送，请直接点击「📅 加入手机日历提醒」，iPhone/Android 会准时系统弹窗提醒！");
+      return;
+    }
+    const perm = await Notification.requestPermission();
+    if (perm === "granted") {
+      try { localStorage.setItem("jiangnan_cancel_notify", "1"); } catch (e) {}
+      const cd = getCancelCountdown();
+      new Notification("🔔 已开启杭州酒店取消提醒", {
+        body: `JinJang Metropolo 免费取消截止：2027-02-24 12:00（${cd.text}）`
+      });
+      if (btn) btn.textContent = "🔔 网页提醒已开 ✓";
+    } else {
+      alert("未授予通知权限，建议使用「📅 加入手机日历提醒」更稳妥！");
+    }
+  }
+
   function renderChecklistSheet() {
     const draw = () => {
       const all = [...defaultChecklist, ...customItems];
+      const cd = getCancelCountdown();
+      const notifyOn = localStorage.getItem("jiangnan_cancel_notify") === "1" && ("Notification" in window) && Notification.permission === "granted";
       sheetBody.innerHTML = `
+        <div class="px-card" style="background:var(--gold-light);border-color:var(--coral);">
+          <div style="font-weight:900;font-size:0.92rem;margin-bottom:4px;">🔔 酒店免费取消倒计时提醒</div>
+          <div style="font-size:0.8rem;line-height:1.5;margin-bottom:8px;">
+            <strong>JinJang Metropolo Hangzhou East Station</strong>（RM 264.60 · Yoong Sin 付）<br>
+            ⏰ 截止：<strong>2027-02-24 12:00</strong> · <span style="color:var(--coral);font-weight:900;">${cd.text}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="px-btn active" id="addCalRemindBtn" style="padding:6px 10px;font-size:0.78rem;">📅 加入手机日历提醒 (提前1天+2小时)</button>
+            <button type="button" class="px-btn" id="webNotifyBtn" style="padding:6px 10px;font-size:0.78rem;">${notifyOn ? "🔔 网页提醒已开 ✓" : "🔔 开启网页通知"}</button>
+          </div>
+        </div>
         <div class="px-card">
           <div class="chk-list">${all.map(i => `
             <div class="chk-item ${chkState[i.id]?"done":""}">
@@ -1476,11 +1555,13 @@
             </div>`).join("")}
           </div>
           <div style="display:flex;gap:6px;margin-top:12px;">
-            <input type="text" id="newChk" class="px-input" placeholder="添加自定义待办/行李..." style="font-size:0.84rem;" />
+            <input type="text" id="newChk" class="px-input" placeholder="添加自定义待办/行李..." />
             <button type="button" class="px-btn active" id="addChk">＋添加</button>
           </div>
           <div style="margin-top:10px;text-align:right;"><button type="button" class="px-btn" id="rstChk">恢复默认</button></div>
         </div>`;
+      sheetBody.querySelector("#addCalRemindBtn").addEventListener("click", downloadCancelIcs);
+      sheetBody.querySelector("#webNotifyBtn").addEventListener("click", e => enableCancelWebNotify(e.target));
       sheetBody.querySelectorAll("input[type=checkbox]").forEach(cb => cb.addEventListener("change", () => {
         chkState[cb.dataset.id] = cb.checked;
         try { localStorage.setItem(CHK_STATE_KEY, JSON.stringify(chkState)); } catch (e) {}
