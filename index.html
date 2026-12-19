@@ -363,6 +363,26 @@
     .chart-fill { height: 100%; transition: width 0.25s ease; }
     .chart-fill.conf { background: var(--jade); }
     .chart-fill.est  { background: var(--gold); }
+
+    /* Dynamic TODAY Banner */
+    .today-banner {
+      background: var(--paper); border: 3px solid var(--ink);
+      box-shadow: var(--px-shadow); border-radius: 7px;
+      padding: 13px 14px; margin-bottom: 16px;
+      max-width: 100%; overflow: hidden;
+    }
+    .today-banner.is-trip { background: var(--gold-light); border-color: var(--ink); }
+    .today-banner.is-done { background: var(--sage-light); }
+    .today-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--coral); color: #fff; font-size: 0.7rem; font-weight: 900;
+      padding: 2px 7px; border: 1.5px solid var(--ink); border-radius: 4px;
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+    .day-block.is-today-card {
+      border: 3px solid var(--coral);
+      box-shadow: 4px 4px 0 var(--coral);
+    }
     .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .kpi-mini {
       border: 2px solid var(--ink); border-radius: 5px; padding: 9px 8px; background: var(--gold-light); text-align: center;
@@ -460,6 +480,9 @@
     <button type="button" class="px-btn" onclick="openSheet('taxi')">🚕 给司机看地址</button>
     <button type="button" class="px-btn" onclick="openSheet('fx')">💱 算汇率</button>
   </div>
+
+  <!-- Dynamic Today / Countdown Banner (above SELECT MODULE) -->
+  <section class="today-banner" id="todayBanner"></section>
 
   <!-- Home Launcher: N Row x 2 Column Grid -->
   <div class="home-section-label px-font">▶ SELECT MODULE (点击任一卡片从底部滑出详情)</div>
@@ -631,6 +654,101 @@
 </div>
 
 <script>
+  // ==================== SINGLE SOURCE OF TRUTH: DATES & CONFIRMED HOTELS ====================
+  const TRIP_DATE_MAP = {
+    d1: "2027-02-25",
+    d2: "2027-02-26",
+    d3: "2027-02-27",
+    d4: "2027-02-28",
+    d5: "2027-03-01",
+    d6: "2027-03-02",
+    d7: "2027-03-03",
+    d8: "2027-03-04"
+  };
+
+  const CONFIRMED_HOTELS = [
+    {
+      id: "hangzhou-jinjang",
+      days: ["d1"],
+      tag: "✅ D1 已预订",
+      stayLabel: "02/25–02/26 · 1晚2房",
+      name: "Metropolo Jinjiang · 锦江都城杭州东站店",
+      zh: "锦江都城酒店（杭州火车东站店）",
+      en: "Metropolo Jinjiang Hotel Hangzhou East Station",
+      addr: "杭州市上城区东宁路 553 号",
+      metro: "地铁19号线 火车东站(东广场) / 机场打车约31分(26.8km)",
+      priceMyr: 264.60,
+      cancelLabel: "2027-02-24 12:00",
+      cancelIso: "2027-02-24T12:00:00+08:00",
+      dtStartUtc: "20270224T040000Z",
+      dtEndUtc: "20270224T043000Z",
+      fileName: "D1-JinJang-Metropolo-Cancel-Reminder.ics",
+      kw: "锦江都城酒店杭州火车东站店 东宁路553号",
+      desc: "东宁路 553 号 · 晚9点后可打车(31分/26.8km)或19号线直达东广场。"
+    },
+    {
+      id: "suzhou-alley",
+      days: ["d2", "d3"],
+      tag: "✅ D2–D3 已预订",
+      stayLabel: "02/26–02/28 · 2晚2房",
+      name: "Alley Sunshine Hotel · 巷子里的阳光民宿",
+      zh: "白塔东路平江路北入口（巷子里的阳光民宿）",
+      en: "Alley Sunshine Hotel (Pingjiang Rd North Entrance)",
+      addr: "苏州市姑苏区平江路 252-1 号（打车定位白塔东路平江路北入口！）",
+      metro: "⚠️ 出租车进不去巷子，北入口下车再拉箱入巷",
+      priceMyr: 565.00,
+      cancelLabel: "2027-02-12 12:00",
+      cancelIso: "2027-02-12T12:00:00+08:00",
+      dtStartUtc: "20270212T040000Z",
+      dtEndUtc: "20270212T043000Z",
+      fileName: "D2-D3-Alley-Sunshine-Cancel-Reminder.ics",
+      kw: "白塔东路平江路北入口 苏州",
+      desc: "平江路 252-1 号（白塔东路平江路北入口东侧巷内）· 打车务必定位北入口！"
+    },
+    {
+      id: "shanghai-homeinn",
+      days: ["d4", "d5"],
+      tag: "✅ D4–D5 已预订",
+      stayLabel: "02/28–03/02 · 2晚2房",
+      name: "Homeinn Selected · 如家商旅(金标)外滩南京路店",
+      zh: "如家商旅（金标）上海外滩南京路步行街地铁站店",
+      en: "Homeinn Selected (Beijing East Rd No.471)",
+      addr: "上海市黄浦区北京东路 471 号",
+      metro: "地铁2/10号线 南京东路站 步行~500m(8分) · 外滩15分",
+      priceMyr: 755.62,
+      cancelLabel: "2027-02-28 18:00",
+      cancelIso: "2027-02-28T18:00:00+08:00",
+      dtStartUtc: "20270228T100000Z",
+      dtEndUtc: "20270228T103000Z",
+      fileName: "D4-D5-Homeinn-Shanghai-Cancel-Reminder.ics",
+      kw: "如家商旅金标上海外滩南京路步行街地铁站店 北京东路471号",
+      desc: "北京东路 471 号 · 距2/10号线南京东路站~500m(8分)，步行外滩15分。"
+    },
+    {
+      id: "hangzhou-haoyi",
+      days: ["d6", "d7"],
+      tag: "✅ D6–D7 已预订",
+      stayLabel: "03/02–03/04 · 2晚2房",
+      name: "Haoyi Hotel · 皓颐酒店(西湖湖滨南宋御街店)",
+      zh: "皓颐酒店（杭州西湖湖滨南宋御街店）",
+      en: "Haoyi Hotel (West Lake Southern Song Imperial St)",
+      addr: "杭州市上城区中山中路 190 号",
+      metro: "地铁1号线 定安路/龙翔桥站 · 西湖东岸打车5–10分",
+      priceMyr: 515.72,
+      cancelLabel: "2027-03-02 18:00",
+      cancelIso: "2027-03-02T18:00:00+08:00",
+      dtStartUtc: "20270302T100000Z",
+      dtEndUtc: "20270302T103000Z",
+      fileName: "D6-D7-Haoyi-WestLake-Cancel-Reminder.ics",
+      kw: "皓颐酒店杭州西湖湖滨南宋御街店 中山中路190号",
+      desc: "中山中路 190 号 · 步行西湖东岸20–25分，打车5–10分。"
+    }
+  ];
+
+  function getHotelForDay(dayId) {
+    return CONFIRMED_HOTELS.find(h => h.days.includes(dayId)) || null;
+  }
+
   // ==================== DATA ====================
   const itineraryData = [
     {
@@ -788,28 +906,19 @@
     }
   ];
 
-  const taxiCardsData = [
-    { zh: "锦江都城酒店（杭州火车东站店）", en: "Metropolo Jinjiang Hotel Hangzhou East Station", addr: "杭州市上城区东宁路 553 号（D1 已订）", metro: "地铁19号线 火车东站(东广场) / 机场打车约31分(26.8km)" },
-    { zh: "皓颐酒店（杭州西湖湖滨南宋御街店）", en: "Haoyi Hotel (West Lake Southern Song Imperial St)", addr: "杭州市上城区中山中路 190 号（D6–D7 已订）", metro: "地铁1号线 定安路/龙翔桥站 · 西湖东岸打车5–10分" },
+  const TAXI_SPOTS_DATA = [
     { zh: "杭州萧山国际机场 T4 航站楼出发层", en: "Hangzhou Xiaoshan Int'l Airport T4 Departures", addr: "杭州市萧山区萧山国际机场 T4 出发层（D8返程）", metro: "03/04 06:00 预约滴滴六座 35–40 分钟直达" },
     { zh: "小河直街历史文化街区", en: "Xiaohe Historic Street & Park", addr: "杭州市拱墅区小河直街（运河畔）", metro: "地铁10号线 北大桥站 步行10分" },
     { zh: "南宋德寿宫遗址博物馆", en: "Deshou Palace Museum", addr: "杭州市上城区望江路228号", metro: "皓颐酒店步行~12分 / 地铁5/7号线江城路站" },
     { zh: "苏州站（火车站）", en: "Suzhou Railway Station", addr: "苏州市姑苏区苏站路27号（非苏州北站！）", metro: "地铁2/4号线 苏州火车站" },
-    { zh: "白塔东路平江路北入口（巷子里的阳光民宿）", en: "Alley Sunshine Hotel (Pingjiang Rd North Entrance)", addr: "苏州市姑苏区平江路 252-1 号（打车定位白塔东路平江路北入口！）", metro: "⚠️ 出租车进不去巷子，北入口下车再拉箱入巷" },
     { zh: "苏州双塔市集 / 平江路", en: "Shuangta Market & Pingjiang Rd", addr: "苏州市姑苏区石匠弄2号 / 平江路", metro: "地铁1号线 临顿路站 / 相门站" },
     { zh: "苏州西园寺", en: "Xiyuan Temple Suzhou", addr: "苏州市姑苏区留园路西园弄18号", metro: "地铁2号线 石路站 转短途滴滴" },
     { zh: "上海虹桥火车站", en: "Shanghai Hongqiao Station", addr: "上海市闵行区申贵路1500号（≠浦东机场！）", metro: "站内直转地铁2/10号线直达南京东路站" },
-    { zh: "如家商旅（金标）上海外滩南京路步行街地铁站店", en: "Homeinn Selected (Beijing East Rd No.471)", addr: "上海市黄浦区北京东路 471 号（D4–D5 已订）", metro: "地铁2/10号线 南京东路站 步行~500m(8分) · 外滩15分" },
     { zh: "上海南京东路步行街 / 沈大成", en: "Nanjing East Rd & Shen Dacheng", addr: "上海市黄浦区南京东路636号", metro: "地铁2/10号线 南京东路站" },
     { zh: "上海迪士尼度假区（落客区）", en: "Shanghai Disneyland Drop-off", addr: "上海市浦东新区川沙新镇黄赵路310号", metro: "10转11号线(60–70分) / 酒店打车34.7km(43分)" }
   ];
-
-  const hotelsData = [
-    { tag: "✅ D1 已预订", name: "Metropolo Jinjiang · 锦江都城杭州东站店", price: "RM 264.60 (1晚2房)", desc: "东宁路 553 号 · 02/25–02/26 · 免费取消 2027-02-24 12:00。晚9点后可打车(31分/26.8km)或19号线直达东广场。", kw: "锦江都城酒店杭州火车东站店 东宁路553号" },
-    { tag: "✅ D2–D3 已预订", name: "Alley Sunshine Hotel · 巷子里的阳光民宿", price: "RM 565.00 (2晚2房)", desc: "平江路 252-1 号（白塔东路平江路北入口东侧巷内）· 免费取消 2027-02-12 12:00。打车务必定位北入口！", kw: "白塔东路平江路北入口 苏州" },
-    { tag: "✅ D4–D5 已预订", name: "Homeinn Selected · 如家商旅(金标)外滩南京路店", price: "RM 755.62 (2晚2房)", desc: "北京东路 471 号 · 02/28–03/02 · 免费取消 2027-02-28 18:00。距2/10号线南京东路站~500m(8分)，步行外滩15分。", kw: "如家商旅金标上海外滩南京路步行街地铁站店 北京东路471号" },
-    { tag: "✅ D6–D7 已预订", name: "Haoyi Hotel · 皓颐酒店(西湖湖滨南宋御街店)", price: "RM 515.72 (2晚2房)", desc: "中山中路 190 号 · 03/02–03/04 · 免费取消 2027-03-02 18:00。步行西湖东岸20–25分，打车5–10分。", kw: "皓颐酒店杭州西湖湖滨南宋御街店 中山中路190号" }
-  ];
+  const taxiCardsData = [...CONFIRMED_HOTELS, ...TAXI_SPOTS_DATA];
+  const hotelsData = CONFIRMED_HOTELS;
 
   const foodData = [
     { name: "1. 杭州 · 阿饼师傅拌川 & 爆炸拌汤", desc: "猛火锅气火焰猪肝拌川、炸鳝鱼浸原汤爆炸拌汤。", img: "https://commons.wikimedia.org/wiki/Special:FilePath/ChineseNoodles.jpg?width=640", kw: "阿饼师傅杭州" },
@@ -859,12 +968,7 @@
 
   const BUDGET_CONFIRMED_CONFIG = {
     flightsMyr: 3864.00,
-    hotels: [
-      { label: "D1 杭州 · 锦江都城(东宁路553号)", myr: 264.60 },
-      { label: "D2–D3 苏州 · Alley Sunshine(平江路252-1号)", myr: 565.00 },
-      { label: "D4–D5 上海 · Homeinn Selected(北京东路471号)", myr: 755.62 },
-      { label: "D6–D7 杭州西湖 · Haoyi Hotel(中山中路190号)", myr: 515.72 }
-    ]
+    hotels: CONFIRMED_HOTELS.map(h => ({ label: `${h.name} (${h.stayLabel})`, myr: h.priceMyr }))
   };
 
   function computeBudgetBreakdown() {
@@ -931,7 +1035,7 @@
   };
 
   let currentSheetType = null;
-  function openSheet(type) {
+  function openSheet(type, opts = {}) {
     currentSheetType = type;
     const meta = sheetMeta[type] || sheetMeta.itinerary;
     document.getElementById("sheetIcon").textContent = meta.icon;
@@ -941,13 +1045,13 @@
 
     if (activeMapObj) { activeMapObj.remove(); activeMapObj = null; }
 
-    if (type === "itinerary") renderItinerarySheet();
+    if (type === "itinerary") renderItinerarySheet(opts);
     else if (type === "map") renderMapSheet();
     else if (type === "budget") renderBudgetSheet();
     else if (type === "ledger") renderLedgerSheet();
     else if (type === "vault") renderVaultSheet();
     else if (type === "fx") renderFxSheet();
-    else if (type === "checklist") renderChecklistSheet();
+    else if (type === "checklist") renderChecklistSheet(opts);
     else if (type === "taxi") renderTaxiSheet();
     else if (type === "hotels") renderHotelsSheet();
     else if (type === "food") renderFoodSheet();
@@ -980,21 +1084,28 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); document.getElementById("addrModal").classList.remove("open"); } });
 
   // ==================== SHEET RENDERERS ====================
-  function renderItinerarySheet() {
+  function renderItinerarySheet(opts = {}) {
+    const tripStatus = getTripDayStatus();
+    const todayId = tripStatus.mode === "during" ? tripStatus.dayId : null;
     sheetBody.innerHTML = `
       <div class="day-switcher" id="daySwitcher">
         <button class="day-chip active" data-day="all">📋 全部 8 天</button>
-        ${itineraryData.map(d => `<button class="day-chip" data-day="${d.id}">${d.chip}</button>`).join("")}
+        ${itineraryData.map(d => `<button class="day-chip" data-day="${d.id}">${d.id === todayId ? "📍 " : ""}${d.chip}</button>`).join("")}
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
         <button type="button" class="px-btn" id="sheetExpandAll">📂 展开全部细节</button>
         <button type="button" class="px-btn gold" id="sheetPrintBtn">🖨️ 打印/PDF</button>
       </div>
       <div id="itinList">
-        ${itineraryData.map(d => `
-          <div class="px-card day-block" data-day="${d.id}">
+        ${itineraryData.map(d => {
+          const isToday = d.id === todayId;
+          return `
+          <div class="px-card day-block ${isToday ? "is-today-card" : ""}" data-day="${d.id}">
             <div class="day-head">
-              <div><div class="day-title">${d.title}</div><div style="font-size:0.76rem;color:var(--muted);">${d.meta}</div></div>
+              <div>
+                <div class="day-title">${isToday ? `<span class="today-pill" style="margin-right:5px;">TODAY</span>` : ""}${d.title}</div>
+                <div style="font-size:0.76rem;color:var(--muted);">${d.meta}</div>
+              </div>
               <span class="tile-badge">${d.badge}</span>
             </div>
             <div class="day-focus-banner">
@@ -1017,9 +1128,10 @@
                 </div>`).join("")}
             </div>
             ${d.photos.length ? `<div class="photo-strip">${d.photos.map(ph => `<div class="spot-card"><img class="spot-img" src="${ph.img}" alt="${ph.name}" data-fallback="${ph.fb}" /><div class="spot-body"><div class="spot-name">${ph.name}</div><div class="spot-desc">${ph.desc}</div></div></div>`).join("")}</div>` : ""}
-            <details class="ext-box day-det"><summary>🚇 交通接驳 · 💰 ${d.budgetDay}</summary><div class="ext-content">${d.transport}</div></details>
+            <details class="ext-box day-det" ${isToday ? "open" : ""}><summary>🚇 交通接驳 · 💰 ${d.budgetDay}</summary><div class="ext-content">${d.transport}</div></details>
             <details class="ext-box day-det planb-det"><summary>🔄 备用方案 Plan B</summary><div class="ext-content">${d.planB}</div></details>
-          </div>`).join("")}
+          </div>`;
+        }).join("")}
       </div>`;
     bindImgFallbacks(sheetBody);
 
@@ -1041,6 +1153,17 @@
       sheetBody.querySelectorAll("details.day-det").forEach(d => d.open = true);
       window.print();
     });
+
+    const targetDay = opts.focusDay || todayId;
+    if (targetDay) {
+      setTimeout(() => {
+        const card = sheetBody.querySelector(`.day-block[data-day="${targetDay}"]`);
+        if (card) {
+          card.querySelectorAll("details.day-det").forEach(d => d.open = true);
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 120);
+    }
   }
 
   function renderMapSheet() {
@@ -1217,15 +1340,13 @@
       </div>
 
       <div class="px-card">
-        <div class="px-card-title">📋 详细预算表</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <div class="px-card-title" style="margin-bottom:0;">📋 详细预算表</div>
+          <button type="button" class="px-btn" id="budgetGoHotels" style="padding:4px 9px;font-size:0.74rem;">🏨 查看4家酒店详情 ➔</button>
+        </div>
         <div style="overflow-x:auto;"><table><thead><tr><th>项目</th><th>状态</th><th>RMB</th><th>MYR</th></tr></thead><tbody id="sbRows"></tbody></table></div>
-        <details class="ext-box" style="margin-top:10px;">
-          <summary>🏨 展开已确认的 4 家酒店明细（合计 RM 2,100.94）</summary>
-          <div class="ext-content" style="line-height:1.7;">
-            ${BUDGET_CONFIRMED_CONFIG.hotels.map(h => `• ${escHtml(h.label)}：<strong>RM ${h.myr.toFixed(2)}</strong>`).join("<br>")}
-          </div>
-        </details>
       </div>`;
+    sheetBody.querySelector("#budgetGoHotels").addEventListener("click", () => openSheet("hotels"));
 
     function calc() {
       const { rows, confirmedMyr, forecastMyr, totalMyr, totalRmb } = computeBudgetBreakdown();
@@ -2089,49 +2210,19 @@
     run();
   }
 
-  // ==================== CANCELLATION REMINDERS (.ICS + WEB NOTIFY) ====================
-  const HOTEL_REMINDERS = [
-    {
-      id: "suzhou-alley",
-      name: "Alley Sunshine Hotel (苏州拙政园平江路)",
-      info: "02/26–02/28 · 2晚2房 RM 565 · Yoong Sin 付",
-      deadlineLabel: "2027-02-12 12:00",
-      deadlineIso: "2027-02-12T12:00:00+08:00",
-      dtStartUtc: "20270212T040000Z",
-      dtEndUtc: "20270212T043000Z",
-      fileName: "D2-D3-Alley-Sunshine-Cancel-Reminder.ics"
-    },
-    {
-      id: "hangzhou-jinjang",
-      name: "JinJang Metropolo (杭州火车东站店)",
-      info: "02/25–02/26 · 1晚2房 RM 264.60 · Yoong Sin 付",
-      deadlineLabel: "2027-02-24 12:00",
-      deadlineIso: "2027-02-24T12:00:00+08:00",
-      dtStartUtc: "20270224T040000Z",
-      dtEndUtc: "20270224T043000Z",
-      fileName: "D1-JinJang-Metropolo-Cancel-Reminder.ics"
-    },
-    {
-      id: "shanghai-homeinn",
-      name: "Homeinn Selected (上海外滩南京路地铁站店)",
-      info: "02/28–03/02 · 2晚2房 RM 755.62 · Yoong Sin 付",
-      deadlineLabel: "2027-02-28 18:00",
-      deadlineIso: "2027-02-28T18:00:00+08:00",
-      dtStartUtc: "20270228T100000Z",
-      dtEndUtc: "20270228T103000Z",
-      fileName: "D4-D5-Homeinn-Shanghai-Cancel-Reminder.ics"
-    },
-    {
-      id: "hangzhou-haoyi",
-      name: "Haoyi Hotel (杭州西湖湖滨南宋御街店)",
-      info: "03/02–03/04 · 2晚2房 RM 515.72 · 已预订",
-      deadlineLabel: "2027-03-02 18:00",
-      deadlineIso: "2027-03-02T18:00:00+08:00",
-      dtStartUtc: "20270302T100000Z",
-      dtEndUtc: "20270302T103000Z",
-      fileName: "D6-D7-Haoyi-WestLake-Cancel-Reminder.ics"
-    }
-  ];
+  // ==================== CANCELLATION REMINDERS (DERIVED FROM CONFIRMED_HOTELS) ====================
+  const HOTEL_REMINDERS = [...CONFIRMED_HOTELS]
+    .sort((a, b) => new Date(a.cancelIso).getTime() - new Date(b.cancelIso).getTime())
+    .map(h => ({
+      id: h.id,
+      name: h.name,
+      info: `${h.stayLabel} · RM ${h.priceMyr.toFixed(2)}`,
+      deadlineLabel: h.cancelLabel,
+      deadlineIso: h.cancelIso,
+      dtStartUtc: h.dtStartUtc,
+      dtEndUtc: h.dtEndUtc,
+      fileName: h.fileName
+    }));
 
   function getCancelCountdown(iso) {
     const diffMs = new Date(iso).getTime() - Date.now();
@@ -2251,11 +2342,11 @@
     return Math.ceil((target - today.getTime()) / 86400000);
   }
 
-  function renderChecklistSheet() {
-    let activeSubTab = "countdown";
+  function renderChecklistSheet(opts = {}) {
+    let activeSubTab = opts.tab || "countdown";
     const draw = () => {
       const all = [...defaultChecklist, ...customItems];
-      const notifyOn = localStorage.getItem("jiangnan_cancel_notify") === "1" && ("Notification" in window) && Notification.permission === "granted";
+      const nextRem = HOTEL_REMINDERS[0];
       const daysToDepart = Math.max(0, getDaysUntil("2027-02-25"));
       const doneBk = bookingItems.filter(x => x.done).length;
 
@@ -2296,25 +2387,12 @@
                 </div>`;
             }).join("")}
           </div>` : `
-          <div class="px-card" style="background:var(--gold-light);border-color:var(--coral);">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-              <div style="font-weight:900;font-size:0.92rem;">🔔 酒店免费取消提醒 (${HOTEL_REMINDERS.length}间)</div>
-              <button type="button" class="px-btn" id="webNotifyBtn" style="padding:4px 8px;font-size:0.74rem;">${notifyOn ? "🔔 网页提醒已开 ✓" : "🔔 网页通知"}</button>
+          <div class="px-card" style="background:var(--gold-light);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div style="font-size:0.78rem;line-height:1.45;">
+              <strong>🔔 4 家酒店免费取消提醒已整合至「全程已订酒店」</strong><br>
+              最近截止：${escHtml(nextRem.name)}（<strong>${nextRem.deadlineLabel}</strong>）
             </div>
-            <div style="display:grid;gap:8px;">
-              ${HOTEL_REMINDERS.map(r => {
-                const cd = getCancelCountdown(r.deadlineIso);
-                return `
-                  <div style="background:#fff;border:2px solid var(--ink);border-radius:5px;padding:9px 10px;font-size:0.8rem;">
-                    <div style="font-weight:900;margin-bottom:2px;">${escHtml(r.name)}</div>
-                    <div style="color:var(--muted);font-size:0.75rem;margin-bottom:4px;">${escHtml(r.info)}</div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-                      <span>⏰ <strong>${r.deadlineLabel}</strong> · <span style="color:var(--coral);font-weight:900;">${cd.text}</span></span>
-                      <button type="button" class="px-btn active add-cal-btn" data-rem="${r.id}" style="padding:4px 9px;font-size:0.74rem;">📅 加日历提醒</button>
-                    </div>
-                  </div>`;
-              }).join("")}
-            </div>
+            <button type="button" class="px-btn active" id="chkGoHotels" style="padding:5px 10px;font-size:0.74rem;">🏨 酒店中心 & 设提醒 ➔</button>
           </div>
           <div class="px-card">
             <div class="chk-list">${all.map(i => `
@@ -2350,8 +2428,7 @@
           b.textContent = "已复制 ✓"; setTimeout(() => b.textContent = "📋 复制搜索词", 1300);
         }));
       } else {
-        sheetBody.querySelectorAll(".add-cal-btn").forEach(b => b.addEventListener("click", () => downloadCancelIcs(b.dataset.rem)));
-        sheetBody.querySelector("#webNotifyBtn").addEventListener("click", e => enableCancelWebNotify(e.target));
+        sheetBody.querySelector("#chkGoHotels")?.addEventListener("click", () => openSheet("hotels"));
         sheetBody.querySelectorAll("input[type=checkbox]").forEach(cb => cb.addEventListener("change", () => {
           chkState[cb.dataset.id] = cb.checked;
           try { localStorage.setItem(CHK_STATE_KEY, JSON.stringify(chkState)); } catch (e) {}
@@ -2379,6 +2456,16 @@
   }
 
   let currentModalZh = "";
+  function showDriverModal(c) {
+    if (!c) return;
+    currentModalZh = c.zh;
+    document.getElementById("modalZh").textContent = c.zh;
+    document.getElementById("modalEn").textContent = c.en || "";
+    document.getElementById("modalSub").textContent = "地址：" + (c.addr || "");
+    document.getElementById("modalMetro").textContent = "🚇 " + (c.metro || "");
+    document.getElementById("addrModal").classList.add("open");
+  }
+
   function renderTaxiSheet() {
     sheetBody.innerHTML = `<div class="grid-cards">${taxiCardsData.map((c,i) => `
       <div class="px-card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
@@ -2396,15 +2483,7 @@
       navigator.clipboard?.writeText(taxiCardsData[Number(b.dataset.i)].zh).catch(()=>{});
       b.textContent = "已复制 ✓"; setTimeout(()=>b.textContent="📋 复制", 1300);
     }));
-    sheetBody.querySelectorAll(".sh-btn").forEach(b => b.addEventListener("click", () => {
-      const c = taxiCardsData[Number(b.dataset.i)];
-      currentModalZh = c.zh;
-      document.getElementById("modalZh").textContent = c.zh;
-      document.getElementById("modalEn").textContent = c.en;
-      document.getElementById("modalSub").textContent = "地址：" + c.addr;
-      document.getElementById("modalMetro").textContent = "🚇 " + c.metro;
-      document.getElementById("addrModal").classList.add("open");
-    }));
+    sheetBody.querySelectorAll(".sh-btn").forEach(b => b.addEventListener("click", () => showDriverModal(taxiCardsData[Number(b.dataset.i)])));
   }
 
   document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("addrModal").classList.remove("open"));
@@ -2415,8 +2494,37 @@
   });
 
   function renderHotelsSheet() {
-    const mk = h => `<div class="px-card" style="margin-bottom:0;"><div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:5px;flex-wrap:wrap;"><span class="tile-badge" style="background:var(--jade-light);">${h.tag}</span><span class="tile-badge" style="background:var(--gold-light);">${h.price}</span></div><div style="font-weight:900;font-size:0.95rem;margin-bottom:4px;">${h.name}</div><div style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">${h.desc}</div><a class="px-btn" href="https://uri.amap.com/search?keyword=${encodeURIComponent(h.kw)}" target="_blank" rel="noopener" style="padding:4px 9px;font-size:0.76rem;">📍 高德定位</a></div>`;
-    sheetBody.innerHTML = `<div class="px-card-title">🏨 全程已订 4 家酒店（7 晚全定 · 合计 RM 2,100.94）</div><div class="grid-cards">${hotelsData.map(mk).join("")}</div>`;
+    const notifyOn = localStorage.getItem("jiangnan_cancel_notify") === "1" && ("Notification" in window) && Notification.permission === "granted";
+    const totalHotelsMyr = CONFIRMED_HOTELS.reduce((s, h) => s + h.priceMyr, 0);
+    const mk = h => {
+      const cd = getCancelCountdown(h.cancelIso);
+      return `
+        <div class="px-card" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:5px;flex-wrap:wrap;">
+            <span class="tile-badge" style="background:var(--jade-light);">${h.tag} · ${h.stayLabel}</span>
+            <span class="tile-badge" style="background:var(--gold-light);">RM ${h.priceMyr.toFixed(2)}</span>
+          </div>
+          <div style="font-weight:900;font-size:0.95rem;margin-bottom:4px;">${h.name}</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;line-height:1.45;">📍 ${h.addr}<br>🚇 ${h.metro}</div>
+          <div style="font-size:0.75rem;background:var(--gold-light);border:1.5px solid var(--ink);border-radius:4px;padding:4px 7px;margin-bottom:8px;">
+            ⏰ 免费取消截止：<strong>${h.cancelLabel}</strong> · <span style="color:var(--coral);font-weight:900;">${cd.text}</span>
+          </div>
+          <div class="pick-row">
+            <a class="px-btn" href="https://uri.amap.com/search?keyword=${encodeURIComponent(h.kw)}" target="_blank" rel="noopener" style="padding:4px 8px;font-size:0.74rem;">📍 高德定位</a>
+            <button type="button" class="px-btn gold h-taxi-btn" data-id="${h.id}" style="padding:4px 8px;font-size:0.74rem;">🚕 给司机看</button>
+            <button type="button" class="px-btn active h-ics-btn" data-id="${h.id}" style="padding:4px 8px;font-size:0.74rem;">📅 加日历提醒</button>
+          </div>
+        </div>`;
+    };
+    sheetBody.innerHTML = `
+      <div class="px-card" style="background:var(--jade-light);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <div style="font-size:0.82rem;font-weight:900;">🏨 7 晚 4 家酒店一站式中心（合计 RM ${totalHotelsMyr.toFixed(2)}）</div>
+        <button type="button" class="px-btn" id="hotelWebNotifyBtn" style="padding:4px 8px;font-size:0.74rem;">${notifyOn ? "🔔 网页提醒已开 ✓" : "🔔 网页通知"}</button>
+      </div>
+      <div class="grid-cards">${CONFIRMED_HOTELS.map(mk).join("")}</div>`;
+    sheetBody.querySelector("#hotelWebNotifyBtn").addEventListener("click", e => enableCancelWebNotify(e.target));
+    sheetBody.querySelectorAll(".h-ics-btn").forEach(b => b.addEventListener("click", () => downloadCancelIcs(b.dataset.id)));
+    sheetBody.querySelectorAll(".h-taxi-btn").forEach(b => b.addEventListener("click", () => showDriverModal(CONFIRMED_HOTELS.find(x => x.id === b.dataset.id))));
   }
 
   function renderFoodSheet() {
@@ -2547,7 +2655,117 @@
     }
   });
 
+  // ==================== TODAY DYNAMIC BANNER & ?mockDate PREVIEW ====================
+  function getEffectiveDateInfo() {
+    const params = new URLSearchParams(location.search);
+    const mock = params.get("mockDate");
+    if (mock && /^\d{4}-\d{2}-\d{2}$/.test(mock)) {
+      return { dateStr: mock, isMock: true };
+    }
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return { dateStr: `${y}-${m}-${d}`, isMock: false };
+  }
+
+  function getTripDayStatus() {
+    const { dateStr, isMock } = getEffectiveDateInfo();
+    const entries = Object.entries(TRIP_DATE_MAP);
+    const firstDate = entries[0][1];
+    const lastDate = entries[entries.length - 1][1];
+    if (dateStr < firstDate) {
+      const diff = Math.round((new Date(`${firstDate}T00:00:00`) - new Date(`${dateStr}T00:00:00`)) / 86400000);
+      return { mode: "before", dateStr, isMock, daysUntil: diff };
+    }
+    if (dateStr > lastDate) {
+      return { mode: "after", dateStr, isMock };
+    }
+    const match = entries.find(([, d]) => d === dateStr);
+    return { mode: "during", dateStr, isMock, dayId: match ? match[0] : "d1" };
+  }
+
+  function renderTodayBanner() {
+    const el = document.getElementById("todayBanner");
+    if (!el) return;
+    const st = getTripDayStatus();
+    const mockPill = st.isMock ? `<span class="tile-badge" style="background:var(--plum-light);color:var(--plum);font-size:0.68rem;">🧪 模拟 ${st.dateStr}</span>` : "";
+
+    if (st.mode === "before") {
+      el.className = "today-banner";
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="tile-badge" style="background:var(--jade-light);color:var(--jade-dark);">⏳ 出发倒计时</span>
+          ${mockPill}
+        </div>
+        <div style="font-size:1.05rem;font-weight:900;margin-bottom:4px;">距离江南冒险出发还有 <span style="color:var(--coral);">${st.daysUntil}</span> 天！</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">2027.02.25 – 03.04 · 4 家酒店 7 晚全定 · 记得按倒计时抢高铁票与景点预约。</div>
+        <div class="pick-row">
+          <button type="button" class="px-btn active" id="tbChecklistBtn" style="padding:6px 11px;font-size:0.78rem;">✅ 查看行前任务清单</button>
+          <button type="button" class="px-btn gold" id="tbCountdownBtn" style="padding:6px 11px;font-size:0.78rem;">⏰ 查看预约倒计时</button>
+        </div>`;
+      el.querySelector("#tbChecklistBtn").addEventListener("click", () => openSheet("checklist", { tab: "tasks" }));
+      el.querySelector("#tbCountdownBtn").addEventListener("click", () => openSheet("checklist", { tab: "countdown" }));
+      return;
+    }
+
+    if (st.mode === "after") {
+      el.className = "today-banner is-done";
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="tile-badge" style="background:#fff;">🏆 QUEST COMPLETE</span>
+          ${mockPill}
+        </div>
+        <div style="font-size:1.05rem;font-weight:900;margin-bottom:4px;">🎉 江南慢旅 8D7N 冒险已通关！</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;">4 人平安返马，点击下方即可查看云端总账本与最终 AA 转账结算。</div>
+        <div class="pick-row">
+          <button type="button" class="px-btn active" id="tbLedgerBtn" style="padding:6px 11px;font-size:0.78rem;">🧾 查看总账本与 AA 结算</button>
+          <button type="button" class="px-btn gold" id="tbBudgetBtn" style="padding:6px 11px;font-size:0.78rem;">📊 预算复盘</button>
+        </div>`;
+      el.querySelector("#tbLedgerBtn").addEventListener("click", () => openSheet("ledger"));
+      el.querySelector("#tbBudgetBtn").addEventListener("click", () => openSheet("budget"));
+      return;
+    }
+
+    // During trip!
+    const dayObj = itineraryData.find(d => d.id === st.dayId) || itineraryData[0];
+    const hotelObj = getHotelForDay(dayObj.id);
+    const driverTarget = hotelObj || TAXI_SPOTS_DATA[0]; // D8 defaults to Xiaoshan Airport T4 Departures
+    const prettyDate = st.dateStr.replace(/-/g, ".");
+    const shortTitle = dayObj.title.replace(/^D\d+\s*·\s*[\d/]+\s*\([^)]+\)\s*·\s*/, "");
+
+    el.className = "today-banner is-trip";
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+        <span class="today-pill">📍 TODAY · ${dayObj.id.toUpperCase()} (${prettyDate})</span>
+        ${mockPill}
+      </div>
+      <div style="font-size:1rem;font-weight:900;margin-bottom:5px;line-height:1.35;">${escHtml(shortTitle)}</div>
+      <div style="font-size:0.78rem;line-height:1.5;margin-bottom:9px;">
+        <div>${dayObj.route}</div>
+        <div>🏨 <strong>当晚住宿：</strong>${hotelObj ? escHtml(hotelObj.name) : "✈️ 09:00 萧山机场 T4 返程吉隆坡 (JH8677)"}</div>
+        <div style="color:var(--muted);">🌤️ ${getDayWeatherSummary(dayObj.cityKey)}</div>
+      </div>
+      <div id="tbWeatherExtra" style="display:none;background:#fff;border:2px solid var(--ink);border-radius:5px;padding:8px 10px;margin-bottom:9px;font-size:0.77rem;line-height:1.5;">
+        <div><strong>🌤️ 今日气候与穿衣：</strong>${getDayWeatherSummary(dayObj.cityKey)}</div>
+        ${dayObj.luggageTip ? `<div style="margin-top:5px;">${dayObj.luggageTip}</div>` : ""}
+      </div>
+      <div class="pick-row">
+        <button type="button" class="px-btn active" id="tbExpandToday" style="padding:6px 10px;font-size:0.76rem;">🗓️ 展开今日行程</button>
+        <button type="button" class="px-btn" id="tbWeatherToggle" style="padding:6px 10px;font-size:0.76rem;">🌤️ 今日天气与穿衣</button>
+        <button type="button" class="px-btn gold" id="tbDriverBtn" style="padding:6px 10px;font-size:0.76rem;">🚕 给司机看地址</button>
+      </div>`;
+
+    el.querySelector("#tbExpandToday").addEventListener("click", () => openSheet("itinerary", { focusDay: dayObj.id }));
+    el.querySelector("#tbWeatherToggle").addEventListener("click", () => {
+      const box = el.querySelector("#tbWeatherExtra");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+    el.querySelector("#tbDriverBtn").addEventListener("click", () => showDriverModal(driverTarget));
+  }
+
   renderWeatherStrip();
+  renderTodayBanner();
   syncAuthUi();
   syncHud();
   // Lock pinch-to-zoom like a native app (except inside the Leaflet map)
