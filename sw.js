@@ -1,4 +1,4 @@
-const CACHE_NAME = "jiangnan-trip-v7";
+const CACHE_NAME = "jiangnan-trip-v8";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -9,7 +9,11 @@ const APP_SHELL = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        cache.addAll(APP_SHELL.map((u) => new Request(u, { cache: "reload" })))
+      )
   );
   self.skipWaiting();
 });
@@ -32,17 +36,19 @@ self.addEventListener("fetch", (event) => {
   const isSameOrigin = url.origin === self.location.origin;
 
   if (isSameOrigin) {
-    // Cache-first for local app shell
+    // Network-first for local app shell so PWA always syncs latest version when online
     event.respondWith(
-      caches.match(event.request).then(
-        (cached) =>
-          cached ||
-          fetch(event.request).then((res) => {
+      fetch(event.request.url, { cache: "no-cache" })
+        .then((res) => {
+          if (res.ok) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-            return res;
-          })
-      )
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(event.request).then((cached) => cached || caches.match("./index.html"))
+        )
     );
     return;
   }
